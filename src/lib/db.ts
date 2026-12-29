@@ -1,0 +1,173 @@
+import fs from "fs";
+import path from "path";
+import type { StoreData, PackageItem, ProjectOrder, FAQItem, PortfolioItem, SiteSettings } from "@/types/store";
+import { SEED_SERVICES } from "@/data/seed-services";
+import { SEED_PACKAGES } from "@/data/seed-packages";
+import { SEED_FAQS, SEED_PORTFOLIO, SEED_SETTINGS } from "@/data/seed-content";
+
+const DATA_DIR = path.join(process.cwd(), "data");
+const STORE_PATH = path.join(DATA_DIR, "store.json");
+
+// In-memory fallback for read-only serverless environments (e.g., Vercel without external DB yet)
+let memoryCache: StoreData | null = null;
+
+export function buildInitialStore(): StoreData {
+  return {
+    settings: SEED_SETTINGS,
+    services: SEED_SERVICES,
+    packages: SEED_PACKAGES,
+    portfolio: SEED_PORTFOLIO,
+    faqs: SEED_FAQS,
+    orders: [],
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+export function readStore(): StoreData {
+  try {
+    if (fs.existsSync(STORE_PATH)) {
+      const raw = fs.readFileSync(STORE_PATH, "utf8");
+      const parsed = JSON.parse(raw) as StoreData;
+      if (parsed && Array.isArray(parsed.services) && Array.isArray(parsed.packages)) {
+        memoryCache = parsed;
+        return parsed;
+      }
+    }
+  } catch {
+    // Fall through to seed/memory
+  }
+
+  if (memoryCache) {
+    return memoryCache;
+  }
+
+  const initial = buildInitialStore();
+  memoryCache = initial;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2), "utf8");
+  } catch {
+    // Read-only filesystem (e.g., Vercel serverless): keep in memory
+  }
+  return initial;
+}
+
+export function writeStore(nextData: StoreData): StoreData {
+  const stamped: StoreData = {
+    ...nextData,
+    updatedAt: new Date().toISOString(),
+  };
+  memoryCache = stamped;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const tmpPath = `${STORE_PATH}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(stamped, null, 2), "utf8");
+    fs.renameSync(tmpPath, STORE_PATH);
+  } catch {
+    // Ignore write errors on read-only serverless filesystems; memoryCache stays fresh
+  }
+  return stamped;
+}
+
+export function getPublicStoreData() {
+  const store = readStore();
+  // Never expose customer orders to public endpoints
+  return {
+    settings: store.settings,
+    services: store.services,
+    packages: store.packages.filter((p) => p.isVisible),
+    portfolio: store.portfolio.filter((p) => p.isVisible),
+    faqs: store.faqs,
+    updatedAt: store.updatedAt,
+  };
+}
+
+export function updatePackageById(id: string, patch: Partial<PackageItem>): PackageItem | null {
+  const store = readStore();
+  const idx = store.packages.findIndex((p) => p.id === id);
+  if (idx === -1) return null;
+  const updated: PackageItem = {
+    ...store.packages[idx],
+    ...patch,
+    id: store.packages[idx].id, // immutable
+  };
+  const packages = [...store.packages];
+  packages[idx] = updated;
+  writeStore({ ...store, packages });
+  return updated;
+}
+
+export function createOrder(order: ProjectOrder): ProjectOrder {
+  const store = readStore();
+  const orders = [order, ...store.orders];
+  writeStore({ ...store, orders });
+  return order;
+}
+
+export function updateOrderStatus(id: string, status: ProjectOrder["status"], notes?: string): ProjectOrder | null {
+  const store = readStore();
+  const idx = store.orders.findIndex((o) => o.id === id);
+  if (idx === -1) return null;
+  const updated: ProjectOrder = {
+    ...store.orders[idx],
+    status,
+    ...(notes !== undefined ? { notes } : {}),
+  };
+  const orders = [...store.orders];
+  orders[idx] = updated;
+  writeStore({ ...store, orders });
+  return updated;
+}
+
+export function upsertPortfolioItem(item: PortfolioItem): PortfolioItem {
+  const store = readStore();
+  const idx = store.portfolio.findIndex((p) => p.id === item.id);
+  const portfolio = [...store.portfolio];
+  if (idx === -1) {
+    portfolio.unshift(item);
+  } else {
+    portfolio[idx] = item;
+  }
+  writeStore({ ...store, portfolio });
+  return item;
+}
+
+export function deletePortfolioItem(id: string): boolean {
+  const store = readStore();
+  const filtered = store.portfolio.filter((p) => p.id !== id);
+  if (filtered.length === store.portfolio.length) return false;
+  writeStore({ ...store, portfolio: filtered });
+  return true;
+}
+
+export function upsertFaqItem(item: FAQItem): FAQItem {
+  const store = readStore();
+  const idx = store.faqs.findIndex((f) => f.id === item.id);
+  const faqs = [...store.faqs];
+  if (idx === -1) {
+    faqs.push(item);
+  } else {
+    faqs[idx] = item;
+  }
+  writeStore({ ...store, faqs });
+  return item;
+}
+
+export function deleteFaqItem(id: string): boolean {
+  const store = readStore();
+  const filtered = store.faqs.filter((f) => f.id !== id);
+  if (filtered.length === store.faqs.length) return false;
+  writeStore({ ...store, faqs: filtered });
+  return true;
+}
+
+export function updateSettings(patch: Partial<SiteSettings>): SiteSettings {
+  const store = readStore();
+  const settings = { ...store.settings, ...patch };
+  writeStore({ ...store, settings });
+  return settings;
+}

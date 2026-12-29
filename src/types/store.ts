@@ -1,0 +1,168 @@
+export type Lang = "ar" | "en";
+
+export interface LocalizedText {
+  ar: string;
+  en: string;
+}
+
+export interface ProcessStep {
+  step: number;
+  title: LocalizedText;
+  description: LocalizedText;
+  duration: LocalizedText;
+  icon: string;
+}
+
+export interface FAQItem {
+  id: string;
+  question: LocalizedText;
+  answer: LocalizedText;
+  category?: "general" | "service";
+  serviceSlug?: string;
+}
+
+export interface ServiceComparison {
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  columns: {
+    label: LocalizedText;
+    badge: LocalizedText;
+    color: string;
+    points: LocalizedText[];
+  }[];
+}
+
+export interface Service {
+  id: string;
+  number: string; // "01" .. "08"
+  slug: string;
+  name: LocalizedText;
+  shortTitle: LocalizedText;
+  tagline: LocalizedText;
+  intro: LocalizedText;
+  icon: string;
+  gradient: string;
+  accentColor: string;
+  softBg: string;
+  isMonthly?: boolean;
+  pricingEditableNote?: boolean;
+  whatWeDeliver: LocalizedText[];
+  problemsSolved: LocalizedText[];
+  idealFor: LocalizedText[];
+  practicalExamples: LocalizedText[];
+  processSteps: ProcessStep[];
+  toolsAndTech: string[];
+  comparison: ServiceComparison;
+  faqs: { question: LocalizedText; answer: LocalizedText }[];
+  groups: PackageGroup[];
+}
+
+export interface PackageGroup {
+  id: string;
+  slug: string;
+  label: LocalizedText;
+  shortLabel: LocalizedText;
+  description: LocalizedText;
+  badge?: LocalizedText;
+}
+
+export interface PackageAddon {
+  name: LocalizedText;
+  price: number;
+}
+
+export interface PackageItem {
+  id: string;
+  slug: string;
+  serviceId: string;
+  serviceSlug: string;
+  groupId: string;
+  name: string;
+  tierOrder: number;
+  price: number; // Base price in DH
+  isStartingFrom: boolean; // True when "+"
+  isMonthly: boolean;
+  isProposedPrice: boolean; // True for the last 6 services (editable before official launch)
+  isPopular?: boolean;
+  isVisible: boolean;
+  deliveryDays: LocalizedText;
+  revisions: LocalizedText;
+  tagline: LocalizedText;
+  description: LocalizedText;
+  features: LocalizedText[];
+  included: LocalizedText[];
+  scopeLimits: LocalizedText[];
+  notIncluded: LocalizedText[];
+  addons: PackageAddon[];
+  bestFor: LocalizedText;
+}
+
+export interface PortfolioItem {
+  id: string;
+  title: LocalizedText;
+  serviceSlug: string;
+  serviceLabel: LocalizedText;
+  category: string;
+  badge: "Demo" | "Concept";
+  description: LocalizedText;
+  tags: string[];
+  gradient: string;
+  accent: string;
+  previewUrl?: string;
+  visualType: "landing" | "ecommerce" | "mobile" | "system" | "ai" | "branding" | "uiux" | "motion";
+  isVisible: boolean;
+}
+
+export type OrderStatus = "new" | "contacted" | "in_review" | "quoted" | "archived";
+
+export interface ProjectOrder {
+  id: string;
+  reference: string;
+  createdAt: string;
+  status: OrderStatus;
+  fullName: string;
+  phone: string;
+  companyName?: string;
+  email?: string;
+  serviceSlug: string;
+  serviceName: string;
+  packageId: string;
+  packageName: string;
+  packagePrice: number;
+  isStartingFrom: boolean;
+  isMonthly: boolean;
+  projectDescription: string;
+  budget?: string;
+  referenceLinks?: string;
+  uploadedFiles: { name: string; size: number; type: string }[];
+  notes?: string;
+}
+
+export interface SiteSettings {
+  brandName: string;
+  storeName: string;
+  slogan: string;
+  heroTitle: LocalizedText;
+  heroSubtitle: LocalizedText;
+  whatsappNumber: string;
+  displayPhone: string;
+  email: string;
+  location: LocalizedText;
+  socialLinks: {
+    instagram: string;
+    linkedin: string;
+    behance: string;
+    tiktok: string;
+  };
+  pricingDisclaimerVisible: boolean;
+}
+
+export interface StoreData {
+  settings: SiteSettings;
+  services: Service[];
+  packages: PackageItem[];
+  portfolio: PortfolioItem[];
+  faqs: FAQItem[];
+  orders: ProjectOrder[];
+  updatedAt: string;
+}

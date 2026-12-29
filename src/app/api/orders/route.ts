@@ -1,0 +1,96 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { createOrder, readStore } from "@/lib/db";
+import type { ProjectOrder } from "@/types/store";
+
+const orderSchema = z.object({
+  fullName: z.string().trim().min(2, "الاسم الكامل مطلوب").max(120),
+  phone: z.string().trim().min(7, "رقم الهاتف مطلوب").max(30),
+  companyName: z.string().trim().max(120).optional().default(""),
+  email: z.string().trim().email("البريد الإلكتروني غير صالح").optional().or(z.literal("")),
+  serviceSlug: z.string().trim().min(1),
+  packageId: z.string().trim().min(1),
+  projectDescription: z.string().trim().min(10, "يرجى كتابة وصف مختصر للمشروع (10 أحرف على الأقل)").max(4000),
+  budget: z.string().trim().max(120).optional().default(""),
+  referenceLinks: z.string().trim().max(1000).optional().default(""),
+  uploadedFiles: z
+    .array(
+      z.object({
+        name: z.string().max(200),
+        size: z.number().max(25 * 1024 * 1024),
+        type: z.string().max(100),
+      })
+    )
+    .max(8)
+    .optional()
+    .default([]),
+});
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json();
+    const parsed = orderSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          error: "يرجى التحقق من الحقول المطلوبة.",
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 }
+      );
+    }
+
+    const store = readStore();
+    const pkg = store.packages.find((p) => p.id === parsed.data.packageId && p.isVisible);
+    const service = store.services.find((s) => s.slug === parsed.data.serviceSlug) || store.services.find((s) => s.id === pkg?.serviceId);
+
+    if (!pkg || !service) {
+      return NextResponse.json({ error: "الخدمة أو الباقة المختارة غير موجودة." }, { status: 404 });
+    }
+
+    const reference = `STK-${new Date().getFullYear().toString().slice(-2)}${Math.floor(1000 + Math.random() * 9000)}`;
+    const newOrder: ProjectOrder = {
+      id: `ord-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      reference,
+      createdAt: new Date().toISOString(),
+      status: "new",
+      fullName: parsed.data.fullName,
+      phone: parsed.data.phone,
+      companyName: parsed.data.companyName || undefined,
+      email: parsed.data.email || undefined,
+      serviceSlug: service.slug,
+      serviceName: service.name.ar,
+      packageId: pkg.id,
+      packageName: pkg.name,
+      packagePrice: pkg.price,
+      isStartingFrom: pkg.isStartingFrom,
+      isMonthly: pkg.isMonthly,
+      projectDescription: parsed.data.projectDescription,
+      budget: parsed.data.budget || undefined,
+      referenceLinks: parsed.data.referenceLinks || undefined,
+      uploadedFiles: parsed.data.uploadedFiles,
+    };
+
+    createOrder(newOrder);
+
+    return NextResponse.json(
+      {
+        success: true,
+        order: {
+          reference: newOrder.reference,
+          fullName: newOrder.fullName,
+          serviceName: newOrder.serviceName,
+          packageName: newOrder.packageName,
+          packagePrice: newOrder.packagePrice,
+          isStartingFrom: newOrder.isStartingFrom,
+          isMonthly: newOrder.isMonthly,
+          createdAt: newOrder.createdAt,
+        },
+      },
+      { status: 201 }
+    );
+  } catch {
+    return NextResponse.json({ error: "تعذر إرسال الطلب حالياً. يرجى المحاولة لاحقاً." }, { status: 500 });
+  }
+}

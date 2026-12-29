@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import { Cairo, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { getPublicStoreData } from "@/lib/db";
+import { AppProvider } from "@/components/providers/AppProvider";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-cairo",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "STAKY STORE — نحوّل أفكارك إلى تجارب رقمية استثنائية",
+    template: "%s | STAKY STORE",
+  },
+  description:
+    "المنصة الرسمية لوكالة STAKY الرقمية (Make Ideas Move.) — استكشف 8 خدمات رقمية و 69 باقة واضحة للمواقع والمتاجر والتطبيقات والبرمجيات والذكاء الاصطناعي والهوية البصرية و UI/UX والموشن والتسويق الرقمي.",
+  keywords: [
+    "STAKY",
+    "STAKY STORE",
+    "وكالة رقمية",
+    "تطوير مواقع",
+    "متاجر إلكترونية",
+    "تطبيقات الهاتف",
+    "الذكاء الاصطناعي",
+    "الهوية البصرية",
+    "UI/UX",
+    "موشن جرافيك",
+    "التسويق الرقمي",
+  ],
+  openGraph: {
+    title: "STAKY STORE — Make Ideas Move.",
+    description: "نحوّل أفكارك إلى تجارب رقمية استثنائية. استعرض 8 خدمات و 69 باقة رقمية.",
+    type: "website",
+    locale: "ar_MA",
+  },
+};
+
+export const dynamic = "force-dynamic";
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const initialData = getPublicStoreData();
+
+  return (
+    <html lang="ar" dir="rtl" className={`${cairo.variable} ${jakarta.variable}`}>
+      <body className="font-arabic antialiased text-staky-ink selection:bg-violet-200 selection:text-violet-950">
+        <AppProvider initialData={initialData}>
+          <div className="relative flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <FloatingWhatsApp />
+          </div>
+        </AppProvider>
+      </body>
+    </html>
+  );
+}
