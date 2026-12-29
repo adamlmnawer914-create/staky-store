@@ -158,8 +158,8 @@ export function OrderFormClient() {
           </h1>
           <p className="mt-3 text-base text-staky-slate leading-relaxed">
             {lang === "ar"
-              ? "شكراً لتواصلك مع وكالة STAKY. سيقوم فريقنا بمراجعة تفاصيل مشروعك والتواصل معك قريباً قبل الاتفاق والدفع."
-              : "Thank you for choosing STAKY. Our team will review your project brief and reach out shortly before finalizing scope and payment."}
+              ? "شكراً لتواصلك مع STAKY STORE. سيقوم فريقنا بمراجعة تفاصيل مشروعك والتواصل معك قريباً قبل الاتفاق والدفع."
+              : "Thank you for choosing STAKY STORE. Our team will review your project brief and reach out shortly before finalizing scope and payment."}
           </p>
 
           <div className="mt-8 rounded-3xl bg-slate-50 p-6 text-start space-y-2.5 ring-1 ring-slate-200/70">
@@ -216,7 +216,7 @@ export function OrderFormClient() {
           <span>{lang === "ar" ? "نظام طلب المشاريع" : "Project Request System"}</span>
         </span>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-staky-ink leading-tight">
-          {lang === "ar" ? "أرسل طلب مشروعك إلى STAKY" : "Start Your Project With STAKY"}
+          {lang === "ar" ? "أرسل طلب مشروعك إلى STAKY STORE" : "Start Your Project With STAKY STORE"}
         </h1>
         <p className="mt-3 text-base text-staky-slate">
           {lang === "ar"

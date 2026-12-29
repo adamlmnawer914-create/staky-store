@@ -38,9 +38,9 @@ export function buildWhatsAppUrl(message: string, phone: string = WHATSAPP_NUMBE
 
 export function getServiceWhatsAppMessage(serviceName: string, lang: Lang = "ar"): string {
   if (lang === "en") {
-    return `Hello STAKY 👋\nI would like to inquire about the "${serviceName}" service and get advice on the right package for my project.`;
+    return `Hello STAKY STORE 👋\nI would like to inquire about the "${serviceName}" service and get advice on the right package for my project.`;
   }
-  return `مرحباً وكالة STAKY 👋\nأرغب في الاستفسار عن خدمة «${serviceName}» ومعرفة الباقة الأنسب لمشروعي.`;
+  return `مرحباً STAKY STORE 👋\nأرغب في الاستفسار عن خدمة «${serviceName}» ومعرفة الباقة الأنسب لمشروعي.`;
 }
 
 export function getPackageWhatsAppMessage(
@@ -50,9 +50,9 @@ export function getPackageWhatsAppMessage(
 ): string {
   const priceText = `${pkg.isStartingFrom ? (lang === "en" ? "Starting from " : "ابتداءً من ") : ""}${formatNumber(pkg.price)} DH${pkg.isStartingFrom ? "+" : ""}${pkg.isMonthly ? (lang === "en" ? "/month" : "/شهر") : ""}`;
   if (lang === "en") {
-    return `Hello STAKY 👋\nI am interested in the package "${pkg.name}" (${priceText}) under "${serviceName}".\nCould you share the next steps to get started?`;
+    return `Hello STAKY STORE 👋\nI am interested in the package "${pkg.name}" (${priceText}) under "${serviceName}".\nCould you share the next steps to get started?`;
   }
-  return `مرحباً وكالة STAKY 👋\nأنا مهتم بباقة «${pkg.name}» (${priceText}) ضمن خدمة «${serviceName}».\nهل يمكنكم تزويدي بالتفاصيل والخطوات التالية للبدء؟`;
+  return `مرحباً STAKY STORE 👋\nأنا مهتم بباقة «${pkg.name}» (${priceText}) ضمن خدمة «${serviceName}».\nهل يمكنكم تزويدي بالتفاصيل والخطوات التالية للبدء؟`;
 }
 
 export function getOrderWhatsAppMessage(
@@ -63,7 +63,7 @@ export function getOrderWhatsAppMessage(
   lang: Lang = "ar"
 ): string {
   if (lang === "en") {
-    return `Hello STAKY 👋\nI just submitted a project request (#${reference}).\nName: ${fullName}\nService: ${serviceName}\nPackage: ${packageName}\nLooking forward to discussing the details.`;
+    return `Hello STAKY STORE 👋\nI just submitted a project request (#${reference}).\nName: ${fullName}\nService: ${serviceName}\nPackage: ${packageName}\nLooking forward to discussing the details.`;
   }
-  return `مرحباً وكالة STAKY 👋\nلقد أرسلت طلب مشروع جديد برقم مرجعي (#${reference}).\nالاسم: ${fullName}\nالخدمة: ${serviceName}\nالباقة: ${packageName}\nبانتظار تواصلكم لمناقشة التفاصيل.`;
+  return `مرحباً STAKY STORE 👋\nلقد أرسلت طلب مشروع جديد برقم مرجعي (#${reference}).\nالاسم: ${fullName}\nالخدمة: ${serviceName}\nالباقة: ${packageName}\nبانتظار تواصلكم لمناقشة التفاصيل.`;
 }

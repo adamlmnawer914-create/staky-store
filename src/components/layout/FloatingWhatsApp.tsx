@@ -9,8 +9,8 @@ export function FloatingWhatsApp() {
   const { lang, store } = useApp();
   const waUrl = buildWhatsAppUrl(
     lang === "ar"
-      ? "مرحباً وكالة STAKY 👋 أتصفح منصة STAKY STORE وأرغب في الاستشارة حول مشروعي."
-      : "Hello STAKY 👋 I'm browsing STAKY STORE and would love advice on my project.",
+      ? "مرحباً STAKY STORE 👋 أتصفح المنصة وأرغب في الاستشارة حول مشروعي."
+      : "Hello STAKY STORE 👋 I'm browsing the platform and would love advice on my project.",
     store.settings.whatsappNumber
   );
 

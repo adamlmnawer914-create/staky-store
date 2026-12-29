@@ -19,6 +19,7 @@ import {
   Phone,
   CheckCircle2,
   SlidersHorizontal,
+  ExternalLink,
 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { Hero3DScene } from "@/components/home/Hero3DScene";
@@ -36,8 +37,8 @@ export function HomeClient() {
   const popularPackages = packages.filter((p) => p.isPopular).slice(0, 6);
   const waUrl = buildWhatsAppUrl(
     lang === "ar"
-      ? "مرحباً وكالة STAKY 👋 أرغب في استشارة لاختيار الخدمة والباقة الأنسب لمشروعي."
-      : "Hello STAKY 👋 I would like advice choosing the right service and package.",
+      ? "مرحباً STAKY STORE 👋 أرغب في استشارة لاختيار الخدمة والباقة الأنسب لمشروعي."
+      : "Hello STAKY STORE 👋 I would like advice choosing the right service and package.",
     settings.whatsappNumber
   );
 
@@ -200,8 +201,8 @@ export function HomeClient() {
                 className="mt-4 mx-auto lg:mx-0 max-w-2xl text-base sm:text-lg text-staky-slate leading-relaxed"
               >
                 {lang === "ar"
-                  ? "المنصة الرسمية لوكالة STAKY لاستعراض 8 خدمات رقمية متكاملة و 69 باقة واضحة — من صفحات الهبوط والمتاجر الإلكترونية حتى تطبيقات الهاتف والأنظمة والذكاء الاصطناعي والهوية البصرية."
-                  : "Explore STAKY's official platform featuring 8 integrated digital services and 69 transparent packages—from landing pages & e-commerce to mobile apps, AI automation, branding & motion."}
+                  ? "المنصة الرسمية لـ STAKY STORE لاستعراض 8 خدمات رقمية متكاملة و 69 باقة واضحة — من صفحات الهبوط والمتاجر الإلكترونية حتى تطبيقات الهاتف والأنظمة والذكاء الاصطناعي والهوية البصرية."
+                  : "Explore STAKY STORE's official platform featuring 8 integrated digital services and 69 transparent packages—from landing pages & e-commerce to mobile apps, AI automation, branding & motion."}
               </motion.p>
 
               {/* CTA Buttons */}
@@ -258,7 +259,7 @@ export function HomeClient() {
       <section id="services" className="relative py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            badge={lang === "ar" ? "خدمات وكالة STAKY" : "STAKY Core Services"}
+            badge={lang === "ar" ? "خدمات STAKY STORE" : "STAKY STORE Services"}
             title={
               lang === "ar" ? (
                 <>
@@ -391,7 +392,7 @@ export function HomeClient() {
       <section className="relative py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            badge={lang === "ar" ? "كيف نعمل في STAKY؟" : "Our Process"}
+            badge={lang === "ar" ? "كيف نعمل في STAKY STORE؟" : "Our Process at STAKY STORE"}
             title={
               lang === "ar"
                 ? "رحلة واضحة من الفكرة إلى الإطلاق"
@@ -486,13 +487,26 @@ export function HomeClient() {
                         </span>
                       ))}
                     </div>
-                    <Link
-                      href={`/services/${item.serviceSlug}`}
-                      className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-violet-700 hover:gap-2 transition-all"
-                    >
-                      <span>{lang === "ar" ? "استكشف هذه الخدمة" : "Explore this service"}</span>
-                      <ArrowUpLeft className="h-3.5 w-3.5" />
-                    </Link>
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                      <Link
+                        href={`/services/${item.serviceSlug}`}
+                        className="inline-flex items-center gap-1 text-xs font-extrabold text-violet-700 hover:gap-2 transition-all"
+                      >
+                        <span>{lang === "ar" ? "استكشف الخدمة" : "Explore service"}</span>
+                        <ArrowUpLeft className="h-3.5 w-3.5" />
+                      </Link>
+                      {item.previewUrl && (
+                        <a
+                          href={item.previewUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-3.5 py-1.5 text-[11px] font-extrabold text-white shadow-sm hover:opacity-95 transition"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                          <span>{lang === "ar" ? "معاينة حية" : "Live Demo"}</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </Reveal>
@@ -505,7 +519,7 @@ export function HomeClient() {
       <section id="why-staky" className="relative py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            badge={lang === "ar" ? "لماذا تختار STAKY؟" : "Why STAKY"}
+            badge={lang === "ar" ? "لماذا تختار STAKY STORE؟" : "Why STAKY STORE"}
             title={
               lang === "ar"
                 ? "شريك رقمي يجمع الإبداع والوضوح والأداء"
@@ -608,7 +622,7 @@ export function HomeClient() {
                 <div className="lg:col-span-8 text-center lg:text-start">
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/18 backdrop-blur-md px-4 py-1.5 text-xs font-bold mb-5 ring-1 ring-white/25">
                     <Sparkles className="h-3.5 w-3.5 text-amber-200" />
-                    <span>STAKY — Make Ideas Move.</span>
+                    <span>STAKY STORE — Make Ideas Move.</span>
                   </span>
                   <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
                     {lang === "ar"

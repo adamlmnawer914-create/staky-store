@@ -10,6 +10,7 @@ interface RawPkgSpec {
   revisions: [string, string];
   tagline: [string, string];
   bestFor: [string, string];
+  demoUrl?: string;
   features: [string, string][];
   limits: [string, string][];
   notIncluded: [string, string][];
@@ -63,6 +64,7 @@ function buildPackages(
       notIncluded,
       addons,
       bestFor: { ar: spec.bestFor[0], en: spec.bestFor[1] },
+      ...(spec.demoUrl ? { demoUrl: spec.demoUrl } : {}),
     };
   });
 }
@@ -72,6 +74,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
   {
     name: "Landing Mini",
     price: 350,
+    demoUrl: "https://staky-landing-mini.vercel.app/",
     delivery: ["24 - 48 ساعة", "24 - 48 hours"],
     revisions: ["تعديل واحد", "1 revision"],
     tagline: ["صفحة هبوط مصغّرة سريعة لإطلاق عرض أو منتج واحد فوراً.", "Compact, fast landing page to launch a single offer quickly."],
@@ -286,6 +289,7 @@ const ecommercePackages = buildPackages("srv-web", "web-design-development", "gr
   {
     name: "Store Mini",
     price: 1200,
+    demoUrl: "https://staky-store-mini.vercel.app/",
     delivery: ["3 - 4 أيام", "3 - 4 days"],
     revisions: ["تعديلان", "2 revisions"],
     tagline: ["متجر إلكتروني انطلاقي أنيق لبدء البيع أونلاين بسرعة.", "Sleek starter store to begin selling online immediately."],

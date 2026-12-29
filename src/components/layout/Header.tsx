@@ -55,8 +55,8 @@ export function Header() {
               className="h-9 sm:h-10 w-auto object-contain"
             />
           </div>
-          <span className="hidden xl:inline-flex items-center rounded-full bg-gradient-to-r from-violet-50 to-pink-50 px-2.5 py-1 text-[11px] font-extrabold tracking-wider text-violet-700 ring-1 ring-violet-100">
-            STORE
+          <span className="inline-flex items-center rounded-full bg-gradient-to-r from-violet-50 to-pink-50 px-2.5 py-1 text-[11px] font-extrabold tracking-wider text-violet-700 ring-1 ring-violet-100">
+            STAKY STORE
           </span>
         </Link>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ArrowUpLeft, Sparkles, Clock } from "lucide-react";
+import { Check, ArrowUpLeft, Sparkles, Clock, ExternalLink } from "lucide-react";
 import type { PackageItem } from "@/types/store";
 import { useApp } from "@/components/providers/AppProvider";
 import { cn, formatPackagePrice } from "@/lib/utils";
@@ -91,6 +91,17 @@ export function PackageCard({
 
       {/* Actions */}
       <div className="mt-6 grid grid-cols-1 gap-2">
+        {pkg.demoUrl && (
+          <a
+            href={pkg.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-emerald-50 to-cyan-50 px-4 py-2.5 text-xs font-extrabold text-emerald-700 ring-1 ring-emerald-200/80 hover:from-emerald-100 hover:to-cyan-100 transition"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span>{lang === "ar" ? "معاينة نموذج حي (Live Demo)" : "View Live Demo"}</span>
+          </a>
+        )}
         <Link
           href={`/packages/${pkg.slug}`}
           className={cn(

@@ -95,6 +95,7 @@ export interface PackageItem {
   notIncluded: LocalizedText[];
   addons: PackageAddon[];
   bestFor: LocalizedText;
+  demoUrl?: string;
 }
 
 export interface PortfolioItem {

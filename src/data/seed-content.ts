@@ -2,7 +2,7 @@ import type { FAQItem, PortfolioItem, SiteSettings } from "@/types/store";
 import { DISPLAY_PHONE, WHATSAPP_NUMBER } from "@/lib/utils";
 
 export const SEED_SETTINGS: SiteSettings = {
-  brandName: "STAKY",
+  brandName: "STAKY STORE",
   storeName: "STAKY STORE",
   slogan: "Make Ideas Move.",
   heroTitle: {
@@ -10,8 +10,8 @@ export const SEED_SETTINGS: SiteSettings = {
     en: "We turn your ideas into extraordinary digital experiences.",
   },
   heroSubtitle: {
-    ar: "From Ideas to Digital Excellence — منصة STAKY الرسمية لاستعراض جميع خدماتنا الرقمية الثماني وباقاتها الشاملة الـ 69 بكل وضوح وشفافية.",
-    en: "From Ideas to Digital Excellence — STAKY's official platform showcasing our 8 core digital services and 69 transparent packages.",
+    ar: "From Ideas to Digital Excellence — منصة STAKY STORE الرسمية لاستعراض جميع خدماتنا الرقمية الثماني وباقاتها الشاملة الـ 69 بكل وضوح وشفافية.",
+    en: "From Ideas to Digital Excellence — STAKY STORE's official platform showcasing our 8 core digital services and 69 transparent packages.",
   },
   whatsappNumber: WHATSAPP_NUMBER,
   displayPhone: DISPLAY_PHONE,
@@ -33,35 +33,37 @@ export const SEED_SETTINGS: SiteSettings = {
 export const SEED_PORTFOLIO: PortfolioItem[] = [
   {
     id: "port-01",
-    title: { ar: "منصة Aura للتجميل والعطور", en: "Aura Beauty & Fragrance Store" },
+    title: { ar: "نموذج Store Mini — متجر إلكتروني (1,200 DH)", en: "Store Mini — E-commerce Demo (1,200 DH)" },
     serviceSlug: "web-design-development",
-    serviceLabel: { ar: "المتاجر الإلكترونية", en: "E-commerce" },
+    serviceLabel: { ar: "المتاجر الإلكترونية • Store Mini", en: "E-commerce • Store Mini" },
     category: "ecommerce",
-    badge: "Concept",
+    badge: "Demo",
     description: {
-      ar: "نموذج استعراضي لمتجر إلكتروني فاخر بواجهة Glassmorphism وسلة شراء سريعة وتجربة Mobile-First.",
-      en: "Concept showcase of a luxury DTC beauty store featuring Glassmorphism cards and a frictionless mobile cart.",
+      ar: "نموذج حي رسمي من أعمال STAKY STORE لباقة Store Mini بسعر 1,200 DH — يوضح مستوى التصميم، سرعة التصفح، وسلة الشراء على الهاتف والحاسوب.",
+      en: "Official live STAKY STORE demo for the Store Mini package (1,200 DH), showcasing storefront polish, mobile speed, and checkout flow.",
     },
-    tags: ["Next.js", "E-commerce", "RTL/LTR"],
+    tags: ["Store Mini", "1,200 DH", "Live Demo"],
     gradient: "from-pink-500 via-rose-400 to-orange-400",
     accent: "#EC4899",
+    previewUrl: "https://staky-store-mini.vercel.app/",
     visualType: "ecommerce",
     isVisible: true,
   },
   {
     id: "port-02",
-    title: { ar: "صفحة هبوط Pulse لإطلاق تطبيق", en: "Pulse App Launch Landing Page" },
+    title: { ar: "نموذج Landing Mini — صفحة هبوط (350 DH)", en: "Landing Mini — Landing Page Demo (350 DH)" },
     serviceSlug: "web-design-development",
-    serviceLabel: { ar: "صفحات الهبوط", en: "Landing Pages" },
+    serviceLabel: { ar: "صفحات الهبوط • Landing Mini", en: "Landing Pages • Landing Mini" },
     category: "landing",
     badge: "Demo",
     description: {
-      ar: "نموذج تجريبي لصفحة هبوط عالية التحويل مع أنيميشن ناعمة ونموذج طلب مباشر وربط WhatsApp.",
-      en: "Interactive demo landing page engineered for paid ads with smooth motion and instant WhatsApp routing.",
+      ar: "نموذج حي رسمي من أعمال STAKY STORE لباقة Landing Mini بسعر 350 DH — يوضح جودة التصميم وسرعة الإطلاق وتوجيه الزائر مباشرة نحو الطلب.",
+      en: "Official live STAKY STORE demo for the Landing Mini package (350 DH), demonstrating clean visual hierarchy and direct conversion flow.",
     },
-    tags: ["Landing Page", "Framer Motion", "Conversion"],
+    tags: ["Landing Mini", "350 DH", "Live Demo"],
     gradient: "from-violet-600 via-indigo-500 to-cyan-400",
     accent: "#6366F1",
+    previewUrl: "https://staky-landing-mini.vercel.app/",
     visualType: "landing",
     isVisible: true,
   },
@@ -101,7 +103,7 @@ export const SEED_PORTFOLIO: PortfolioItem[] = [
   },
   {
     id: "port-05",
-    title: { ar: "مساعد STAKY AI لخدمة العملاء", en: "Smart Support AI Assistant" },
+    title: { ar: "مساعد STAKY STORE AI لخدمة العملاء", en: "STAKY STORE AI Support Assistant" },
     serviceSlug: "ai-automation",
     serviceLabel: { ar: "الذكاء الاصطناعي", en: "AI & Automation" },
     category: "ai",
@@ -168,7 +170,7 @@ export const SEED_FAQS: FAQItem[] = [
     question: { ar: "هل أسعار الخدمات الست الأخيرة ثابتة أم قابلة للتحديث؟", en: "Are prices for the last 6 services fixed?" },
     answer: {
       ar: "الأسعار المعروضة للخدمات الست الأخيرة (التطبيقات، البرمجيات، الذكاء الاصطناعي، الهوية البصرية، UI/UX، الموشن جرافيك، والتسويق الرقمي) هي أسعار أولية مقترحة ومخزّنة بشكل ديناميكي قابل للتعديل المباشر من لوحة الإدارة قبل الاعتماد النهائي.",
-      en: "Prices for those services are dynamic proposed baselines editable directly from STAKY's protected Admin Dashboard before final publication.",
+      en: "Prices for those services are dynamic proposed baselines editable directly from STAKY STORE's protected Admin Dashboard before final publication.",
     },
     category: "general",
   },
@@ -183,7 +185,7 @@ export const SEED_FAQS: FAQItem[] = [
   },
   {
     id: "faq-6",
-    question: { ar: "كيف أتواصل مباشرة مع فريق STAKY؟", en: "How can I reach the STAKY team directly?" },
+    question: { ar: "كيف أتواصل مباشرة مع فريق STAKY STORE؟", en: "How can I reach the STAKY STORE team directly?" },
     answer: {
       ar: "يمكنك إرسال طلب مشروع من داخل أي صفحة باقة، أو التواصل معنا فوراً عبر WhatsApp على الرقم الرسمي +212 658-230-526 مع تضمين اسم الخدمة والباقة تلقائياً.",
       en: "Submit a project request from any package page, or reach us directly on WhatsApp at +212 658-230-526 with your chosen service and package pre-filled.",

@@ -14,6 +14,7 @@ import {
   Sparkles,
   Info,
   ShieldAlert,
+  ExternalLink,
 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import {
@@ -240,6 +241,17 @@ export function PackageDetailClient({ slug }: { slug: string }) {
             )}
 
             <div className="mt-6 space-y-3">
+              {pkg.demoUrl && (
+                <a
+                  href={pkg.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-50 via-violet-50 to-pink-50 px-6 py-3.5 text-sm font-extrabold text-violet-700 ring-1 ring-violet-200 hover:from-blue-100 hover:to-pink-100 transition"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  <span>{lang === "ar" ? "معاينة نموذج حي لهذه الباقة" : "Preview Live Demo"}</span>
+                </a>
+              )}
               <Link
                 href={`/order?service=${pkg.serviceSlug}&package=${pkg.id}`}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-2xl staky-gradient-btn px-6 py-4 text-sm sm:text-base font-extrabold text-white"

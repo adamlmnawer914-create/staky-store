@@ -11,8 +11,8 @@ export function Footer() {
 
   const waUrl = buildWhatsAppUrl(
     lang === "ar"
-      ? "مرحباً وكالة STAKY 👋 أرغب في التواصل معكم بخصوص مشروع رقمي."
-      : "Hello STAKY 👋 I would like to discuss a digital project.",
+      ? "مرحباً STAKY STORE 👋 أرغب في التواصل معكم بخصوص مشروع رقمي."
+      : "Hello STAKY STORE 👋 I would like to discuss a digital project.",
     settings.whatsappNumber
   );
 
@@ -34,8 +34,8 @@ export function Footer() {
             </div>
             <p className="text-sm text-staky-slate leading-relaxed max-w-sm">
               {lang === "ar"
-                ? "المنصة الرسمية الشاملة لوكالة STAKY الرقمية. نجمع الإبداع البصري والهندسة البرمجية والذكاء الاصطناعي لبناء تجارب رقمية تتحرك وتحقق النتائج."
-                : "The official platform of STAKY Digital Agency. Combining visual craft, modern engineering, and practical AI to build digital experiences that move."}
+                ? "المنصة الرسمية الشاملة لمتجر ووكالة STAKY STORE الرقمية. نجمع الإبداع البصري والهندسة البرمجية والذكاء الاصطناعي لبناء تجارب رقمية تتحرك وتحقق النتائج."
+                : "The official platform of STAKY STORE Digital Agency. Combining visual craft, modern engineering, and practical AI to build digital experiences that move."}
             </p>
             <div className="flex flex-wrap gap-2">
               <a
