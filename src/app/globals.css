@@ -86,6 +86,106 @@ body {
   transform: translateY(0px) scale(0.985);
 }
 
+/* Luxury 3D CTA Button — STAKY STORE Palette (Purple -> Blue -> Pink -> Orange) */
+.btn-staky-3d {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #7c3aed 0%, #2563eb 34%, #ec4899 68%, #f97316 100%);
+  background-size: 220% 220%;
+  box-shadow:
+    0 16px 34px -8px rgba(124, 58, 237, 0.5),
+    0 6px 0 0 rgba(76, 29, 149, 0.45),
+    inset 0 2px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-position 0.55s ease;
+}
+
+.btn-staky-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.38) 50%, transparent 78%);
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-staky-3d:hover {
+  background-position: 100% 50%;
+  transform: translateY(-3px) scale(1.015);
+  box-shadow:
+    0 24px 44px -10px rgba(236, 72, 153, 0.52),
+    0 9px 0 0 rgba(76, 29, 149, 0.38),
+    inset 0 2px 2px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.btn-staky-3d:hover::before {
+  transform: translateX(130%);
+}
+
+.btn-staky-3d:active {
+  transform: translateY(2px) scale(0.985);
+  box-shadow:
+    0 8px 18px -6px rgba(124, 58, 237, 0.45),
+    0 2px 0 0 rgba(76, 29, 149, 0.45),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Luxury 3D Emerald Button — WhatsApp */
+.btn-whatsapp-3d {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #059669 0%, #10b981 48%, #22c55e 100%);
+  background-size: 200% 200%;
+  box-shadow:
+    0 16px 34px -8px rgba(16, 185, 129, 0.52),
+    0 6px 0 0 rgba(6, 95, 70, 0.48),
+    inset 0 2px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-position 0.5s ease;
+}
+
+.btn-whatsapp-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%);
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-whatsapp-3d:hover {
+  background-position: 100% 50%;
+  transform: translateY(-3px) scale(1.015);
+  box-shadow:
+    0 24px 44px -10px rgba(16, 185, 129, 0.6),
+    0 9px 0 0 rgba(6, 95, 70, 0.42),
+    inset 0 2px 2px rgba(255, 255, 255, 0.62),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.btn-whatsapp-3d:hover::before {
+  transform: translateX(130%);
+}
+
+.btn-whatsapp-3d:active {
+  transform: translateY(2px) scale(0.985);
+  box-shadow:
+    0 8px 18px -6px rgba(16, 185, 129, 0.45),
+    0 2px 0 0 rgba(6, 95, 70, 0.45),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
 /* Subtle dot mesh pattern */
 .bg-soft-grid {
   background-image: radial-gradient(rgba(99, 102, 241, 0.11) 1px, transparent 1px);

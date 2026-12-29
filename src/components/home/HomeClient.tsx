@@ -646,22 +646,26 @@ export function HomeClient() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 flex flex-col gap-3.5">
+                <div className="lg:col-span-4 flex flex-col gap-4">
                   <Link
                     href="/order"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm sm:text-base font-extrabold text-violet-700 shadow-lg hover:bg-amber-50 transition"
+                    className="group btn-staky-3d inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold text-white tracking-wide"
                   >
-                    <span>{lang === "ar" ? "اطلب مشروعك الآن" : "Start Your Project"}</span>
-                    <ArrowUpLeft className="h-5 w-5" />
+                    <span className="relative z-10">{lang === "ar" ? "اطلب مشروعك الآن" : "Start Your Project"}</span>
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/22 backdrop-blur-sm ring-1 ring-white/35 transition-transform duration-300 group-hover:-translate-x-1 group-hover:-translate-y-0.5">
+                      <ArrowUpLeft className="h-4.5 w-4.5" />
+                    </span>
                   </Link>
                   <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-4 text-sm sm:text-base font-extrabold text-white shadow-lg hover:bg-emerald-600 transition ring-1 ring-white/25"
+                    className="group btn-whatsapp-3d inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold text-white tracking-wide"
                   >
-                    <MessageCircle className="h-5 w-5" />
-                    <span>{lang === "ar" ? "تواصل عبر WhatsApp" : "Chat on WhatsApp"}</span>
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/22 backdrop-blur-sm ring-1 ring-white/35 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                      <MessageCircle className="h-4.5 w-4.5" />
+                    </span>
+                    <span className="relative z-10">{lang === "ar" ? "تواصل عبر WhatsApp" : "Chat on WhatsApp"}</span>
                   </a>
                 </div>
               </div>

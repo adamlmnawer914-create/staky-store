@@ -41,11 +41,19 @@ export const metadata: Metadata = {
     "موشن جرافيك",
     "التسويق الرقمي",
   ],
+  icons: {
+    icon: [
+      { url: "/images/staky-logo-stacked.jpg", type: "image/jpeg" },
+    ],
+    shortcut: "/images/staky-logo-stacked.jpg",
+    apple: "/images/staky-logo-stacked.jpg",
+  },
   openGraph: {
     title: "STAKY STORE — Make Ideas Move.",
     description: "نحوّل أفكارك إلى تجارب رقمية استثنائية. استعرض 8 خدمات و 69 باقة رقمية.",
     type: "website",
     locale: "ar_MA",
+    images: ["/images/staky-logo-horizontal.jpg"],
   },
 };
 

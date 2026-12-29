@@ -24,6 +24,7 @@ import {
   formatPackagePrice,
   getPackageWhatsAppMessage,
 } from "@/lib/utils";
+import { getPackageTheme } from "@/lib/package-themes";
 
 export function PackageDetailClient({ slug }: { slug: string }) {
   const { lang, store } = useApp();
@@ -50,6 +51,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
     .filter((p) => p.groupId === pkg.groupId)
     .sort((a, b) => a.tierOrder - b.tierOrder);
   const priceInfo = formatPackagePrice(pkg, lang);
+  const theme = getPackageTheme(pkg.slug, pkg.tierOrder);
 
   const waUrl = buildWhatsAppUrl(
     getPackageWhatsAppMessage(service?.name[lang] || pkg.serviceSlug, pkg, lang),
@@ -216,7 +218,8 @@ export function PackageDetailClient({ slug }: { slug: string }) {
 
         {/* Sticky Order Card */}
         <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
-          <div className="glass-card-strong rounded-[2rem] p-6 sm:p-7 ring-2 ring-violet-500/25">
+          <div className={cn("glass-card-strong rounded-[2rem] p-6 sm:p-7 ring-2 relative overflow-hidden", theme.ring)}>
+            <div className={cn("absolute inset-x-0 top-0 h-2 bg-gradient-to-r", theme.gradient)} />
             {priceInfo.prefix && (
               <p className="text-xs font-extrabold text-violet-600 mb-1">{priceInfo.prefix}</p>
             )}
@@ -254,19 +257,19 @@ export function PackageDetailClient({ slug }: { slug: string }) {
               )}
               <Link
                 href={`/order?service=${pkg.serviceSlug}&package=${pkg.id}`}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-2xl staky-gradient-btn px-6 py-4 text-sm sm:text-base font-extrabold text-white"
+                className="group btn-staky-3d w-full inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold text-white"
               >
-                <span>{lang === "ar" ? "اطلب هذه الباقة" : "Order This Package"}</span>
-                <ArrowUpLeft className="h-5 w-5" />
+                <span className="relative z-10">{lang === "ar" ? "اطلب هذه الباقة" : "Order This Package"}</span>
+                <ArrowUpLeft className="relative z-10 h-5 w-5 transition-transform group-hover:-translate-x-1 group-hover:-translate-y-0.5" />
               </Link>
               <a
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-emerald-600 transition"
+                className="group btn-whatsapp-3d w-full inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-extrabold text-white"
               >
-                <MessageCircle className="h-5 w-5" />
-                <span>{lang === "ar" ? "استفسر عبر WhatsApp" : "Ask via WhatsApp"}</span>
+                <MessageCircle className="relative z-10 h-5 w-5 transition-transform group-hover:scale-110" />
+                <span className="relative z-10">{lang === "ar" ? "استفسر عبر WhatsApp" : "Ask via WhatsApp"}</span>
               </a>
             </div>
 
