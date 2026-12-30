@@ -247,7 +247,11 @@ export function SoftwareShowcase({ service, packages }: { service: Service; pack
 
       {/* ==================== PACKAGES ==================== */}
       <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <SectionHeader badge={lang === "ar" ? "باقات الأنظمة" : "Software Packages"} title={lang === "ar" ? "6 باقات مخصصة من الأدوات المركّزة حتى ERP المؤسساتي" : "6 Custom Software Tiers"} />
+        <SectionHeader
+          badge={lang === "ar" ? "باقات الأنظمة" : "Software Packages"}
+          title={lang === "ar" ? "أدر أعمالك بذكاء وسيطرة كاملة" : "Run Your Operations With Total Clarity"}
+          subtitle={lang === "ar" ? `${packages.length} باقات متاحة للأنظمة المخصصة ولوحات التحكم` : `${packages.length} packages available for custom systems & dashboards`}
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {packages.map((pkg) => (
             <PackageCard key={pkg.id} pkg={pkg} serviceName="Systems" />

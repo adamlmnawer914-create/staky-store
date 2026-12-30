@@ -239,7 +239,11 @@ export function BrandingShowcase({ service, packages }: { service: Service; pack
 
       {/* ==================== PACKAGES ==================== */}
       <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <SectionHeader badge={lang === "ar" ? "باقات الهوية البصرية" : "Branding Packages"} title={lang === "ar" ? "6 باقات لبناء علامة تجارية لا تُنسى" : "6 Brand Identity Packages"} />
+        <SectionHeader
+          badge={lang === "ar" ? "باقات الهوية البصرية" : "Branding Packages"}
+          title={lang === "ar" ? "هوية تُعرف قبل أن تُقرأ" : "A Brand Recognized Before a Word Is Read"}
+          subtitle={lang === "ar" ? `${packages.length} باقات متاحة لبناء علامتك التجارية` : `${packages.length} packages available for your brand identity`}
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {packages.map((pkg) => (
             <PackageCard key={pkg.id} pkg={pkg} serviceName="Branding" />

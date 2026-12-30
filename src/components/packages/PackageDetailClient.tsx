@@ -224,9 +224,21 @@ export function PackageDetailClient({ slug }: { slug: string }) {
               borderColor: theme.border,
               boxShadow: theme.shadow,
             }}
-            className="rounded-[2rem] p-6 sm:p-7 border-2 relative overflow-hidden"
+            className={cn(
+              "rounded-[2rem] p-6 sm:p-7 border-2 relative overflow-hidden",
+              theme.isLuxury && "ring-1 ring-amber-400/60"
+            )}
           >
             <div style={{ background: theme.topBar }} className="absolute inset-x-0 top-0 h-2.5" />
+            {theme.isLuxury && theme.luxuryLabel && (
+              <span
+                style={{ background: theme.badgeBg, color: theme.badgeText }}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold mb-3 border border-amber-400/40"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>{theme.luxuryLabel[lang]}</span>
+              </span>
+            )}
             {priceInfo.prefix && (
               <p className="text-xs font-extrabold text-violet-600 mb-1">{priceInfo.prefix}</p>
             )}

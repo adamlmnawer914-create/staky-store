@@ -452,15 +452,11 @@ export function MobileAppShowcase({
       <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <SectionHeader
           badge={lang === "ar" ? "باقات تطوير التطبيقات" : "Mobile App Packages"}
-          title={
-            lang === "ar"
-              ? `11 باقة مرنة من الفكرة حتى المنظومة المؤسساتية`
-              : `11 Flexible Tiers From MVP to Enterprise`
-          }
+          title={lang === "ar" ? "تطبيقك في جيب كل عميل" : "Your App in Every Customer's Pocket"}
           subtitle={
             lang === "ar"
-              ? "كل باقة تحمل لوناً مميزاً وتفاصيل كاملة — اضغط على أي باقة للاطلاع على حدود العمل والإضافات والطلب المباشر."
-              : "Every package has a distinct visual identity and full breakdown — open any tier to review scope and request it."
+              ? `${packages.length} باقة متاحة لنظامي Android و iOS`
+              : `${packages.length} packages available for Android & iOS`
           }
         />
 

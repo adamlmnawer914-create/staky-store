@@ -247,7 +247,11 @@ export function MarketingShowcase({ service, packages }: { service: Service; pac
 
       {/* ==================== PACKAGES ==================== */}
       <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <SectionHeader badge={lang === "ar" ? "الباقات الشهرية" : "Monthly Plans"} title={lang === "ar" ? "6 باقات تسويق رقمي شهرية مرنة" : "6 Monthly Marketing Retainers"} />
+        <SectionHeader
+          badge={lang === "ar" ? "الباقات الشهرية" : "Monthly Plans"}
+          title={lang === "ar" ? "حوّل الانتباه إلى مبيعات مستمرة" : "Turn Attention Into Consistent Sales"}
+          subtitle={lang === "ar" ? `${packages.length} باقات شهرية متاحة للنمو والتسويق الرقمي` : `${packages.length} monthly plans available for growth & marketing`}
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {packages.map((pkg) => (
             <PackageCard key={pkg.id} pkg={pkg} serviceName="Monthly Plan" />

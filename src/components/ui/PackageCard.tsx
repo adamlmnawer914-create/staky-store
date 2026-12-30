@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ArrowUpLeft, Sparkles, Clock, ExternalLink } from "lucide-react";
+import { Check, ArrowUpLeft, Sparkles, Clock, ExternalLink, Crown } from "lucide-react";
 import type { PackageItem } from "@/types/store";
 import { useApp } from "@/components/providers/AppProvider";
-import { formatPackagePrice } from "@/lib/utils";
+import { formatPackagePrice, cn } from "@/lib/utils";
 import { getPackageTheme } from "@/lib/package-themes";
 
 export function PackageCard({
@@ -18,20 +18,24 @@ export function PackageCard({
   const { lang } = useApp();
   const priceInfo = formatPackagePrice(pkg, lang);
   const theme = getPackageTheme(pkg.slug, pkg.tierOrder);
+  const isLux = Boolean(theme.isLuxury);
 
   return (
     <div
       style={{
         background: theme.cardBg,
-        borderColor: pkg.isPopular ? theme.primary : theme.border,
+        borderColor: pkg.isPopular && !isLux ? theme.primary : theme.border,
         boxShadow: theme.shadow,
       }}
-      className="group relative flex h-full flex-col rounded-3xl p-5 sm:p-6 border-2 transition-transform duration-200 hover:-translate-y-1.5 overflow-hidden"
+      className={cn(
+        "group relative flex h-full flex-col rounded-3xl p-5 sm:p-6 border-2 transition-transform duration-200 hover:-translate-y-1.5 overflow-hidden",
+        isLux && "ring-1 ring-amber-400/50"
+      )}
     >
-      {/* Signature vibrant top gradient bar */}
+      {/* Signature vibrant or gold-metallic top bar */}
       <div
         style={{ background: theme.topBar }}
-        className="absolute inset-x-0 top-0 h-2"
+        className={cn("absolute inset-x-0 top-0", isLux ? "h-2.5" : "h-2")}
       />
 
       {/* Header row */}
@@ -51,11 +55,18 @@ export function PackageCard({
         </div>
 
         <div className="flex flex-col items-end gap-1 shrink-0">
-          {pkg.isPopular && (
+          {isLux && theme.luxuryLabel && (
             <span
-              style={{
-                background: theme.buttonGradient,
-              }}
+              style={{ background: theme.badgeBg, color: theme.badgeText }}
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold shadow-sm border border-amber-400/40"
+            >
+              <Crown className="h-3 w-3" />
+              <span>{theme.luxuryLabel[lang].split("•")[0].trim()}</span>
+            </span>
+          )}
+          {!isLux && pkg.isPopular && (
+            <span
+              style={{ background: theme.buttonGradient }}
               className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold text-white shadow-sm"
             >
               <Sparkles className="h-3 w-3" />
@@ -74,7 +85,7 @@ export function PackageCard({
         {pkg.tagline[lang]}
       </p>
 
-      {/* Richly tinted price showcase box */}
+      {/* Price showcase box — Dark prestigious vault look for luxury tiers */}
       <div
         style={{
           background: theme.priceBg,
@@ -84,7 +95,7 @@ export function PackageCard({
       >
         {priceInfo.prefix && (
           <p
-            style={{ color: theme.text }}
+            style={{ color: isLux ? "#FDE047" : theme.text }}
             className="text-[11px] font-extrabold mb-0.5"
           >
             {priceInfo.prefix}
@@ -92,24 +103,27 @@ export function PackageCard({
         )}
         <div className="flex items-baseline gap-1.5 flex-wrap">
           <span
-            className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900"
+            className={cn(
+              "text-2xl sm:text-3xl font-black tracking-tight",
+              isLux ? "text-white" : "text-slate-900"
+            )}
             dir="ltr"
           >
             {priceInfo.main}
           </span>
           {priceInfo.suffix && (
-            <span className="text-xs font-bold text-slate-600">
+            <span className={cn("text-xs font-bold", isLux ? "text-slate-200" : "text-slate-600")}>
               {priceInfo.suffix}
             </span>
           )}
         </div>
-        <div className="mt-2 flex items-center gap-1.5 text-[11px] font-bold text-slate-700">
-          <Clock style={{ color: theme.primary }} className="h-3.5 w-3.5 shrink-0" />
+        <div className={cn("mt-2 flex items-center gap-1.5 text-[11px] font-bold", isLux ? "text-amber-200" : "text-slate-700")}>
+          <Clock style={{ color: isLux ? "#FDE047" : theme.primary }} className="h-3.5 w-3.5 shrink-0" />
           <span>{pkg.deliveryDays[lang]}</span>
         </div>
       </div>
 
-      {/* Features with unique palette checkmark badges */}
+      {/* Features */}
       <ul className="mt-5 space-y-2.5 flex-1">
         {pkg.features.slice(0, 4).map((feat, i) => (
           <li
@@ -153,7 +167,7 @@ export function PackageCard({
         </Link>
         <Link
           href={`/order?service=${pkg.serviceSlug}&package=${pkg.id}`}
-          style={{ borderColor: theme.border, color: theme.text }}
+          style={{ borderColor: theme.border, color: isLux ? "#0F172A" : theme.text }}
           className="inline-flex items-center justify-center rounded-2xl bg-white/95 px-4 py-2.5 text-xs font-extrabold border hover:bg-white transition"
         >
           {lang === "ar" ? "اطلب هذه الباقة مباشرة" : "Order Directly"}

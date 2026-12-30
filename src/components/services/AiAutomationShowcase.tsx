@@ -243,7 +243,11 @@ export function AiAutomationShowcase({ service, packages }: { service: Service; 
 
       {/* ==================== PACKAGES ==================== */}
       <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <SectionHeader badge={lang === "ar" ? "باقات الذكاء الاصطناعي" : "AI Packages"} title={lang === "ar" ? "6 باقات عملية من المساعد الذكي حتى التحول الكامل" : "6 AI & Automation Packages"} />
+        <SectionHeader
+          badge={lang === "ar" ? "باقات الذكاء الاصطناعي" : "AI Packages"}
+          title={lang === "ar" ? "ذكاء اصطناعي يعمل بينما تنام" : "Smart AI That Works While You Sleep"}
+          subtitle={lang === "ar" ? `${packages.length} باقات متاحة للأتمتة والمساعدين الأذكياء` : `${packages.length} packages available for automation & AI agents`}
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {packages.map((pkg) => (
             <PackageCard key={pkg.id} pkg={pkg} serviceName="AI & Automation" />

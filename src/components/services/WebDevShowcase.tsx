@@ -367,7 +367,8 @@ export function WebDevShowcase({
       <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <SectionHeader
           badge={lang === "ar" ? "الباقات والأسعار" : "Packages & Pricing"}
-          title={lang === "ar" ? "اختر بين صفحات الهبوط أو المتاجر الإلكترونية" : "Choose Landing Pages or E-commerce Stores"}
+          title={lang === "ar" ? "واجهة رقمية تبيع عنك" : "Digital Storefronts Built to Sell"}
+          subtitle={lang === "ar" ? "22 باقة متاحة عبر صفحات الهبوط والمتاجر الإلكترونية" : "22 packages across Landing Pages & E-commerce Stores"}
         />
         <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
           {service.groups.map((grp) => {
