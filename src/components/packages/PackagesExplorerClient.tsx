@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import Link from "next/link";
+import { Search, SlidersHorizontal, ArrowUpLeft } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { PackageCard } from "@/components/ui/PackageCard";
+import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { SectionHeader } from "@/components/ui/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +34,8 @@ export function PackagesExplorerClient() {
     if (sortBy === "price_desc") return [...list].sort((a, b) => b.price - a.price);
     return list;
   }, [store.packages, selectedService, selectedGroup, search, sortBy]);
+
+  const shouldGroupByService = selectedService === "all" && sortBy === "order";
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
@@ -80,7 +84,7 @@ export function PackagesExplorerClient() {
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
               className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold text-staky-ink ring-1 ring-slate-200/70 focus:outline-none focus:ring-2 focus:ring-violet-500"
             >
-              <option value="order">{lang === "ar" ? "الترتيب الافتراضي" : "Default Order"}</option>
+              <option value="order">{lang === "ar" ? "الترتيب الافتراضي (حسب الخدمة)" : "Default Order (By Service)"}</option>
               <option value="price_asc">{lang === "ar" ? "السعر: من الأقل إلى الأعلى" : "Price: Low to High"}</option>
               <option value="price_desc">{lang === "ar" ? "السعر: من الأعلى إلى الأقل" : "Price: High to Low"}</option>
             </select>
@@ -163,7 +167,7 @@ export function PackagesExplorerClient() {
       </div>
 
       {/* Results count */}
-      <p className="text-xs font-bold text-staky-muted mb-5">
+      <p className="text-xs font-bold text-staky-muted mb-6">
         {lang === "ar"
           ? `تم العثور على ${filtered.length} باقة`
           : `Showing ${filtered.length} packages`}
@@ -174,6 +178,122 @@ export function PackagesExplorerClient() {
           <p className="text-lg font-extrabold text-staky-ink">
             {lang === "ar" ? "لا توجد باقات مطابقة للبحث" : "No matching packages found"}
           </p>
+        </div>
+      ) : shouldGroupByService ? (
+        <div className="space-y-16">
+          {store.services.map((srv) => {
+            const srvPackages = filtered.filter((p) => p.serviceId === srv.id);
+            if (srvPackages.length === 0) return null;
+
+            return (
+              <section key={srv.id} id={`service-${srv.slug}`} className="scroll-mt-24">
+                {/* Stylish Service Section Divider */}
+                <div className="relative mb-8">
+                  <div className="glass-card-strong rounded-3xl p-5 sm:p-6 overflow-hidden">
+                    <div
+                      className={cn(
+                        "absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r",
+                        srv.gradient
+                      )}
+                    />
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-start sm:items-center gap-4 min-w-0">
+                        <div
+                          className={cn(
+                            "flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md",
+                            srv.gradient
+                          )}
+                        >
+                          <DynamicIcon name={srv.icon} className="h-6 w-6" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 mb-1">
+                            <span
+                              className={cn(
+                                "inline-flex items-center rounded-full bg-gradient-to-r px-2.5 py-0.5 text-[11px] font-black text-white shadow-sm",
+                                srv.gradient
+                              )}
+                            >
+                              {srv.number}
+                            </span>
+                            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                              {srvPackages.length}{" "}
+                              {lang === "ar" ? "باقة" : "Packages"}
+                              {srv.isMonthly ? (lang === "ar" ? " شهرية" : " /mo") : ""}
+                            </span>
+                          </div>
+                          <h2 className="text-xl sm:text-2xl font-black text-staky-ink truncate">
+                            {srv.name[lang]}
+                          </h2>
+                          <p className="mt-1 text-xs sm:text-sm text-staky-slate line-clamp-2">
+                            {srv.tagline[lang]}
+                          </p>
+                        </div>
+                      </div>
+
+                      <Link
+                        href={`/services/${srv.slug}`}
+                        className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-900 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-violet-700 transition"
+                      >
+                        <span>{lang === "ar" ? "شرح الخدمة بالكامل" : "Service Details"}</span>
+                        <ArrowUpLeft className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sub-groups inside a service (e.g. Landing Pages vs E-commerce) */}
+                {srv.groups.length > 1 ? (
+                  <div className="space-y-10">
+                    {srv.groups.map((grp, gIdx) => {
+                      const grpPackages = srvPackages.filter((p) => p.groupId === grp.id);
+                      if (grpPackages.length === 0) return null;
+                      const letter = String.fromCharCode(65 + gIdx); // A, B
+                      return (
+                        <div key={grp.id}>
+                          <div className="flex items-center gap-3 mb-5">
+                            <span
+                              className={cn(
+                                "inline-flex items-center rounded-full bg-gradient-to-r px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm",
+                                srv.gradient
+                              )}
+                            >
+                              {letter} · {grp.label[lang]}
+                            </span>
+                            <div className="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent" />
+                            <span className="text-xs font-bold text-slate-500 shrink-0">
+                              {grpPackages.length} {lang === "ar" ? "باقة" : "Packages"}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {grpPackages.map((pkg) => (
+                              <PackageCard
+                                key={pkg.id}
+                                pkg={pkg}
+                                serviceName={grp.shortLabel[lang]}
+                                gradient={srv.gradient}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {srvPackages.map((pkg) => (
+                      <PackageCard
+                        key={pkg.id}
+                        pkg={pkg}
+                        serviceName={srv.shortTitle[lang]}
+                        gradient={srv.gradient}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+            );
+          })}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
