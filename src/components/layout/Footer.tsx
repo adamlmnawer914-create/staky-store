@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Phone, Mail, MapPin, MessageCircle, ShieldCheck, ArrowUpLeft } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, ArrowUpLeft } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
@@ -112,16 +112,11 @@ export function Footer() {
 
             <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-semibold text-staky-muted">
               <Link href="/packages" className="hover:text-violet-700 transition">
-                {lang === "ar" ? "جميع الباقات (69)" : "All 69 Packages"}
+                {lang === "ar" ? "جميع الباقات" : "All Packages"}
               </Link>
               <span>•</span>
               <Link href="/#faq" className="hover:text-violet-700 transition">
                 {lang === "ar" ? "الأسئلة الشائعة" : "FAQ"}
-              </Link>
-              <span>•</span>
-              <Link href="/admin" className="inline-flex items-center gap-1 hover:text-violet-700 transition">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>{lang === "ar" ? "لوحة الإدارة" : "Admin"}</span>
               </Link>
             </div>
           </div>
