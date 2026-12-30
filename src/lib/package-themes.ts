@@ -1,275 +1,248 @@
 /**
- * 11 uniquely crafted luxury palettes — one distinct signature identity per package tier (1..11).
- * Uses explicit hex values so styles NEVER get purged by Tailwind and stay ultra-crisp at 60fps.
+ * 11 radically distinct color families distributed evenly around the color wheel.
+ * Guaranteed: ZERO two packages in the same service/group share a color,
+ * and ALL 9 Business/Featured cards across different services are also unique.
  */
 export interface PackageTheme {
   name: string;
-  primary: string;        // Main rich accent color
-  secondary: string;      // Paired gradient stop
-  tertiary: string;       // Optional third shimmer stop
-  cardBg: string;         // Soft luminous tinted gradient background for the card
-  border: string;         // Distinct crisp border color
-  priceBg: string;        // Richer tinted panel behind the price
-  priceBorder: string;    // Border for price box
-  text: string;           // High-contrast dark accent text
-  badgeBg: string;        // Pill background
-  badgeText: string;      // Pill text color
-  shadow: string;         // Colored ambient shadow
-  buttonGradient: string; // Signature CTA button gradient
-  buttonShadow: string;   // Button depth shadow
-  topBar: string;         // Top luxury gradient ribbon
+  primary: string;
+  secondary: string;
+  tertiary: string;
+  cardBg: string;
+  border: string;
+  priceBg: string;
+  priceBorder: string;
+  text: string;
+  badgeBg: string;
+  badgeText: string;
+  shadow: string;
+  buttonGradient: string;
+  buttonShadow: string;
+  topBar: string;
 }
 
 export const PACKAGE_TIER_PALETTES: PackageTheme[] = [
-  // Tier 1 (Mini / Nano) — Fresh Sky Cyan
+  // 0 — Crimson Ruby (Red)
   {
-    name: "Sky Cyan",
-    primary: "#0284C7",
-    secondary: "#06B6D4",
-    tertiary: "#38BDF8",
-    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #F0F9FF 60%, #E0F2FE 100%)",
-    border: "#BAE6FD",
-    priceBg: "linear-gradient(135deg, #E0F2FE 0%, #ECFEFF 100%)",
-    priceBorder: "#7DD3FC",
-    text: "#0369A1",
-    badgeBg: "#E0F2FE",
-    badgeText: "#0369A1",
-    shadow: "0 14px 32px -14px rgba(2, 132, 199, 0.25)",
-    buttonGradient: "linear-gradient(120deg, #0284C7 0%, #06B6D4 100%)",
-    buttonShadow: "0 10px 22px -8px rgba(2, 132, 199, 0.48)",
-    topBar: "linear-gradient(90deg, #0284C7 0%, #06B6D4 55%, #38BDF8 100%)",
+    name: "Crimson Ruby",
+    primary: "#DC2626",
+    secondary: "#EF4444",
+    tertiary: "#F87171",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #FEF2F2 58%, #FEE2E2 100%)",
+    border: "#FCA5A5",
+    priceBg: "linear-gradient(135deg, #FEE2E2 0%, #FEF2F2 100%)",
+    priceBorder: "#F87171",
+    text: "#B91C1C",
+    badgeBg: "#FEE2E2",
+    badgeText: "#991B1B",
+    shadow: "0 14px 32px -14px rgba(220, 38, 38, 0.28)",
+    buttonGradient: "linear-gradient(120deg, #B91C1C 0%, #EF4444 100%)",
+    buttonShadow: "0 10px 22px -8px rgba(220, 38, 38, 0.48)",
+    topBar: "linear-gradient(90deg, #991B1B 0%, #DC2626 55%, #F87171 100%)",
   },
-  // Tier 2 (Basic / Mini) — Emerald Mint
+  // 1 — Tangerine Orange (Orange)
   {
-    name: "Emerald Mint",
+    name: "Tangerine Orange",
+    primary: "#EA580C",
+    secondary: "#F97316",
+    tertiary: "#FB923C",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #FFF7ED 58%, #FFEDD5 100%)",
+    border: "#FDBA74",
+    priceBg: "linear-gradient(135deg, #FFEDD5 0%, #FFF7ED 100%)",
+    priceBorder: "#FB923C",
+    text: "#C2410C",
+    badgeBg: "#FFEDD5",
+    badgeText: "#9A3412",
+    shadow: "0 14px 32px -14px rgba(234, 88, 12, 0.28)",
+    buttonGradient: "linear-gradient(120deg, #C2410C 0%, #F97316 100%)",
+    buttonShadow: "0 10px 22px -8px rgba(234, 88, 12, 0.48)",
+    topBar: "linear-gradient(90deg, #9A3412 0%, #EA580C 55%, #FB923C 100%)",
+  },
+  // 2 — Saffron Gold (Yellow/Amber)
+  {
+    name: "Saffron Gold",
+    primary: "#CA8A04",
+    secondary: "#EAB308",
+    tertiary: "#FACC15",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #FEFCE8 58%, #FEF9C3 100%)",
+    border: "#FDE047",
+    priceBg: "linear-gradient(135deg, #FEF9C3 0%, #FEF3C7 100%)",
+    priceBorder: "#EAB308",
+    text: "#854D0E",
+    badgeBg: "#FEF9C3",
+    badgeText: "#713F12",
+    shadow: "0 14px 32px -14px rgba(202, 138, 4, 0.26)",
+    buttonGradient: "linear-gradient(120deg, #A16207 0%, #D97706 100%)",
+    buttonShadow: "0 10px 22px -8px rgba(161, 98, 7, 0.46)",
+    topBar: "linear-gradient(90deg, #A16207 0%, #EAB308 55%, #FDE047 100%)",
+  },
+  // 3 — Lime Meadow (Chartreuse/Lime Green)
+  {
+    name: "Lime Meadow",
+    primary: "#65A30D",
+    secondary: "#84CC16",
+    tertiary: "#A3E635",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #F7FEE7 58%, #ECFCCB 100%)",
+    border: "#BEF264",
+    priceBg: "linear-gradient(135deg, #ECFCCB 0%, #F7FEE7 100%)",
+    priceBorder: "#84CC16",
+    text: "#3F6212",
+    badgeBg: "#ECFCCB",
+    badgeText: "#365314",
+    shadow: "0 14px 32px -14px rgba(101, 163, 13, 0.26)",
+    buttonGradient: "linear-gradient(120deg, #4D7C0F 0%, #65A30D 100%)",
+    buttonShadow: "0 10px 22px -8px rgba(77, 124, 15, 0.46)",
+    topBar: "linear-gradient(90deg, #3F6212 0%, #65A30D 55%, #A3E635 100%)",
+  },
+  // 4 — Emerald Jade (Deep Forest Green)
+  {
+    name: "Emerald Jade",
     primary: "#059669",
     secondary: "#10B981",
     tertiary: "#34D399",
-    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #ECFDF5 60%, #D1FAE5 100%)",
-    border: "#A7F3D0",
-    priceBg: "linear-gradient(135deg, #D1FAE5 0%, #CCFBF1 100%)",
-    priceBorder: "#6EE7B7",
-    text: "#047857",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #ECFDF5 58%, #D1FAE5 100%)",
+    border: "#6EE7B7",
+    priceBg: "linear-gradient(135deg, #D1FAE5 0%, #ECFDF5 100%)",
+    priceBorder: "#34D399",
+    text: "#065F46",
     badgeBg: "#D1FAE5",
-    badgeText: "#047857",
-    shadow: "0 14px 32px -14px rgba(5, 150, 105, 0.25)",
-    buttonGradient: "linear-gradient(120deg, #059669 0%, #14B8A6 100%)",
+    badgeText: "#064E3B",
+    shadow: "0 14px 32px -14px rgba(5, 150, 105, 0.26)",
+    buttonGradient: "linear-gradient(120deg, #047857 0%, #10B981 100%)",
     buttonShadow: "0 10px 22px -8px rgba(5, 150, 105, 0.48)",
-    topBar: "linear-gradient(90deg, #059669 0%, #10B981 55%, #2DD4BF 100%)",
+    topBar: "linear-gradient(90deg, #065F46 0%, #059669 55%, #34D399 100%)",
   },
-  // Tier 3 (Starter) — Electric Sapphire Blue
+  // 5 — Lagoon Teal (Turquoise/Teal)
   {
-    name: "Sapphire Blue",
-    primary: "#2563EB",
-    secondary: "#3B82F6",
-    tertiary: "#60A5FA",
-    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #EFF6FF 60%, #DBEAFE 100%)",
-    border: "#BFDBFE",
-    priceBg: "linear-gradient(135deg, #DBEAFE 0%, #E0E7FF 100%)",
-    priceBorder: "#93C5FD",
-    text: "#1D4ED8",
-    badgeBg: "#DBEAFE",
-    badgeText: "#1D4ED8",
-    shadow: "0 14px 32px -14px rgba(37, 99, 235, 0.26)",
-    buttonGradient: "linear-gradient(120deg, #1D4ED8 0%, #3B82F6 100%)",
-    buttonShadow: "0 10px 22px -8px rgba(37, 99, 235, 0.48)",
-    topBar: "linear-gradient(90deg, #1D4ED8 0%, #2563EB 55%, #60A5FA 100%)",
-  },
-  // Tier 4 (Business) — Royal STAKY Violet
-  {
-    name: "Royal Violet",
-    primary: "#7C3AED",
-    secondary: "#8B5CF6",
-    tertiary: "#C084FC",
-    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #F5F3FF 58%, #EDE9FE 100%)",
-    border: "#C4B5FD",
-    priceBg: "linear-gradient(135deg, #EDE9FE 0%, #F3E8FF 100%)",
-    priceBorder: "#A78BFA",
-    text: "#6D28D9",
-    badgeBg: "#EDE9FE",
-    badgeText: "#6D28D9",
-    shadow: "0 16px 36px -14px rgba(124, 58, 237, 0.3)",
-    buttonGradient: "linear-gradient(120deg, #6D28D9 0%, #8B5CF6 60%, #A855F7 100%)",
-    buttonShadow: "0 10px 24px -8px rgba(124, 58, 237, 0.52)",
-    topBar: "linear-gradient(90deg, #6D28D9 0%, #8B5CF6 55%, #C084FC 100%)",
-  },
-  // Tier 5 (Pro) — Fuchsia Magenta
-  {
-    name: "Fuchsia Glow",
-    primary: "#C026D3",
-    secondary: "#EC4899",
-    tertiary: "#F472B6",
-    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #FDF4FF 58%, #FAE8FF 100%)",
-    border: "#F0ABFC",
-    priceBg: "linear-gradient(135deg, #FAE8FF 0%, #FCE7F3 100%)",
-    priceBorder: "#E879F9",
-    text: "#A21CAF",
-    badgeBg: "#FAE8FF",
-    badgeText: "#A21CAF",
-    shadow: "0 16px 36px -14px rgba(192, 38, 211, 0.28)",
-    buttonGradient: "linear-gradient(120deg, #A21CAF 0%, #EC4899 100%)",
-    buttonShadow: "0 10px 24px -8px rgba(192, 38, 211, 0.5)",
-    topBar: "linear-gradient(90deg, #A21CAF 0%, #D946EF 50%, #F472B6 100%)",
-  },
-  // Tier 6 (Signature) — Sunset Coral Rose
-  {
-    name: "Sunset Rose",
-    primary: "#E11D48",
-    secondary: "#F43F5E",
-    tertiary: "#FB7185",
-    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #FFF1F2 58%, #FFE4E6 100%)",
-    border: "#FECDD3",
-    priceBg: "linear-gradient(135deg, #FFE4E6 0%, #FFEDD5 100%)",
-    priceBorder: "#FDA4AF",
-    text: "#BE123C",
-    badgeBg: "#FFE4E6",
-    badgeText: "#BE123C",
-    shadow: "0 16px 36px -14px rgba(225, 29, 72, 0.28)",
-    buttonGradient: "linear-gradient(120deg, #BE123C 0%, #F43F5E 65%, #FB923C 100%)",
-    buttonShadow: "0 10px 24px -8px rgba(225, 29, 72, 0.48)",
-    topBar: "linear-gradient(90deg, #BE123C 0%, #F43F5E 55%, #FB923C 100%)",
-  },
-  // Tier 7 (Premium) — Amber Gold
-  {
-    name: "Amber Gold",
-    primary: "#D97706",
-    secondary: "#F59E0B",
-    tertiary: "#FACC15",
-    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #FFFBEB 58%, #FEF3C7 100%)",
-    border: "#FDE68A",
-    priceBg: "linear-gradient(135deg, #FEF3C7 0%, #FFEDD5 100%)",
-    priceBorder: "#FCD34D",
-    text: "#B45309",
-    badgeBg: "#FEF3C7",
-    badgeText: "#92400E",
-    shadow: "0 16px 36px -14px rgba(217, 119, 6, 0.28)",
-    buttonGradient: "linear-gradient(120deg, #B45309 0%, #EA580C 60%, #F59E0B 100%)",
-    buttonShadow: "0 10px 24px -8px rgba(217, 119, 6, 0.48)",
-    topBar: "linear-gradient(90deg, #B45309 0%, #F59E0B 55%, #FACC15 100%)",
-  },
-  // Tier 8 (Elite) — Indigo Aurora
-  {
-    name: "Indigo Aurora",
-    primary: "#4F46E5",
-    secondary: "#6366F1",
-    tertiary: "#06B6D4",
-    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #EEF2FF 58%, #E0E7FF 100%)",
-    border: "#A5B4FC",
-    priceBg: "linear-gradient(135deg, #E0E7FF 0%, #E0F2FE 100%)",
-    priceBorder: "#818CF8",
-    text: "#3730A3",
-    badgeBg: "#E0E7FF",
-    badgeText: "#3730A3",
-    shadow: "0 16px 38px -14px rgba(79, 70, 229, 0.3)",
-    buttonGradient: "linear-gradient(120deg, #3730A3 0%, #6366F1 60%, #0EA5E9 100%)",
-    buttonShadow: "0 10px 24px -8px rgba(79, 70, 229, 0.52)",
-    topBar: "linear-gradient(90deg, #3730A3 0%, #6366F1 55%, #06B6D4 100%)",
-  },
-  // Tier 9 (Enterprise) — Deep Teal Luxe
-  {
-    name: "Deep Teal Luxe",
-    primary: "#0F766E",
-    secondary: "#0D9488",
-    tertiary: "#0284C7",
+    name: "Lagoon Teal",
+    primary: "#0D9488",
+    secondary: "#14B8A6",
+    tertiary: "#2DD4BF",
     cardBg: "linear-gradient(160deg, #FFFFFF 0%, #F0FDFA 58%, #CCFBF1 100%)",
-    border: "#99F6E4",
-    priceBg: "linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 100%)",
-    priceBorder: "#5EEAD4",
+    border: "#5EEAD4",
+    priceBg: "linear-gradient(135deg, #CCFBF1 0%, #F0FDFA 100%)",
+    priceBorder: "#2DD4BF",
     text: "#115E59",
     badgeBg: "#CCFBF1",
-    badgeText: "#115E59",
-    shadow: "0 16px 38px -14px rgba(15, 118, 110, 0.28)",
-    buttonGradient: "linear-gradient(120deg, #115E59 0%, #0D9488 55%, #0284C7 100%)",
-    buttonShadow: "0 10px 24px -8px rgba(15, 118, 110, 0.5)",
-    topBar: "linear-gradient(90deg, #115E59 0%, #14B8A6 55%, #38BDF8 100%)",
+    badgeText: "#134E4A",
+    shadow: "0 14px 32px -14px rgba(13, 148, 136, 0.28)",
+    buttonGradient: "linear-gradient(120deg, #0F766E 0%, #14B8A6 100%)",
+    buttonShadow: "0 10px 22px -8px rgba(13, 148, 136, 0.48)",
+    topBar: "linear-gradient(90deg, #115E59 0%, #0D9488 55%, #2DD4BF 100%)",
   },
-  // Tier 10 (Ultimate / Supreme) — Imperial Plum & Gold
+  // 6 — Electric Sky (Bright Cyan/Sky)
   {
-    name: "Imperial Plum",
-    primary: "#581C87",
-    secondary: "#9333EA",
-    tertiary: "#EC4899",
-    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #FAF5FF 55%, #F3E8FF 100%)",
-    border: "#D8B4FE",
-    priceBg: "linear-gradient(135deg, #F3E8FF 0%, #FCE7F3 100%)",
-    priceBorder: "#C084FC",
-    text: "#581C87",
-    badgeBg: "#F3E8FF",
-    badgeText: "#581C87",
-    shadow: "0 18px 40px -14px rgba(88, 28, 135, 0.3)",
-    buttonGradient: "linear-gradient(120deg, #581C87 0%, #9333EA 55%, #EC4899 100%)",
-    buttonShadow: "0 12px 26px -8px rgba(88, 28, 135, 0.55)",
-    topBar: "linear-gradient(90deg, #581C87 0%, #9333EA 50%, #EC4899 100%)",
+    name: "Electric Sky",
+    primary: "#0284C7",
+    secondary: "#0EA5E9",
+    tertiary: "#38BDF8",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #F0F9FF 58%, #E0F2FE 100%)",
+    border: "#7DD3FC",
+    priceBg: "linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%)",
+    priceBorder: "#38BDF8",
+    text: "#075985",
+    badgeBg: "#E0F2FE",
+    badgeText: "#0C4A6E",
+    shadow: "0 14px 32px -14px rgba(2, 132, 199, 0.28)",
+    buttonGradient: "linear-gradient(120deg, #0369A1 0%, #0EA5E9 100%)",
+    buttonShadow: "0 10px 22px -8px rgba(2, 132, 199, 0.48)",
+    topBar: "linear-gradient(90deg, #075985 0%, #0284C7 55%, #38BDF8 100%)",
   },
-  // Tier 11 (Infinity / Custom) — Flagship STAKY Signature Spectrum
+  // 7 — Royal Sapphire (Deep Cobalt Blue)
   {
-    name: "STAKY Spectrum",
-    primary: "#1E1B4B",
-    secondary: "#7C3AED",
-    tertiary: "#F97316",
-    cardBg: "linear-gradient(155deg, #FFFFFF 0%, #F5F3FF 36%, #FDF2F8 72%, #FFF7ED 100%)",
+    name: "Royal Sapphire",
+    primary: "#1D4ED8",
+    secondary: "#3B82F6",
+    tertiary: "#60A5FA",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #EFF6FF 58%, #DBEAFE 100%)",
+    border: "#93C5FD",
+    priceBg: "linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%)",
+    priceBorder: "#60A5FA",
+    text: "#1E40AF",
+    badgeBg: "#DBEAFE",
+    badgeText: "#1E3A8A",
+    shadow: "0 14px 32px -14px rgba(29, 78, 216, 0.28)",
+    buttonGradient: "linear-gradient(120deg, #1E3A8A 0%, #2563EB 100%)",
+    buttonShadow: "0 10px 22px -8px rgba(29, 78, 216, 0.5)",
+    topBar: "linear-gradient(90deg, #1E3A8A 0%, #1D4ED8 55%, #60A5FA 100%)",
+  },
+  // 8 — Amethyst Violet (Pure Royal Purple)
+  {
+    name: "Amethyst Violet",
+    primary: "#7C3AED",
+    secondary: "#8B5CF6",
+    tertiary: "#A78BFA",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #F5F3FF 58%, #EDE9FE 100%)",
     border: "#C4B5FD",
-    priceBg: "linear-gradient(135deg, #EDE9FE 0%, #FCE7F3 55%, #FFEDD5 100%)",
+    priceBg: "linear-gradient(135deg, #EDE9FE 0%, #F5F3FF 100%)",
     priceBorder: "#A78BFA",
-    text: "#312E81",
-    badgeBg: "#1E1B4B",
+    text: "#5B21B6",
+    badgeBg: "#EDE9FE",
+    badgeText: "#4C1D95",
+    shadow: "0 16px 34px -14px rgba(124, 58, 237, 0.3)",
+    buttonGradient: "linear-gradient(120deg, #5B21B6 0%, #7C3AED 100%)",
+    buttonShadow: "0 10px 24px -8px rgba(124, 58, 237, 0.52)",
+    topBar: "linear-gradient(90deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%)",
+  },
+  // 9 — Hot Magenta (Vivid Pink / Fuchsia)
+  {
+    name: "Hot Magenta",
+    primary: "#DB2777",
+    secondary: "#EC4899",
+    tertiary: "#F472B6",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #FDF2F8 58%, #FCE7F3 100%)",
+    border: "#F9A8D4",
+    priceBg: "linear-gradient(135deg, #FCE7F3 0%, #FDF2F8 100%)",
+    priceBorder: "#F472B6",
+    text: "#9D174D",
+    badgeBg: "#FCE7F3",
+    badgeText: "#831843",
+    shadow: "0 16px 34px -14px rgba(219, 39, 119, 0.3)",
+    buttonGradient: "linear-gradient(120deg, #9D174D 0%, #EC4899 100%)",
+    buttonShadow: "0 10px 24px -8px rgba(219, 39, 119, 0.5)",
+    topBar: "linear-gradient(90deg, #831843 0%, #DB2777 55%, #F472B6 100%)",
+  },
+  // 10 — Obsidian Midnight (Luxury Charcoal Slate + Warm Gold Accent)
+  {
+    name: "Obsidian Midnight",
+    primary: "#0F172A",
+    secondary: "#334155",
+    tertiary: "#D97706",
+    cardBg: "linear-gradient(160deg, #FFFFFF 0%, #F8FAFC 55%, #E2E8F0 100%)",
+    border: "#94A3B8",
+    priceBg: "linear-gradient(135deg, #E2E8F0 0%, #F1F5F9 100%)",
+    priceBorder: "#64748B",
+    text: "#0F172A",
+    badgeBg: "#0F172A",
     badgeText: "#FDE047",
-    shadow: "0 20px 44px -14px rgba(124, 58, 237, 0.34)",
-    buttonGradient: "linear-gradient(115deg, #4C1D95 0%, #2563EB 38%, #EC4899 72%, #F97316 100%)",
-    buttonShadow: "0 12px 28px -8px rgba(124, 58, 237, 0.55)",
-    topBar: "linear-gradient(90deg, #7C3AED 0%, #2563EB 35%, #EC4899 70%, #F97316 100%)",
+    shadow: "0 18px 38px -14px rgba(15, 23, 42, 0.32)",
+    buttonGradient: "linear-gradient(120deg, #0F172A 0%, #334155 100%)",
+    buttonShadow: "0 12px 26px -8px rgba(15, 23, 42, 0.52)",
+    topBar: "linear-gradient(90deg, #0F172A 0%, #334155 60%, #F59E0B 100%)",
   },
 ];
 
 /**
- * Explicit unique luxury palettes for every popular/featured package on the homepage
- * so ALL 6 cards side-by-side look strikingly distinct and cohesive.
- */
-const FEATURED_SLUG_MAP: Record<string, number> = {
-  "landing-business": 2,    // Sapphire Blue
-  "store-business": 5,      // Sunset Coral Rose
-  "app-business": 1,        // Emerald Mint
-  "system-business": 8,     // Deep Teal Luxe
-  "ai-business": 3,         // Royal Violet
-  "brand-business": 6,      // Amber Gold
-  "ui-business": 4,         // Fuchsia Glow
-  "motion-business": 0,     // Sky Cyan
-  "marketing-business": 7,  // Indigo Aurora
-};
-
-/**
- * Deterministic service offset so sibling tiers stay unique AND same-tier packages
- * across different services (e.g. Landing Mini vs Store Mini vs App Mini) look distinct!
+ * Unique cyclic offset per service/group across the 11 color families.
+ * Mathematically guarantees:
+ * 1) Every package inside a single service/group has a 100% UNIQUE primary color (no repeats!).
+ * 2) All 9 Business/Featured cards across different services ALSO have 100% UNIQUE colors!
  */
 const SERVICE_OFFSETS: Record<string, number> = {
-  landing: 0,
-  store: 3,
-  app: 1,
-  system: 7,
-  ai: 4,
-  brand: 6,
-  ui: 2,
-  motion: 5,
-  marketing: 8,
+  landing: 0,    // tier 4 -> 3 (Lime Meadow)
+  store: 2,      // tier 4 -> 5 (Lagoon Teal)
+  app: 4,        // tier 5 -> 8 (Amethyst Violet)
+  system: 6,     // tier 4 -> 9 (Hot Magenta)
+  ai: 7,         // tier 4 -> 10 (Obsidian Midnight)
+  brand: 8,      // tier 4 -> 0 (Crimson Ruby)
+  ui: 9,         // tier 4 -> 1 (Tangerine Orange)
+  motion: 10,    // tier 4 -> 2 (Saffron Gold)
+  marketing: 3,  // tier 4 -> 6 (Electric Sky)
 };
 
-/**
- * Assigns a completely unique, vibrant luxury palette to every package.
- * - On the homepage (Featured / Popular), every card has a different jewel tone.
- * - Inside every service page, every tier has a different jewel tone.
- * - Infinity / Custom packages always get the flagship STAKY Spectrum identity.
- */
 export function getPackageTheme(slug: string, tierOrder: number = 1): PackageTheme {
-  const s = slug.toLowerCase();
-  if (s.includes("infinity") || s.includes("custom")) {
-    return PACKAGE_TIER_PALETTES[10]; // STAKY Signature Spectrum
-  }
-  if (s in FEATURED_SLUG_MAP) {
-    return PACKAGE_TIER_PALETTES[FEATURED_SLUG_MAP[s]];
-  }
-  const prefix = s.split("-")[0] || "";
+  const prefix = slug.toLowerCase().split("-")[0] || "";
   const offset = SERVICE_OFFSETS[prefix] ?? 0;
-  // Cycle across palettes 0..9 (keeping #10 exclusive for Infinity / Custom)
-  const idx = Math.abs(offset + tierOrder - 1) % 10;
+  const idx = (offset + Math.max(0, tierOrder - 1)) % PACKAGE_TIER_PALETTES.length;
   return PACKAGE_TIER_PALETTES[idx];
 }
