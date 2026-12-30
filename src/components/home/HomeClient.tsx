@@ -302,7 +302,7 @@ export function HomeClient() {
                     <div className="flex items-center justify-between mb-5">
                       <div
                         className={cn(
-                          "flex h-13 w-13 p-3.5 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3",
+                          "flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3",
                           srv.gradient
                         )}
                       >
@@ -416,7 +416,7 @@ export function HomeClient() {
                     </span>
                     <div
                       className={cn(
-                        "relative z-10 inline-flex h-13 w-13 p-3.5 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg mb-5",
+                        "relative z-10 inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg mb-5",
                         st.color
                       )}
                     >
