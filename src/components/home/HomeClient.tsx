@@ -614,46 +614,49 @@ export function HomeClient() {
       <section id="contact" className="relative pt-10 pb-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-violet-600 via-blue-600 to-pink-500 p-8 sm:p-12 lg:p-16 text-white shadow-[0_32px_70px_-20px_rgba(124,58,237,0.45)]">
-              <div className="pointer-events-none absolute -top-24 -end-24 h-72 w-72 rounded-full bg-amber-300/30 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-24 -start-24 h-72 w-72 rounded-full bg-cyan-300/30 blur-3xl" />
+            <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-white border border-violet-100 p-7 sm:p-12 lg:p-16 shadow-[0_24px_60px_-20px_rgba(109,40,217,0.16)]">
+              {/* Top luxury STAKY accent bar */}
+              <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-[#6D28D9] via-[#2563EB] via-[#EC4899] to-[#F97316]" />
+              {/* Subtle bright pastel corners (desktop only for 60fps mobile) */}
+              <div className="hidden sm:block pointer-events-none absolute -top-24 -end-24 h-64 w-64 rounded-full bg-violet-100/70 blur-3xl" />
+              <div className="hidden sm:block pointer-events-none absolute -bottom-24 -start-24 h-64 w-64 rounded-full bg-pink-100/65 blur-3xl" />
 
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-8 text-center lg:text-start">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/18 backdrop-blur-md px-4 py-1.5 text-xs font-bold mb-5 ring-1 ring-white/25">
-                    <Sparkles className="h-3.5 w-3.5 text-amber-200" />
+                <div className="lg:col-span-7 text-center lg:text-start">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-violet-50 px-4 py-1.5 text-xs font-extrabold text-violet-700 mb-5 border border-violet-200/70">
+                    <Sparkles className="h-3.5 w-3.5 text-pink-500" />
                     <span>STAKY STORE — Make Ideas Move.</span>
                   </span>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
+                  <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight text-staky-ink">
                     {lang === "ar"
                       ? "جاهز لتحويل فكرتك إلى مشروع رقمي حقيقي؟"
                       : "Ready to turn your idea into a standout digital product?"}
                   </h2>
-                  <p className="mt-4 text-base sm:text-lg text-white/88 max-w-2xl mx-auto lg:mx-0">
+                  <p className="mt-4 text-sm sm:text-lg text-staky-slate max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                     {lang === "ar"
                       ? "اختر الباقة المناسبة وأرسل طلبك الآن، أو تواصل معنا مباشرة عبر WhatsApp وسنرشدك في دقائق."
                       : "Pick a package and submit your request, or message us directly on WhatsApp for fast guidance."}
                   </p>
-                  <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm font-bold text-white/95">
-                    <span className="inline-flex items-center gap-1.5">
-                      <CheckCircle2 className="h-4 w-4 text-amber-200" />
+                  <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm font-bold text-staky-ink">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-emerald-700 border border-emerald-200/70">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                       {lang === "ar" ? "بدون دفع مسبق" : "No upfront payment"}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Phone className="h-4 w-4 text-amber-200" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-3 py-1 text-staky-ink border border-slate-200/80">
+                      <Phone className="h-4 w-4 text-violet-600" />
                       <span dir="ltr">{settings.displayPhone}</span>
                     </span>
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 flex flex-col gap-4">
+                <div className="lg:col-span-5 flex flex-col gap-4 w-full max-w-md mx-auto lg:max-w-none">
                   <Link
                     href="/order"
                     className="group btn-staky-3d inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold text-white tracking-wide"
                   >
                     <span className="relative z-10">{lang === "ar" ? "اطلب مشروعك الآن" : "Start Your Project"}</span>
-                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/22 backdrop-blur-sm ring-1 ring-white/35 transition-transform duration-300 group-hover:-translate-x-1 group-hover:-translate-y-0.5">
-                      <ArrowUpLeft className="h-4.5 w-4.5" />
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/25 ring-1 ring-white/40 transition-transform duration-200 group-hover:-translate-x-1 group-hover:-translate-y-0.5">
+                      <ArrowUpLeft className="h-4 w-4" />
                     </span>
                   </Link>
                   <a
@@ -662,8 +665,8 @@ export function HomeClient() {
                     rel="noopener noreferrer"
                     className="group btn-whatsapp-3d inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold text-white tracking-wide"
                   >
-                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/22 backdrop-blur-sm ring-1 ring-white/35 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
-                      <MessageCircle className="h-4.5 w-4.5" />
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/25 ring-1 ring-white/40 transition-transform duration-200 group-hover:scale-110">
+                      <MessageCircle className="h-4 w-4" />
                     </span>
                     <span className="relative z-10">{lang === "ar" ? "تواصل عبر WhatsApp" : "Chat on WhatsApp"}</span>
                   </a>

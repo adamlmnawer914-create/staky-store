@@ -47,15 +47,15 @@ export function Header() {
     >
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Official Original STAKY Logo — untouched */}
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="flex items-center rounded-2xl bg-white px-2.5 py-1.5 shadow-sm ring-1 ring-slate-100 transition-transform duration-300 group-hover:scale-[1.02]">
+        <Link href="/" className="flex items-center gap-2 shrink-0 group min-w-0">
+          <div className="flex items-center rounded-2xl bg-white px-2 py-1 shadow-sm ring-1 ring-slate-100 transition-transform duration-200 group-hover:scale-[1.02]">
             <img
               src="/images/staky-logo-horizontal.jpg"
-              alt="STAKY — Make Ideas Move."
-              className="h-9 sm:h-10 w-auto object-contain"
+              alt="STAKY STORE — Make Ideas Move."
+              className="h-8 sm:h-10 w-auto object-contain"
             />
           </div>
-          <span className="inline-flex items-center rounded-full bg-gradient-to-r from-violet-50 to-pink-50 px-2.5 py-1 text-[11px] font-extrabold tracking-wider text-violet-700 ring-1 ring-violet-100">
+          <span className="hidden sm:inline-flex items-center rounded-full bg-violet-50 px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold tracking-wider text-violet-700 border border-violet-200/70 whitespace-nowrap">
             STAKY STORE
           </span>
         </Link>

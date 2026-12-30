@@ -25,12 +25,9 @@ export function FloatingWhatsApp() {
       transition={{ delay: 0.8, type: "spring", stiffness: 260, damping: 20 }}
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.95 }}
-      className="fixed bottom-5 start-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-3 text-white shadow-[0_14px_34px_-8px_rgba(16,185,129,0.65)] ring-4 ring-white/80"
+      className="fixed bottom-4 start-4 z-40 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 p-3.5 sm:px-4 sm:py-3 text-white shadow-[0_12px_28px_-8px_rgba(16,185,129,0.55)] ring-2 ring-white"
     >
-      <span className="relative flex h-6 w-6 items-center justify-center">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/40 opacity-75" />
-        <MessageCircle className="relative h-5 w-5" />
-      </span>
+      <MessageCircle className="h-5 w-5" />
       <span className="hidden sm:inline text-sm font-bold">
         {lang === "ar" ? "تواصل عبر WhatsApp" : "Chat on WhatsApp"}
       </span>
