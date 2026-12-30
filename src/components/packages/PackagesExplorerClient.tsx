@@ -108,7 +108,7 @@ export function PackagesExplorerClient() {
           >
             {lang === "ar" ? `الكل (${store.packages.length})` : `All (${store.packages.length})`}
           </button>
-          {store.services.map((srv) => {
+          {store.services.filter((srv) => !srv.isComingSoon).map((srv) => {
             const count = store.packages.filter((p) => p.serviceId === srv.id).length;
             const active = selectedService === srv.slug;
             return (
@@ -181,7 +181,7 @@ export function PackagesExplorerClient() {
         </div>
       ) : shouldGroupByService ? (
         <div className="space-y-16">
-          {store.services.map((srv) => {
+          {store.services.filter((srv) => !srv.isComingSoon).map((srv) => {
             const srvPackages = filtered.filter((p) => p.serviceId === srv.id);
             if (srvPackages.length === 0) return null;
 

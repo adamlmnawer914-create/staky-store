@@ -124,6 +124,11 @@ export function Header() {
                             <p className="text-sm font-bold text-staky-ink truncate">
                               {srv.shortTitle[lang]}
                             </p>
+                            {srv.isComingSoon && (
+                              <span className="shrink-0 rounded-full bg-amber-50 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-700 border border-amber-200">
+                                Soon
+                              </span>
+                            )}
                           </div>
                           <p className="text-[11px] text-staky-muted line-clamp-1 mt-0.5">
                             {srv.tagline[lang]}

@@ -320,13 +320,20 @@ export function HomeClient() {
                       {srv.tagline[lang]}
                     </p>
 
-                    <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-                      <span className="rounded-full bg-slate-100/90 px-3 py-1 text-[11px] font-bold text-slate-700">
-                        {count} {lang === "ar" ? "باقة" : "Packages"}
-                        {srv.isMonthly ? (lang === "ar" ? " شهرية" : " /mo") : ""}
-                      </span>
+                    <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                      {srv.isComingSoon ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-extrabold text-amber-700 border border-amber-200/80">
+                          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                          <span>Coming Soon</span>
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-slate-100/90 px-3 py-1 text-[11px] font-bold text-slate-700">
+                          {count} {lang === "ar" ? "باقة" : "Packages"}
+                          {srv.isMonthly ? (lang === "ar" ? " شهرية" : " /mo") : ""}
+                        </span>
+                      )}
                       <span className="inline-flex items-center gap-1 text-xs font-extrabold text-violet-600 group-hover:gap-2 transition-all">
-                        <span>{lang === "ar" ? "اكتشف" : "Explore"}</span>
+                        <span>{srv.isComingSoon ? (lang === "ar" ? "التفاصيل" : "Details") : (lang === "ar" ? "اكتشف" : "Explore")}</span>
                         <ArrowUpLeft className="h-4 w-4" />
                       </span>
                     </div>

@@ -84,7 +84,13 @@ export function ServiceDetailClient({ slug }: { slug: string }) {
                 <span className="rounded-full bg-white/90 px-3.5 py-1 text-xs font-extrabold text-violet-700 ring-1 ring-violet-100">
                   {lang === "ar" ? `الخدمة ${service.number}` : `Service ${service.number}`}
                 </span>
-                {service.isMonthly && (
+                {service.isComingSoon && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3.5 py-1 text-xs font-extrabold text-amber-800 border border-amber-300 shadow-sm">
+                    <span className="h-2 w-2 rounded-full bg-amber-500" />
+                    <span>Coming Soon</span>
+                  </span>
+                )}
+                {service.isMonthly && !service.isComingSoon && (
                   <span className="rounded-full bg-cyan-50 px-3 py-1 text-xs font-bold text-cyan-700 ring-1 ring-cyan-200">
                     {lang === "ar" ? "باقات شهرية" : "Monthly Plans"}
                   </span>
@@ -99,57 +105,84 @@ export function ServiceDetailClient({ slug }: { slug: string }) {
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href="#packages"
-                  className="inline-flex items-center gap-2 rounded-full staky-gradient-btn px-7 py-3.5 text-sm font-extrabold text-white"
-                >
-                  <span>
-                    {lang === "ar"
-                      ? `تصفح الباقات (${servicePackages.length})`
-                      : `View Packages (${servicePackages.length})`}
-                  </span>
-                  <ArrowUpLeft className="h-4 w-4" />
-                </a>
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-emerald-600 transition"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>{lang === "ar" ? "استشارة عبر WhatsApp" : "Ask on WhatsApp"}</span>
-                </a>
+                {service.isComingSoon ? (
+                  <a
+                    href="#coming-soon-notice"
+                    className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-amber-600 transition"
+                  >
+                    <span>Coming Soon</span>
+                    <Info className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <>
+                    <a
+                      href="#packages"
+                      className="inline-flex items-center gap-2 rounded-full staky-gradient-btn px-7 py-3.5 text-sm font-extrabold text-white"
+                    >
+                      <span>
+                        {lang === "ar"
+                          ? `تصفح الباقات (${servicePackages.length})`
+                          : `View Packages (${servicePackages.length})`}
+                      </span>
+                      <ArrowUpLeft className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-emerald-600 transition"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>{lang === "ar" ? "استشارة عبر WhatsApp" : "Ask on WhatsApp"}</span>
+                    </a>
+                  </>
+                )}
               </div>
             </div>
 
             <div className="lg:col-span-4">
               <div className="glass-card-strong rounded-3xl p-6 space-y-4">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-violet-600">
-                  {lang === "ar" ? "ملخص سريع" : "Quick Snapshot"}
+                  {lang === "ar" ? "حالة الخدمة" : "Service Status"}
                 </p>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-slate-50 p-3.5 text-center">
-                    <p className="text-2xl font-black text-staky-ink">{servicePackages.length}</p>
-                    <p className="text-[11px] font-bold text-staky-muted">
-                      {lang === "ar" ? "باقة متاحة" : "Packages"}
-                    </p>
-                  </div>
-                  <div className="rounded-2xl bg-slate-50 p-3.5 text-center">
-                    <p className="text-2xl font-black text-staky-ink">{service.processSteps.length}</p>
-                    <p className="text-[11px] font-bold text-staky-muted">
-                      {lang === "ar" ? "مراحل عمل" : "Workflow Steps"}
-                    </p>
-                  </div>
-                </div>
-                {service.pricingEditableNote && (
-                  <div className="flex items-start gap-2 rounded-2xl bg-amber-50 p-3 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200/70">
-                    <Info className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
-                    <span>
-                      {lang === "ar"
-                        ? "أسعار هذه الخدمة أولية مقترحة وقابلة للتعديل المباشر من لوحة الإدارة قبل الاعتماد النهائي."
-                        : "Prices shown are proposed baselines editable from the STAKY Admin Dashboard."}
+                {service.isComingSoon ? (
+                  <div className="rounded-2xl bg-amber-50 p-4 border border-amber-200 space-y-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-3 py-1 text-xs font-extrabold text-white">
+                      Coming Soon
                     </span>
+                    <p className="text-xs font-semibold text-amber-900 leading-relaxed">
+                      {lang === "ar"
+                        ? "غير متاحة حالياً كخدمة مستقلة للشراء أو الطلب — متاحة ضمن مشاريع المواقع والمتاجر والتطبيقات."
+                        : "Currently unavailable as a standalone service — included within Web, E-commerce & Mobile App projects."}
+                    </p>
                   </div>
+                ) : (
+                  <>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="rounded-2xl bg-slate-50 p-3.5 text-center">
+                        <p className="text-2xl font-black text-staky-ink">{servicePackages.length}</p>
+                        <p className="text-[11px] font-bold text-staky-muted">
+                          {lang === "ar" ? "باقة متاحة" : "Packages"}
+                        </p>
+                      </div>
+                      <div className="rounded-2xl bg-slate-50 p-3.5 text-center">
+                        <p className="text-2xl font-black text-staky-ink">{service.processSteps.length}</p>
+                        <p className="text-[11px] font-bold text-staky-muted">
+                          {lang === "ar" ? "مراحل عمل" : "Workflow Steps"}
+                        </p>
+                      </div>
+                    </div>
+                    {service.pricingEditableNote && (
+                      <div className="flex items-start gap-2 rounded-2xl bg-amber-50 p-3 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200/70">
+                        <Info className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
+                        <span>
+                          {lang === "ar"
+                            ? "أسعار هذه الخدمة أولية مقترحة وقابلة للتعديل المباشر من لوحة الإدارة قبل الاعتماد النهائي."
+                            : "Prices shown are proposed baselines editable from the STAKY STORE Admin Dashboard."}
+                        </span>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             </div>
@@ -345,61 +378,117 @@ export function ServiceDetailClient({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* ==================== PACKAGES SECTION ==================== */}
-      <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <SectionHeader
-          badge={lang === "ar" ? "الباقات والأسعار" : "Packages & Pricing"}
-          title={
-            lang === "ar"
-              ? `اختر الباقة المناسبة في ${service.shortTitle.ar}`
-              : `Choose Your ${service.shortTitle.en} Package`
-          }
-          subtitle={
-            lang === "ar"
-              ? "اضغط على أي باقة لعرض جميع تفاصيلها، حدود العمل، الإضافات المتاحة، وطلبها مباشرة."
-              : "Open any package to review full deliverables, scope limits, add-ons, and request it directly."
-          }
-        />
+      {/* ==================== PACKAGES OR COMING SOON NOTICE ==================== */}
+      {service.isComingSoon ? (
+        <section id="coming-soon-notice" className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-14">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-[2.25rem] bg-white border-2 border-amber-200 p-8 sm:p-12 text-center shadow-[0_24px_60px_-20px_rgba(249,115,22,0.18)]">
+              <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500" />
+              <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-1.5 text-xs font-extrabold text-amber-800 border border-amber-300 mb-5">
+                <span className="h-2 w-2 rounded-full bg-amber-500" />
+                <span>Coming Soon</span>
+              </span>
 
-        {service.groups.length > 1 && (
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-            {service.groups.map((grp) => {
-              const active = grp.id === activeGroup?.id;
-              return (
-                <button
-                  key={grp.id}
-                  type="button"
-                  onClick={() => setActiveGroupId(grp.id)}
-                  className={cn(
-                    "rounded-full px-6 py-3 text-sm font-extrabold transition-all",
-                    active
-                      ? "staky-gradient-btn text-white"
-                      : "bg-white text-staky-slate ring-1 ring-slate-200 hover:text-violet-700"
-                  )}
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-staky-ink">
+                UI/UX Design — Coming Soon
+              </h2>
+
+              <div className="mt-6 space-y-4 text-sm sm:text-base text-staky-slate leading-relaxed max-w-2xl mx-auto">
+                <p>
+                  {lang === "ar"
+                    ? "نعتذر، خدمة تصميم واجهات المستخدم وتجربة الاستخدام غير متاحة حالياً كخدمة مستقلة لدى STAKY STORE."
+                    : "We apologize — UI/UX Design is not currently available as a standalone service at STAKY STORE."}
+                </p>
+                <p>
+                  {lang === "ar"
+                    ? "يمكنكم الاستفادة من تصميم الواجهات وتجربة المستخدم ضمن مشاريع تطوير المواقع والمتاجر الإلكترونية وتطبيقات الهواتف."
+                    : "You can still benefit from UI/UX design as part of our Website, E-commerce Store, and Mobile App Development projects."}
+                </p>
+                <p>
+                  {lang === "ar"
+                    ? "سيتم الإعلان عن الإطلاق الرسمي للخدمة المستقلة لاحقاً."
+                    : "The official launch date for the standalone service will be announced later."}
+                </p>
+                <p className="font-extrabold text-staky-ink pt-2">
+                  {lang === "ar" ? "شكراً لاهتمامكم بـ STAKY STORE." : "Thank you for your interest in STAKY STORE."}
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/services/web-design-development"
+                  className="inline-flex items-center gap-2 rounded-full staky-gradient-btn px-6 py-3 text-sm font-extrabold text-white"
                 >
-                  {grp.label[lang]}
-                  {grp.badge && (
-                    <span className={cn("ms-2 text-[11px] opacity-85")}>
-                      ({grp.badge[lang]})
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        )}
+                  <span>{lang === "ar" ? "تطوير المواقع والمتاجر" : "Web & E-commerce"}</span>
+                  <ArrowUpLeft className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/services/mobile-app-development"
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-extrabold text-white hover:bg-violet-700 transition"
+                >
+                  <span>{lang === "ar" ? "تطوير تطبيقات الهاتف" : "Mobile Apps"}</span>
+                  <ArrowUpLeft className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      ) : (
+        <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+          <SectionHeader
+            badge={lang === "ar" ? "الباقات والأسعار" : "Packages & Pricing"}
+            title={
+              lang === "ar"
+                ? `اختر الباقة المناسبة في ${service.shortTitle.ar}`
+                : `Choose Your ${service.shortTitle.en} Package`
+            }
+            subtitle={
+              lang === "ar"
+                ? "اضغط على أي باقة لعرض جميع تفاصيلها، حدود العمل، الإضافات المتاحة، وطلبها مباشرة."
+                : "Open any package to review full deliverables, scope limits, add-ons, and request it directly."
+            }
+          />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visiblePackages.map((pkg) => (
-            <PackageCard
-              key={pkg.id}
-              pkg={pkg}
-              serviceName={activeGroup?.shortLabel[lang]}
-              gradient={service.gradient}
-            />
-          ))}
-        </div>
-      </section>
+          {service.groups.length > 1 && (
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+              {service.groups.map((grp) => {
+                const active = grp.id === activeGroup?.id;
+                return (
+                  <button
+                    key={grp.id}
+                    type="button"
+                    onClick={() => setActiveGroupId(grp.id)}
+                    className={cn(
+                      "rounded-full px-6 py-3 text-sm font-extrabold transition-all",
+                      active
+                        ? "staky-gradient-btn text-white"
+                        : "bg-white text-staky-slate ring-1 ring-slate-200 hover:text-violet-700"
+                    )}
+                  >
+                    {grp.label[lang]}
+                    {grp.badge && (
+                      <span className={cn("ms-2 text-[11px] opacity-85")}>
+                        ({grp.badge[lang]})
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visiblePackages.map((pkg) => (
+              <PackageCard
+                key={pkg.id}
+                pkg={pkg}
+                serviceName={activeGroup?.shortLabel[lang]}
+                gradient={service.gradient}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ==================== SERVICE FAQs ==================== */}
       {service.faqs.length > 0 && (

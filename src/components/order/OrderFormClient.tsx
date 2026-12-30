@@ -42,8 +42,12 @@ export function OrderFormClient() {
   const { lang, store } = useApp();
   const searchParams = useSearchParams();
 
+  const availableServices = store.services.filter((s) => !s.isComingSoon);
+  const rawInitialService = searchParams.get("service") || "";
   const initialServiceSlug =
-    searchParams.get("service") || store.services[0]?.slug || "";
+    availableServices.some((s) => s.slug === rawInitialService)
+      ? rawInitialService
+      : availableServices[0]?.slug || "";
   const initialPackageId = searchParams.get("package") || "";
 
   const [fullName, setFullName] = useState("");
@@ -304,7 +308,7 @@ export function OrderFormClient() {
                 onChange={(e) => setServiceSlug(e.target.value)}
                 className="w-full rounded-2xl bg-slate-50 px-4 py-3.5 text-sm font-bold text-staky-ink ring-1 ring-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500"
               >
-                {store.services.map((s) => (
+                {availableServices.map((s) => (
                   <option key={s.id} value={s.slug}>
                     {s.number} — {s.shortTitle[lang]}
                   </option>

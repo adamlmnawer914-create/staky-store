@@ -48,6 +48,12 @@ export async function POST(request: Request) {
     if (!pkg || !service) {
       return NextResponse.json({ error: "الخدمة أو الباقة المختارة غير موجودة." }, { status: 404 });
     }
+    if (service.isComingSoon) {
+      return NextResponse.json(
+        { error: "هذه الخدمة غير متاحة حالياً كخدمة مستقلة (Coming Soon)." },
+        { status: 400 }
+      );
+    }
 
     const reference = `STK-${new Date().getFullYear().toString().slice(-2)}${Math.floor(1000 + Math.random() * 9000)}`;
     const newOrder: ProjectOrder = {

@@ -718,6 +718,7 @@ export const SEED_SERVICES: Service[] = [
     gradient: "from-orange-400 via-pink-500 to-violet-500",
     accentColor: "#F97316",
     softBg: "from-orange-50/85 via-pink-50/70 to-violet-50/65",
+    isComingSoon: true,
     pricingEditableNote: true,
     whatWeDeliver: [
       { ar: "دراسة رحلة المستخدم وبناء Wireframes وهيكلة المعلومات.", en: "User journeys, information architecture, and low-fi wireframes." },

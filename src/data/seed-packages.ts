@@ -22,7 +22,8 @@ function buildPackages(
   serviceSlug: string,
   groupId: string,
   isProposedPrice: boolean,
-  specs: RawPkgSpec[]
+  specs: RawPkgSpec[],
+  isVisible: boolean = true
 ): PackageItem[] {
   return specs.map((spec, idx) => {
     const slug = spec.name
@@ -50,7 +51,7 @@ function buildPackages(
       isMonthly: Boolean(spec.monthly),
       isProposedPrice,
       isPopular: Boolean(spec.popular),
-      isVisible: true,
+      isVisible,
       deliveryDays: { ar: spec.delivery[0], en: spec.delivery[1] },
       revisions: { ar: spec.revisions[0], en: spec.revisions[1] },
       tagline: { ar: spec.tagline[0], en: spec.tagline[1] },
@@ -1011,7 +1012,7 @@ const brandingPackages = buildPackages("srv-branding", "branding-visual-identity
   },
 ]);
 
-// 06. UI/UX & Product Design — 6 Packages (Proposed & editable)
+// 06. UI/UX & Product Design — 6 Packages (Hidden / Coming Soon — retained for future launch)
 const uiuxPackages = buildPackages("srv-uiux", "ui-ux-product-design", "grp-uiux", true, [
   {
     name: "UI Mini",
@@ -1115,7 +1116,7 @@ const uiuxPackages = buildPackages("srv-uiux", "ui-ux-product-design", "grp-uiux
     notIncluded: [["التنفيذ البرمجي", "Engineering execution"]],
     addons: [{ ar: "إدارة تصميم مستمرة شهرياً", en: "Monthly design retainer", price: 8000 }],
   },
-]);
+], false);
 
 // 07. Motion Graphics & Video Production — 6 Packages (Proposed & editable)
 const motionPackages = buildPackages("srv-motion", "motion-graphics-video", "grp-motion", true, [

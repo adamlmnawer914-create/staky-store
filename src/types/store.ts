@@ -45,6 +45,7 @@ export interface Service {
   accentColor: string;
   softBg: string;
   isMonthly?: boolean;
+  isComingSoon?: boolean;
   pricingEditableNote?: boolean;
   whatWeDeliver: LocalizedText[];
   problemsSolved: LocalizedText[];
