@@ -218,8 +218,15 @@ export function PackageDetailClient({ slug }: { slug: string }) {
 
         {/* Sticky Order Card */}
         <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
-          <div className={cn("glass-card-strong rounded-[2rem] p-6 sm:p-7 border relative overflow-hidden", theme.border)}>
-            <div className={cn("absolute inset-x-0 top-0 h-2 bg-gradient-to-r", theme.gradient)} />
+          <div
+            style={{
+              background: theme.cardBg,
+              borderColor: theme.border,
+              boxShadow: theme.shadow,
+            }}
+            className="rounded-[2rem] p-6 sm:p-7 border-2 relative overflow-hidden"
+          >
+            <div style={{ background: theme.topBar }} className="absolute inset-x-0 top-0 h-2.5" />
             {priceInfo.prefix && (
               <p className="text-xs font-extrabold text-violet-600 mb-1">{priceInfo.prefix}</p>
             )}
