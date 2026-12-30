@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   Check,
   X,
@@ -15,8 +16,15 @@ import {
   Info,
   ShieldAlert,
   ExternalLink,
+  Crown,
+  ShieldCheck,
+  Layers,
+  Target,
+  Zap,
 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
+import { DynamicIcon } from "@/components/ui/DynamicIcon";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import {
   buildWhatsAppUrl,
   cn,
@@ -47,11 +55,14 @@ export function PackageDetailClient({ slug }: { slug: string }) {
   }
 
   const service = store.services.find((s) => s.id === pkg.serviceId);
+  const group = service?.groups.find((g) => g.id === pkg.groupId);
   const siblings = store.packages
     .filter((p) => p.groupId === pkg.groupId)
     .sort((a, b) => a.tierOrder - b.tierOrder);
+
   const priceInfo = formatPackagePrice(pkg, lang);
   const theme = getPackageTheme(pkg.slug, pkg.tierOrder);
+  const isLux = Boolean(theme.isLuxury);
 
   const waUrl = buildWhatsAppUrl(
     getPackageWhatsAppMessage(service?.name[lang] || pkg.serviceSlug, pkg, lang),
@@ -59,329 +70,653 @@ export function PackageDetailClient({ slug }: { slug: string }) {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-      {/* Breadcrumb */}
-      <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-staky-muted mb-8">
-        <Link href="/" className="hover:text-violet-700">
-          {lang === "ar" ? "الرئيسية" : "Home"}
-        </Link>
-        <span>/</span>
-        {service && (
-          <>
-            <Link href={`/services/${service.slug}`} className="hover:text-violet-700">
-              {service.shortTitle[lang]}
+    <div className="pb-20 overflow-hidden">
+      {/* ==================== LUXURY THEMED HERO ==================== */}
+      <section
+        style={{ background: theme.cardBg }}
+        className="relative border-b border-slate-200/80 pt-8 pb-14 sm:pt-12 sm:pb-20"
+      >
+        {/* Signature Top Metallic/Gradient Ribbon */}
+        <div
+          style={{ background: theme.topBar }}
+          className={cn("absolute inset-x-0 top-0", isLux ? "h-2.5" : "h-2")}
+        />
+
+        {/* Soft ambient desktop glow + dot grid */}
+        <div className="pointer-events-none absolute inset-0 bg-soft-grid opacity-35" />
+        <div
+          className="hidden md:block pointer-events-none absolute -top-24 end-10 h-72 w-72 rounded-full blur-3xl opacity-25"
+          style={{ background: theme.primary }}
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Breadcrumb Navigation */}
+          <nav className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 mb-8">
+            <Link href="/" className="hover:text-violet-700 transition">
+              {lang === "ar" ? "الرئيسية" : "Home"}
             </Link>
-            <span>/</span>
-          </>
-        )}
-        <span className="text-staky-ink">{pkg.name}</span>
-      </div>
-
-      {/* Main Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Details Column */}
-        <div className="lg:col-span-8 space-y-6">
-          <div className="glass-card-strong rounded-[2rem] p-6 sm:p-9">
-            <div className="flex flex-wrap items-center gap-2.5 mb-4">
-              {service && (
-                <span className="rounded-full bg-violet-50 px-3.5 py-1 text-xs font-extrabold text-violet-700 ring-1 ring-violet-100">
-                  {service.number} — {service.shortTitle[lang]}
-                </span>
-              )}
-              {pkg.isPopular && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 px-3 py-1 text-xs font-extrabold text-white">
-                  <Sparkles className="h-3 w-3" />
-                  {lang === "ar" ? "الأكثر طلباً" : "Most Popular"}
-                </span>
-              )}
-              {pkg.isProposedPrice && (
-                <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 ring-1 ring-amber-200">
-                  {lang === "ar" ? "سعر أولي مقترح قابل للتعديل" : "Proposed Editable Price"}
-                </span>
-              )}
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-staky-ink">
+            <span className="text-slate-300">/</span>
+            <Link href="/packages" className="hover:text-violet-700 transition">
+              {lang === "ar" ? "الباقات" : "Packages"}
+            </Link>
+            {service && (
+              <>
+                <span className="text-slate-300">/</span>
+                <Link href={`/services/${service.slug}`} className="hover:text-violet-700 transition">
+                  {service.shortTitle[lang]}
+                </Link>
+              </>
+            )}
+            <span className="text-slate-300">/</span>
+            <span style={{ color: theme.text }} className="font-extrabold">
               {pkg.name}
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-staky-slate leading-relaxed">
-              {pkg.description[lang]}
-            </p>
+            </span>
+          </nav>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-100">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-                  <Clock className="h-4 w-4 text-blue-500" />
-                  <span>{lang === "ar" ? "مدة التنفيذ" : "Delivery Time"}</span>
-                </div>
-                <p className="text-sm font-extrabold text-staky-ink">{pkg.deliveryDays[lang]}</p>
-              </div>
-              <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-100">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-                  <RefreshCw className="h-4 w-4 text-violet-500" />
-                  <span>{lang === "ar" ? "التعديلات" : "Revisions"}</span>
-                </div>
-                <p className="text-sm font-extrabold text-staky-ink">{pkg.revisions[lang]}</p>
-              </div>
-              <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-100">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-                  <Sparkles className="h-4 w-4 text-pink-500" />
-                  <span>{lang === "ar" ? "مناسبة لـ" : "Best For"}</span>
-                </div>
-                <p className="text-xs font-bold text-staky-ink leading-snug">{pkg.bestFor[lang]}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Included Features */}
-          <div className="glass-card rounded-3xl p-6 sm:p-8">
-            <h2 className="text-xl font-extrabold text-staky-ink mb-5">
-              {lang === "ar" ? "المميزات وما تتضمنه الباقة بالتفصيل" : "What's Included"}
-            </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {pkg.features.map((feat, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-2.5 rounded-2xl bg-emerald-50/55 p-3.5 text-sm font-semibold text-staky-ink ring-1 ring-emerald-100"
-                >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
-                    <Check className="h-3 w-3 stroke-[3]" />
+          {/* Hero Split Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Right / Primary Copy */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 space-y-5"
+            >
+              {/* Badges Row */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {service && (
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-extrabold text-staky-ink border border-slate-200/80 shadow-sm">
+                    <span
+                      style={{ background: theme.buttonGradient }}
+                      className="flex h-5 w-5 items-center justify-center rounded-full text-white"
+                    >
+                      <DynamicIcon name={service.icon} className="h-3 w-3" />
+                    </span>
+                    <span>
+                      {service.number} — {group?.shortLabel[lang] || service.shortTitle[lang]}
+                    </span>
                   </span>
-                  <span>{feat[lang]}</span>
-                </li>
-              ))}
-            </ul>
+                )}
+
+                {isLux && theme.luxuryLabel && (
+                  <span
+                    style={{ background: theme.badgeBg, color: theme.badgeText }}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold shadow-sm border border-amber-400/45"
+                  >
+                    <Crown className="h-3.5 w-3.5" />
+                    <span>{theme.luxuryLabel[lang]}</span>
+                  </span>
+                )}
+
+                {!isLux && pkg.isPopular && (
+                  <span
+                    style={{ background: theme.buttonGradient }}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{lang === "ar" ? "الأكثر طلباً" : "Most Popular"}</span>
+                  </span>
+                )}
+
+                {pkg.isProposedPrice && (
+                  <span className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 border border-amber-300">
+                    {lang === "ar" ? "سعر أولي مقترح قابل للتعديل" : "Proposed Editable Price"}
+                  </span>
+                )}
+              </div>
+
+              {/* Package Name */}
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-black tracking-tight leading-[1.12] text-slate-900">
+                {pkg.name}
+              </h1>
+
+              {/* Tagline & Full Description */}
+              <p
+                style={{ color: theme.text }}
+                className="text-lg sm:text-xl font-extrabold leading-relaxed"
+              >
+                {pkg.tagline[lang]}
+              </p>
+
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                {pkg.description[lang]}
+              </p>
+
+              {/* Quick Trust Chips */}
+              <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-slate-700 border border-slate-200/80 shadow-sm">
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                  <span>{lang === "ar" ? "بدون دفع مسبق عند الطلب" : "No upfront online payment"}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-slate-700 border border-slate-200/80 shadow-sm">
+                  <Zap style={{ color: theme.primary }} className="h-4 w-4" />
+                  <span>{lang === "ar" ? "متجاوب بالكامل RTL/LTR" : "Responsive RTL/LTR"}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-slate-700 border border-slate-200/80 shadow-sm">
+                  <Layers style={{ color: theme.primary }} className="h-4 w-4" />
+                  <span>
+                    {pkg.features.length} {lang === "ar" ? "ميزة أساسية مشمولة" : "core deliverables"}
+                  </span>
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Left / Prestigious Pricing & Order Vault Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5"
+            >
+              <div
+                style={{
+                  borderColor: theme.border,
+                  boxShadow: theme.shadow,
+                }}
+                className={cn(
+                  "rounded-[2rem] bg-white border-2 p-6 sm:p-8 relative overflow-hidden",
+                  isLux && "ring-2 ring-amber-400/50"
+                )}
+              >
+                <div
+                  style={{ background: theme.topBar }}
+                  className={cn("absolute inset-x-0 top-0", isLux ? "h-2.5" : "h-2")}
+                />
+
+                {/* Price Showcase Box */}
+                <div
+                  style={{
+                    background: theme.priceBg,
+                    borderColor: theme.priceBorder,
+                  }}
+                  className="rounded-2xl p-5 sm:p-6 border mt-1 text-center sm:text-start"
+                >
+                  <p
+                    style={{ color: isLux ? "#FDE047" : theme.text }}
+                    className="text-xs font-extrabold uppercase tracking-wider mb-1.5"
+                  >
+                    {priceInfo.prefix
+                      ? priceInfo.prefix
+                      : lang === "ar"
+                        ? "الاستثمار المطلوب"
+                        : "Package Investment"}
+                  </p>
+                  <div className="flex items-baseline justify-center sm:justify-start gap-2 flex-wrap">
+                    <span
+                      className={cn(
+                        "text-4xl sm:text-5xl font-black tracking-tight",
+                        isLux ? "text-white" : "text-slate-900"
+                      )}
+                      dir="ltr"
+                    >
+                      {priceInfo.main}
+                    </span>
+                    {priceInfo.suffix && (
+                      <span
+                        className={cn(
+                          "text-sm font-extrabold",
+                          isLux ? "text-amber-200" : "text-slate-600"
+                        )}
+                      >
+                        {priceInfo.suffix}
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    className={cn(
+                      "mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs font-bold",
+                      isLux ? "text-slate-200" : "text-slate-700"
+                    )}
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock style={{ color: isLux ? "#FDE047" : theme.primary }} className="h-4 w-4" />
+                      {pkg.deliveryDays[lang]}
+                    </span>
+                    <span>•</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <RefreshCw style={{ color: isLux ? "#FDE047" : theme.primary }} className="h-4 w-4" />
+                      {pkg.revisions[lang]}
+                    </span>
+                  </div>
+                </div>
+
+                {pkg.isStartingFrom && (
+                  <div className="mt-4 flex items-start gap-2 rounded-2xl bg-violet-50 p-3.5 text-xs font-semibold text-violet-900 border border-violet-200/80">
+                    <Info className="h-4 w-4 shrink-0 mt-0.5 text-violet-600" />
+                    <span>
+                      {lang === "ar"
+                        ? "السعر النهائي يعتمد على نطاق المشروع، عدد الوحدات/الشاشات، والتكاملات المطلوبة."
+                        : "Final price depends on exact project scope, screens/modules, and integrations."}
+                    </span>
+                  </div>
+                )}
+
+                {/* Primary & Secondary 3D CTAs */}
+                <div className="mt-6 space-y-3">
+                  {pkg.demoUrl && (
+                    <a
+                      href={pkg.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-50 via-violet-50 to-pink-50 px-6 py-3.5 text-sm font-extrabold text-violet-800 border border-violet-200 hover:border-violet-300 transition shadow-sm"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      <span>{lang === "ar" ? "معاينة نموذج حي لهذه الباقة" : "Preview Live Demo"}</span>
+                    </a>
+                  )}
+
+                  <Link
+                    href={`/order?service=${pkg.serviceSlug}&package=${pkg.id}`}
+                    className="group btn-staky-3d w-full inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold text-white"
+                  >
+                    <span className="relative z-10">{lang === "ar" ? "اطلب هذه الباقة" : "Order This Package"}</span>
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/25 ring-1 ring-white/40 transition-transform group-hover:-translate-x-1 group-hover:-translate-y-0.5">
+                      <ArrowUpLeft className="h-4 w-4" />
+                    </span>
+                  </Link>
+
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group btn-whatsapp-3d w-full inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-3.5 text-sm sm:text-base font-extrabold text-white"
+                  >
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/25 ring-1 ring-white/40 transition-transform group-hover:scale-110">
+                      <MessageCircle className="h-4 w-4" />
+                    </span>
+                    <span className="relative z-10">{lang === "ar" ? "استفسر عبر WhatsApp" : "Ask via WhatsApp"}</span>
+                  </a>
+                </div>
+
+                <p className="mt-4 text-center text-[11px] font-semibold text-slate-500">
+                  {lang === "ar"
+                    ? "نراجع طلبك ونتفق على التفاصيل الكاملة قبل أي دفع."
+                    : "We review your brief and confirm scope before any payment."}
+                </p>
+              </div>
+            </motion.div>
           </div>
 
-          {/* Scope Limits & Not Included */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="glass-card rounded-3xl p-6">
-              <div className="flex items-center gap-2.5 mb-4">
-                <ShieldAlert className="h-5 w-5 text-blue-600" />
-                <h2 className="text-lg font-extrabold text-staky-ink">
-                  {lang === "ar" ? "حدود العمل" : "Scope Limits"}
+          {/* 4-Card Key Specs Ribbon */}
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                icon: Clock,
+                label: lang === "ar" ? "مدة التنفيذ المتوقعة" : "Estimated Timeline",
+                value: pkg.deliveryDays[lang],
+              },
+              {
+                icon: RefreshCw,
+                label: lang === "ar" ? "جولات التعديل" : "Revision Coverage",
+                value: pkg.revisions[lang],
+              },
+              {
+                icon: Target,
+                label: lang === "ar" ? "الفئة المستهدفة" : "Ideal For",
+                value: pkg.bestFor[lang],
+              },
+              {
+                icon: Layers,
+                label: lang === "ar" ? "مستوى الباقة" : "Package Tier",
+                value: `${pkg.tierOrder} / ${siblings.length} — ${theme.name}`,
+              },
+            ].map((spec, idx) => {
+              const Icon = spec.icon;
+              return (
+                <div
+                  key={idx}
+                  style={{ borderColor: theme.border }}
+                  className="rounded-2xl bg-white/95 border p-4 sm:p-5 shadow-sm flex items-start gap-3.5"
+                >
+                  <span
+                    style={{ background: theme.buttonGradient }}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-md"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold text-slate-500">{spec.label}</p>
+                    <p className="mt-0.5 text-sm font-extrabold text-slate-900 leading-snug">
+                      {spec.value}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== MAIN CONTENT SECTIONS ==================== */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 space-y-14">
+        {/* 1. Deliverables Grid */}
+        <Reveal>
+          <section>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+              <div>
+                <span
+                  style={{ background: theme.badgeBg, color: theme.badgeText }}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold mb-3"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>{lang === "ar" ? "تفاصيل التسليم" : "Deliverables Breakdown"}</span>
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black text-staky-ink">
+                  {lang === "ar" ? "ما الذي ستحصل عليه في هذه الباقة؟" : "Everything Included in This Package"}
                 </h2>
               </div>
-              <ul className="space-y-2.5">
+              <span className="text-xs font-extrabold text-slate-500">
+                {pkg.features.length} {lang === "ar" ? "مزايا مشمولة" : "included features"}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {pkg.features.map((feat, i) => (
+                <div
+                  key={i}
+                  style={{ borderColor: theme.border }}
+                  className="rounded-3xl bg-white border p-5 shadow-sm hover:shadow-md transition flex items-start gap-3.5"
+                >
+                  <span
+                    style={{ background: theme.buttonGradient }}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm"
+                  >
+                    <Check className="h-4.5 w-4.5 stroke-[3]" />
+                  </span>
+                  <div>
+                    <span style={{ color: theme.text }} className="text-[10px] font-black tracking-wider">
+                      0{i + 1}
+                    </span>
+                    <p className="text-sm font-bold text-slate-800 leading-relaxed mt-0.5">
+                      {feat[lang]}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </Reveal>
+
+        {/* 2. Scope Clarity (Limits vs Not Included) */}
+        <Reveal>
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-3xl bg-gradient-to-br from-white to-blue-50/70 border border-blue-200 p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-md">
+                  <ShieldAlert className="h-5 w-5" />
+                </span>
+                <div>
+                  <h2 className="text-xl font-black text-staky-ink">
+                    {lang === "ar" ? "حدود العمل" : "Scope Limits"}
+                  </h2>
+                  <p className="text-xs font-semibold text-slate-500">
+                    {lang === "ar" ? "لضمان وضوح النطاق والجدول الزمني" : "Clear boundaries for smooth delivery"}
+                  </p>
+                </div>
+              </div>
+              <ul className="space-y-3">
                 {pkg.scopeLimits.map((lim, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-staky-slate">
-                    <span className="mt-1.5 h-2 w-2 rounded-full bg-blue-500 shrink-0" />
+                  <li key={i} className="flex items-start gap-2.5 text-sm font-medium text-slate-700 leading-relaxed">
+                    <span className="mt-2 h-2 w-2 rounded-full bg-blue-500 shrink-0" />
                     <span>{lim[lang]}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="glass-card rounded-3xl p-6">
-              <div className="flex items-center gap-2.5 mb-4">
-                <X className="h-5 w-5 text-rose-500" />
-                <h2 className="text-lg font-extrabold text-staky-ink">
-                  {lang === "ar" ? "ما الذي لا تتضمنه؟" : "Not Included"}
-                </h2>
+            <div className="rounded-3xl bg-gradient-to-br from-white to-rose-50/70 border border-rose-200 p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-pink-500 text-white shadow-md">
+                  <X className="h-5 w-5" />
+                </span>
+                <div>
+                  <h2 className="text-xl font-black text-staky-ink">
+                    {lang === "ar" ? "ما الذي لا تتضمنه؟" : "Not Included"}
+                  </h2>
+                  <p className="text-xs font-semibold text-slate-500">
+                    {lang === "ar" ? "يمكن إضافتها عند الحاجة بالاتفاق" : "Available separately if needed"}
+                  </p>
+                </div>
               </div>
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 {pkg.notIncluded.map((no, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-staky-slate">
-                    <X className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+                  <li key={i} className="flex items-start gap-2.5 text-sm font-medium text-slate-700 leading-relaxed">
+                    <X className="h-4 w-4 text-rose-500 shrink-0 mt-1" />
                     <span>{no[lang]}</span>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          </section>
+        </Reveal>
 
-          {/* Optional Add-ons */}
-          {pkg.addons.length > 0 && (
-            <div className="glass-card rounded-3xl p-6 sm:p-7">
-              <h2 className="text-lg font-extrabold text-staky-ink mb-4">
-                {lang === "ar" ? "إضافات مدفوعة محتملة" : "Optional Paid Add-ons"}
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {/* 3. Optional Paid Add-ons */}
+        {pkg.addons.length > 0 && (
+          <Reveal>
+            <section className="rounded-[2rem] bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+              <div className="mb-6">
+                <h2 className="text-xl sm:text-2xl font-black text-staky-ink">
+                  {lang === "ar" ? "إضافات مدفوعة لتعزيز الباقة" : "Optional Paid Add-ons"}
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                  {lang === "ar"
+                    ? "يمكنك ذكر أي إضافة ترغب بها داخل وصف مشروعك عند الطلب."
+                    : "Mention any add-on you want in your project brief when ordering."}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {pkg.addons.map((addon, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3.5 ring-1 ring-slate-200/70"
+                    style={{ borderColor: theme.border, background: theme.cardBg }}
+                    className="flex items-center justify-between gap-3 rounded-2xl p-4 border shadow-sm"
                   >
-                    <span className="flex items-center gap-2 text-sm font-bold text-staky-ink">
-                      <Plus className="h-4 w-4 text-violet-600" />
-                      {addon.name[lang]}
+                    <span className="flex items-center gap-2.5 text-sm font-extrabold text-slate-900">
+                      <span
+                        style={{ background: theme.buttonGradient }}
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-white"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </span>
+                      <span>{addon.name[lang]}</span>
                     </span>
-                    <span className="text-xs font-extrabold text-violet-700 shrink-0" dir="ltr">
+                    <span
+                      style={{ color: theme.text }}
+                      className="text-xs font-black bg-white px-3 py-1 rounded-full border border-slate-200 shrink-0"
+                      dir="ltr"
+                    >
                       +{formatNumber(addon.price)} DH
                     </span>
                   </div>
                 ))}
               </div>
-            </div>
-          )}
-        </div>
+            </section>
+          </Reveal>
+        )}
 
-        {/* Sticky Order Card */}
-        <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
-          <div
-            style={{
-              background: theme.cardBg,
-              borderColor: theme.border,
-              boxShadow: theme.shadow,
-            }}
-            className={cn(
-              "rounded-[2rem] p-6 sm:p-7 border-2 relative overflow-hidden",
-              theme.isLuxury && "ring-1 ring-amber-400/60"
-            )}
-          >
-            <div style={{ background: theme.topBar }} className="absolute inset-x-0 top-0 h-2.5" />
-            {theme.isLuxury && theme.luxuryLabel && (
-              <span
-                style={{ background: theme.badgeBg, color: theme.badgeText }}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold mb-3 border border-amber-400/40"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>{theme.luxuryLabel[lang]}</span>
-              </span>
-            )}
-            {priceInfo.prefix && (
-              <p className="text-xs font-extrabold text-violet-600 mb-1">{priceInfo.prefix}</p>
-            )}
-            <div className="flex items-baseline gap-2 flex-wrap">
-              <span className="text-4xl font-black text-staky-ink" dir="ltr">
-                {priceInfo.main}
-              </span>
-              {priceInfo.suffix && (
-                <span className="text-sm font-bold text-staky-muted">{priceInfo.suffix}</span>
-              )}
-            </div>
-
-            {pkg.isStartingFrom && (
-              <div className="mt-3 flex items-start gap-2 rounded-2xl bg-violet-50 p-3 text-xs font-semibold text-violet-800">
-                <Info className="h-4 w-4 shrink-0 mt-0.5 text-violet-600" />
-                <span>
-                  {lang === "ar"
-                    ? "السعر النهائي يعتمد على نطاق المشروع، عدد الوحدات/الشاشات، والتكاملات المطلوبة."
-                    : "Final price depends on exact project scope, screens/modules, and integrations."}
-                </span>
+        {/* 4. Parent Service Mini Workflow Strip */}
+        {service && service.processSteps.length > 0 && (
+          <Reveal>
+            <section>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-staky-ink">
+                    {lang === "ar" ? "كيف ننفّذ هذه الباقة؟" : "How We Execute This Package"}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                    {lang === "ar"
+                      ? `مراحل العمل المعتمدة ضمن خدمة ${service.shortTitle.ar}`
+                      : `Our proven workflow for ${service.shortTitle.en}`}
+                  </p>
+                </div>
+                <Link
+                  href={`/services/${service.slug}`}
+                  style={{ color: theme.text }}
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold hover:underline"
+                >
+                  <ArrowRight className="h-3.5 w-3.5" />
+                  <span>{lang === "ar" ? `عرض صفحة ${service.shortTitle.ar} الكاملة` : `Full ${service.shortTitle.en} Page`}</span>
+                </Link>
               </div>
-            )}
 
-            <div className="mt-6 space-y-3">
-              {pkg.demoUrl && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                {service.processSteps.map((step) => (
+                  <div
+                    key={step.step}
+                    className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm flex flex-col"
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <span
+                        style={{ background: theme.buttonGradient }}
+                        className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
+                      >
+                        <DynamicIcon name={step.icon} className="h-4 w-4" />
+                      </span>
+                      <span className="text-[11px] font-black text-slate-400">0{step.step}</span>
+                    </div>
+                    <h3 className="text-sm font-extrabold text-staky-ink leading-snug">
+                      {step.title[lang]}
+                    </h3>
+                    <p className="mt-1.5 text-[11px] text-slate-500 leading-relaxed flex-1">
+                      {step.description[lang]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        )}
+
+        {/* 5. Luxury Sibling Comparison Table */}
+        <Reveal>
+          <section>
+            <div className="mb-6">
+              <h2 className="text-2xl sm:text-3xl font-black text-staky-ink">
+                {lang === "ar" ? "قارن مع باقي باقات نفس الفئة" : "Compare With Other Tiers"}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                {lang === "ar"
+                  ? "انتقل بسهولة بين المستويات لاختيار الأنسب لميزانيتك وأهدافك."
+                  : "Switch seamlessly between tiers to match your scope and budget."}
+              </p>
+            </div>
+
+            <div className="rounded-3xl bg-white border border-slate-200/80 shadow-md overflow-x-auto">
+              <table className="w-full min-w-[680px] text-start border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-600">
+                    <th className="px-5 py-4 text-start">{lang === "ar" ? "الباقة" : "Package"}</th>
+                    <th className="px-5 py-4 text-start">{lang === "ar" ? "السعر" : "Price"}</th>
+                    <th className="px-5 py-4 text-start">{lang === "ar" ? "المدة" : "Timeline"}</th>
+                    <th className="px-5 py-4 text-start">{lang === "ar" ? "التعديلات" : "Revisions"}</th>
+                    <th className="px-5 py-4 text-end">{lang === "ar" ? "إجراء" : "Action"}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-sm">
+                  {siblings.map((sib) => {
+                    const isCurrent = sib.id === pkg.id;
+                    const p = formatPackagePrice(sib, lang);
+                    const sTheme = getPackageTheme(sib.slug, sib.tierOrder);
+                    return (
+                      <tr
+                        key={sib.id}
+                        style={isCurrent ? { background: sTheme.cardBg } : undefined}
+                        className="transition-colors hover:bg-slate-50/70"
+                      >
+                        <td className="px-5 py-4 font-extrabold text-staky-ink">
+                          <span className="inline-flex items-center gap-2.5">
+                            <span
+                              style={{ background: sTheme.buttonGradient }}
+                              className="h-3 w-3 rounded-full shrink-0"
+                            />
+                            <span>{sib.name}</span>
+                            {isCurrent && (
+                              <span
+                                style={{ background: sTheme.badgeBg, color: sTheme.badgeText }}
+                                className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold"
+                              >
+                                {lang === "ar" ? "الحالية" : "Current"}
+                              </span>
+                            )}
+                          </span>
+                        </td>
+                        <td className="px-5 py-4 font-black text-slate-900" dir="ltr">
+                          {p.prefix ? `${p.prefix} ` : ""}
+                          {p.main}
+                          {p.suffix ? ` ${p.suffix}` : ""}
+                        </td>
+                        <td className="px-5 py-4 text-slate-600">{sib.deliveryDays[lang]}</td>
+                        <td className="px-5 py-4 text-slate-600">{sib.revisions[lang]}</td>
+                        <td className="px-5 py-4 text-end">
+                          {isCurrent ? (
+                            <Link
+                              href={`/order?service=${sib.serviceSlug}&package=${sib.id}`}
+                              style={{ background: sTheme.buttonGradient }}
+                              className="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-extrabold text-white shadow-sm"
+                            >
+                              {lang === "ar" ? "اطلبها الآن" : "Order"}
+                            </Link>
+                          ) : (
+                            <Link
+                              href={`/packages/${sib.slug}`}
+                              className="inline-flex items-center rounded-full bg-slate-100 px-4 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-200 transition"
+                            >
+                              {lang === "ar" ? "عرض" : "View"}
+                            </Link>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </Reveal>
+
+        {/* 6. Bottom Ready-to-Start Banner */}
+        <Reveal>
+          <section
+            style={{ background: theme.cardBg, borderColor: theme.border }}
+            className="rounded-[2.25rem] border-2 p-7 sm:p-10 shadow-lg relative overflow-hidden"
+          >
+            <div style={{ background: theme.topBar }} className="absolute inset-x-0 top-0 h-2" />
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
+              <div className="text-center lg:text-start">
+                <p style={{ color: theme.text }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
+                  {pkg.name} • {priceInfo.main}
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-black text-staky-ink">
+                  {lang === "ar" ? "جاهز للانطلاق بهذه الباقة؟" : "Ready to Kick Off With This Package?"}
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  {lang === "ar"
+                    ? "أرسل طلبك الآن أو راسلنا مباشرة عبر WhatsApp لمناقشة مشروعك."
+                    : "Submit your request now or message us directly on WhatsApp."}
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                <Link
+                  href={`/order?service=${pkg.serviceSlug}&package=${pkg.id}`}
+                  className="btn-staky-3d inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-extrabold text-white"
+                >
+                  <span className="relative z-10">{lang === "ar" ? "اطلب هذه الباقة" : "Order Package"}</span>
+                  <ArrowUpLeft className="relative z-10 h-4 w-4" />
+                </Link>
                 <a
-                  href={pkg.demoUrl}
+                  href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-50 via-violet-50 to-pink-50 px-6 py-3.5 text-sm font-extrabold text-violet-700 ring-1 ring-violet-200 hover:from-blue-100 hover:to-pink-100 transition"
+                  className="btn-whatsapp-3d inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-extrabold text-white"
                 >
-                  <ExternalLink className="h-4 w-4" />
-                  <span>{lang === "ar" ? "معاينة نموذج حي لهذه الباقة" : "Preview Live Demo"}</span>
+                  <MessageCircle className="relative z-10 h-4 w-4" />
+                  <span className="relative z-10">{lang === "ar" ? "استفسر عبر WhatsApp" : "WhatsApp"}</span>
                 </a>
-              )}
-              <Link
-                href={`/order?service=${pkg.serviceSlug}&package=${pkg.id}`}
-                className="group btn-staky-3d w-full inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold text-white"
-              >
-                <span className="relative z-10">{lang === "ar" ? "اطلب هذه الباقة" : "Order This Package"}</span>
-                <ArrowUpLeft className="relative z-10 h-5 w-5 transition-transform group-hover:-translate-x-1 group-hover:-translate-y-0.5" />
-              </Link>
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group btn-whatsapp-3d w-full inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-extrabold text-white"
-              >
-                <MessageCircle className="relative z-10 h-5 w-5 transition-transform group-hover:scale-110" />
-                <span className="relative z-10">{lang === "ar" ? "استفسر عبر WhatsApp" : "Ask via WhatsApp"}</span>
-              </a>
+              </div>
             </div>
-
-            <p className="mt-4 text-center text-[11px] font-semibold text-staky-muted">
-              {lang === "ar"
-                ? "لا يوجد دفع إلكتروني الآن — نراجع طلبك ونتواصل معك قبل الاتفاق."
-                : "No online payment required now — we review your request first."}
-            </p>
-          </div>
-
-          {service && (
-            <Link
-              href={`/services/${service.slug}`}
-              className="glass-card rounded-2xl px-5 py-4 flex items-center justify-between text-sm font-bold text-staky-ink hover:text-violet-700 transition"
-            >
-              <span className="flex items-center gap-2">
-                <ArrowRight className="h-4 w-4" />
-                {lang === "ar" ? `العودة إلى ${service.shortTitle.ar}` : `Back to ${service.shortTitle.en}`}
-              </span>
-            </Link>
-          )}
-        </div>
+          </section>
+        </Reveal>
       </div>
-
-      {/* Sibling Package Comparison Table */}
-      <section className="mt-20">
-        <h2 className="text-2xl sm:text-3xl font-black text-staky-ink mb-6">
-          {lang === "ar" ? "مقارنة مع باقي باقات نفس الفئة" : "Compare With Other Tiers"}
-        </h2>
-        <div className="glass-card-strong rounded-3xl overflow-x-auto">
-          <table className="w-full min-w-[680px] text-start border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200/80 bg-slate-50/80 text-xs font-extrabold text-slate-600">
-                <th className="px-5 py-4 text-start">{lang === "ar" ? "الباقة" : "Package"}</th>
-                <th className="px-5 py-4 text-start">{lang === "ar" ? "السعر" : "Price"}</th>
-                <th className="px-5 py-4 text-start">{lang === "ar" ? "المدة" : "Timeline"}</th>
-                <th className="px-5 py-4 text-start">{lang === "ar" ? "التعديلات" : "Revisions"}</th>
-                <th className="px-5 py-4 text-end">{lang === "ar" ? "إجراء" : "Action"}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
-              {siblings.map((sib) => {
-                const isCurrent = sib.id === pkg.id;
-                const p = formatPackagePrice(sib, lang);
-                return (
-                  <tr
-                    key={sib.id}
-                    className={cn(
-                      "transition-colors",
-                      isCurrent ? "bg-violet-50/75" : "hover:bg-slate-50/70"
-                    )}
-                  >
-                    <td className="px-5 py-4 font-extrabold text-staky-ink">
-                      <span className="inline-flex items-center gap-2">
-                        {sib.name}
-                        {isCurrent && (
-                          <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-bold text-white">
-                            {lang === "ar" ? "الحالية" : "Current"}
-                          </span>
-                        )}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4 font-extrabold text-violet-700" dir="ltr">
-                      {p.prefix ? `${p.prefix} ` : ""}
-                      {p.main}
-                      {p.suffix ? ` ${p.suffix}` : ""}
-                    </td>
-                    <td className="px-5 py-4 text-staky-slate">{sib.deliveryDays[lang]}</td>
-                    <td className="px-5 py-4 text-staky-slate">{sib.revisions[lang]}</td>
-                    <td className="px-5 py-4 text-end">
-                      {isCurrent ? (
-                        <Link
-                          href={`/order?service=${sib.serviceSlug}&package=${sib.id}`}
-                          className="inline-flex items-center rounded-full staky-gradient-btn px-4 py-1.5 text-xs font-bold text-white"
-                        >
-                          {lang === "ar" ? "اطلبها" : "Order"}
-                        </Link>
-                      ) : (
-                        <Link
-                          href={`/packages/${sib.slug}`}
-                          className="inline-flex items-center rounded-full bg-slate-100 px-4 py-1.5 text-xs font-bold text-staky-ink hover:bg-violet-100 hover:text-violet-700 transition"
-                        >
-                          {lang === "ar" ? "عرض" : "View"}
-                        </Link>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </section>
     </div>
   );
 }
