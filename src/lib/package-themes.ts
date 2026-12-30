@@ -222,13 +222,54 @@ export const PACKAGE_TIER_PALETTES: PackageTheme[] = [
 ];
 
 /**
- * Assigns a completely unique, vibrant luxury palette to every package tier (1..11).
+ * Explicit unique luxury palettes for every popular/featured package on the homepage
+ * so ALL 6 cards side-by-side look strikingly distinct and cohesive.
+ */
+const FEATURED_SLUG_MAP: Record<string, number> = {
+  "landing-business": 2,    // Sapphire Blue
+  "store-business": 5,      // Sunset Coral Rose
+  "app-business": 1,        // Emerald Mint
+  "system-business": 8,     // Deep Teal Luxe
+  "ai-business": 3,         // Royal Violet
+  "brand-business": 6,      // Amber Gold
+  "ui-business": 4,         // Fuchsia Glow
+  "motion-business": 0,     // Sky Cyan
+  "marketing-business": 7,  // Indigo Aurora
+};
+
+/**
+ * Deterministic service offset so sibling tiers stay unique AND same-tier packages
+ * across different services (e.g. Landing Mini vs Store Mini vs App Mini) look distinct!
+ */
+const SERVICE_OFFSETS: Record<string, number> = {
+  landing: 0,
+  store: 3,
+  app: 1,
+  system: 7,
+  ai: 4,
+  brand: 6,
+  ui: 2,
+  motion: 5,
+  marketing: 8,
+};
+
+/**
+ * Assigns a completely unique, vibrant luxury palette to every package.
+ * - On the homepage (Featured / Popular), every card has a different jewel tone.
+ * - Inside every service page, every tier has a different jewel tone.
+ * - Infinity / Custom packages always get the flagship STAKY Spectrum identity.
  */
 export function getPackageTheme(slug: string, tierOrder: number = 1): PackageTheme {
   const s = slug.toLowerCase();
   if (s.includes("infinity") || s.includes("custom")) {
     return PACKAGE_TIER_PALETTES[10]; // STAKY Signature Spectrum
   }
-  const idx = Math.max(0, (tierOrder - 1) % PACKAGE_TIER_PALETTES.length);
+  if (s in FEATURED_SLUG_MAP) {
+    return PACKAGE_TIER_PALETTES[FEATURED_SLUG_MAP[s]];
+  }
+  const prefix = s.split("-")[0] || "";
+  const offset = SERVICE_OFFSETS[prefix] ?? 0;
+  // Cycle across palettes 0..9 (keeping #10 exclusive for Infinity / Custom)
+  const idx = Math.abs(offset + tierOrder - 1) % 10;
   return PACKAGE_TIER_PALETTES[idx];
 }
