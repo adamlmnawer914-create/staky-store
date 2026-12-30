@@ -18,6 +18,7 @@ import {
 import { useApp } from "@/components/providers/AppProvider";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { PackageCard } from "@/components/ui/PackageCard";
+import { MobileAppShowcase } from "@/components/services/MobileAppShowcase";
 import { Reveal, SectionHeader } from "@/components/ui/MotionPrimitives";
 import { buildWhatsAppUrl, cn, getServiceWhatsAppMessage } from "@/lib/utils";
 
@@ -56,7 +57,11 @@ export function ServiceDetailClient({ slug }: { slug: string }) {
 
   return (
     <div className="pb-16">
-      {/* ==================== HERO ==================== */}
+      {service.slug === "mobile-app-development" ? (
+        <MobileAppShowcase service={service} packages={servicePackages} />
+      ) : (
+        <>
+          {/* ==================== HERO ==================== */}
       <section className={cn("relative overflow-hidden bg-gradient-to-br py-14 sm:py-20", service.softBg)}>
         <div className="pointer-events-none absolute -top-24 -end-24 h-72 w-72 rounded-full bg-white/50 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -start-24 h-72 w-72 rounded-full bg-white/50 blur-3xl" />
@@ -488,6 +493,8 @@ export function ServiceDetailClient({ slug }: { slug: string }) {
             ))}
           </div>
         </section>
+      )}
+        </>
       )}
 
       {/* ==================== SERVICE FAQs ==================== */}

@@ -815,7 +815,7 @@ export const SEED_SERVICES: Service[] = [
     faqs: [
       {
         question: { ar: "هل تشمل الخدمة البرمجة أم التصميم فقط؟", en: "Does UI/UX include development?" },
-        answer: { ar: "هذه الخدمة مخصصة للتصميم وتجربة المستخدم وتسليم ملفات Figma. يمكنك دمجها مع خدمة تطوير المواقع أو التطبيقات للحصول على تنفيذ كامل.", en: "This service focuses on UX/UI design and Figma handoff. You can pair it seamlessly with our Web or Mobile App services." },
+        answer: { ar: "الخدمة تشمل تصميم واجهات المستخدم وتجربة الاستخدام فقط، ولا تشمل البرمجة أو التطوير.", en: "This service covers UI/UX design only and does not include coding or development." },
       },
     ],
     groups: [
