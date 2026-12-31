@@ -619,10 +619,16 @@ const mobilePackages = buildPackages("srv-mobile", "mobile-app-development", "gr
       ["تصميم Design System حصري + Prototype كامل", "Bespoke Design System & full prototype"],
       ["تطبيق عملاء + تطبيق شريك/سائق + لوحة إدارة", "Customer + partner app + admin suite"],
       ["تكامل دفع، خرائط، إشعارات، وتحليلات عميقة", "Payments, maps, push & deep analytics"],
-      ["ضمان ودعم فني لمدة 90 يوماً", "90-day warranty & support"],
+      ["ضمان إصلاح الأخطاء البرمجية ودعم فني لمدة 10 أيام بعد التسليم النهائي", "10-day bug-fix warranty & technical support after final delivery"],
     ],
-    limits: [["يُضبط في خارطة الطريق", "Defined in roadmap"]],
-    notIncluded: [["مصاريف السيرفرات السحابية", "Cloud infrastructure bills"]],
+    limits: [
+      ["يُضبط في خارطة الطريق", "Defined in roadmap"],
+      ["يشمل الضمان إصلاح الأخطاء البرمجية والأعطال المتعلقة بالوظائف المتفق عليها في المشروع فقط", "Warranty covers bug fixes & issues in agreed project functionality only"],
+    ],
+    notIncluded: [
+      ["مصاريف السيرفرات السحابية ورسوم الخدمات الخارجية", "Cloud infrastructure & third-party service fees"],
+      ["إضافة ميزات جديدة أو إعادة التصميم أو التعديلات التطويرية الإضافية بعد التسليم", "New features, redesigns or additional development changes after delivery"],
+    ],
     addons: [{ ar: "فيديو Explainer ترويجي للتطبيق", en: "App launch explainer video", price: 4500 }],
   },
   {
