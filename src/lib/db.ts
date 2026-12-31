@@ -1,9 +1,20 @@
 import fs from "fs";
 import path from "path";
-import type { StoreData, Service, PackageItem, ProjectOrder, FAQItem, PortfolioItem, SiteSettings } from "@/types/store";
+import type {
+  StoreData,
+  Service,
+  PackageItem,
+  ProjectOrder,
+  FAQItem,
+  PortfolioItem,
+  SiteSettings,
+  ProjectLanguageOption,
+  LanguageSuggestion,
+} from "@/types/store";
 import { SEED_SERVICES } from "@/data/seed-services";
 import { SEED_PACKAGES } from "@/data/seed-packages";
 import { SEED_FAQS, SEED_PORTFOLIO, SEED_SETTINGS } from "@/data/seed-content";
+import { SEED_PROJECT_LANGUAGES } from "@/data/seed-languages";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
@@ -19,6 +30,8 @@ export function buildInitialStore(): StoreData {
     portfolio: SEED_PORTFOLIO,
     faqs: SEED_FAQS,
     orders: [],
+    projectLanguages: SEED_PROJECT_LANGUAGES,
+    languageSuggestions: [],
     updatedAt: new Date().toISOString(),
   };
 }
@@ -29,8 +42,18 @@ export function readStore(): StoreData {
       const raw = fs.readFileSync(STORE_PATH, "utf8");
       const parsed = JSON.parse(raw) as StoreData;
       if (parsed && Array.isArray(parsed.services) && Array.isArray(parsed.packages)) {
-        memoryCache = parsed;
-        return parsed;
+        const hydrated: StoreData = {
+          ...parsed,
+          projectLanguages:
+            Array.isArray(parsed.projectLanguages) && parsed.projectLanguages.length > 0
+              ? parsed.projectLanguages
+              : SEED_PROJECT_LANGUAGES,
+          languageSuggestions: Array.isArray(parsed.languageSuggestions)
+            ? parsed.languageSuggestions
+            : [],
+        };
+        memoryCache = hydrated;
+        return hydrated;
       }
     }
   } catch {
@@ -87,6 +110,9 @@ export function getPublicStoreData() {
     ),
     portfolio: store.portfolio.filter((p) => p.isVisible),
     faqs: store.faqs,
+    projectLanguages: (store.projectLanguages || SEED_PROJECT_LANGUAGES)
+      .filter((l) => l.isActive)
+      .sort((a, b) => a.order - b.order),
     updatedAt: store.updatedAt,
   };
 }
@@ -190,4 +216,69 @@ export function updateSettings(patch: Partial<SiteSettings>): SiteSettings {
   const settings = { ...store.settings, ...patch };
   writeStore({ ...store, settings });
   return settings;
+}
+
+export function upsertProjectLanguage(item: ProjectLanguageOption): ProjectLanguageOption {
+  const store = readStore();
+  const list = [...(store.projectLanguages || SEED_PROJECT_LANGUAGES)];
+  const idx = list.findIndex((l) => l.id === item.id);
+  if (idx === -1) {
+    list.push(item);
+  } else {
+    list[idx] = item;
+  }
+  writeStore({ ...store, projectLanguages: list });
+  return item;
+}
+
+export function updateProjectLanguageById(
+  id: string,
+  patch: Partial<ProjectLanguageOption>
+): ProjectLanguageOption | null {
+  const store = readStore();
+  const list = [...(store.projectLanguages || SEED_PROJECT_LANGUAGES)];
+  const idx = list.findIndex((l) => l.id === id);
+  if (idx === -1) return null;
+  const updated: ProjectLanguageOption = {
+    ...list[idx],
+    ...patch,
+    id: list[idx].id,
+  };
+  list[idx] = updated;
+  writeStore({ ...store, projectLanguages: list });
+  return updated;
+}
+
+export function deleteProjectLanguage(id: string): boolean {
+  const store = readStore();
+  const list = store.projectLanguages || SEED_PROJECT_LANGUAGES;
+  const filtered = list.filter((l) => l.id !== id);
+  if (filtered.length === list.length) return false;
+  writeStore({ ...store, projectLanguages: filtered });
+  return true;
+}
+
+export function createLanguageSuggestion(item: LanguageSuggestion): LanguageSuggestion {
+  const store = readStore();
+  const suggestions = [item, ...(store.languageSuggestions || [])];
+  writeStore({ ...store, languageSuggestions: suggestions });
+  return item;
+}
+
+export function updateLanguageSuggestion(
+  id: string,
+  patch: Partial<LanguageSuggestion>
+): LanguageSuggestion | null {
+  const store = readStore();
+  const list = [...(store.languageSuggestions || [])];
+  const idx = list.findIndex((s) => s.id === id);
+  if (idx === -1) return null;
+  const updated: LanguageSuggestion = {
+    ...list[idx],
+    ...patch,
+    id: list[idx].id,
+  };
+  list[idx] = updated;
+  writeStore({ ...store, languageSuggestions: list });
+  return updated;
 }

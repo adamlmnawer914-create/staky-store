@@ -18,9 +18,14 @@ import {
 import { useApp } from "@/components/providers/AppProvider";
 import {
   buildWhatsAppUrl,
+  calculatePriceByTier,
   formatPackagePrice,
   getOrderWhatsAppMessage,
 } from "@/lib/utils";
+import {
+  ProjectLanguageSelector,
+  type SelectedProjectLanguage,
+} from "@/components/packages/ProjectLanguageSelector";
 
 interface UploadedFileMeta {
   name: string;
@@ -34,6 +39,10 @@ interface OrderConfirmation {
   serviceName: string;
   packageName: string;
   packagePrice: number;
+  projectLanguageName?: string;
+  projectLanguageNameEn?: string;
+  projectLanguageVariant?: string;
+  pricePendingReview?: boolean;
   isStartingFrom: boolean;
   isMonthly: boolean;
 }
@@ -49,6 +58,35 @@ export function OrderFormClient() {
       ? rawInitialService
       : availableServices[0]?.slug || "";
   const initialPackageId = searchParams.get("package") || "";
+  const initialLangOptionId = searchParams.get("langOption") || "";
+  const initialVariant = searchParams.get("variant") || "";
+  const initialCustomLang = searchParams.get("customLang") || "";
+
+  const buildInitialLangState = (): SelectedProjectLanguage => {
+    if (initialLangOptionId) {
+      const found = (store.projectLanguages || []).find(
+        (l) => l.id === initialLangOptionId && l.isActive
+      );
+      if (found) {
+        return {
+          mode: "catalog",
+          languageId: found.id,
+          option: found,
+          variant:
+            initialVariant && found.variants?.includes(initialVariant)
+              ? initialVariant
+              : found.variants?.[0],
+        };
+      }
+    }
+    if (initialCustomLang.trim()) {
+      return {
+        mode: "custom",
+        customText: initialCustomLang.trim(),
+      };
+    }
+    return { mode: "none" };
+  };
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -56,6 +94,7 @@ export function OrderFormClient() {
   const [email, setEmail] = useState("");
   const [serviceSlug, setServiceSlug] = useState(initialServiceSlug);
   const [packageId, setPackageId] = useState(initialPackageId);
+  const [selectedLang, setSelectedLang] = useState<SelectedProjectLanguage>(buildInitialLangState);
   const [projectDescription, setProjectDescription] = useState("");
   const [budget, setBudget] = useState("");
   const [referenceLinks, setReferenceLinks] = useState("");
@@ -75,7 +114,15 @@ export function OrderFormClient() {
 
   const selectedService = store.services.find((s) => s.slug === serviceSlug);
   const selectedPackage = store.packages.find((p) => p.id === packageId);
-  const priceInfo = selectedPackage ? formatPackagePrice(selectedPackage, lang) : null;
+  const isCustomLang = selectedLang.mode === "custom" && Boolean(selectedLang.customText);
+  const isCatalogLang = selectedLang.mode === "catalog" && Boolean(selectedLang.option);
+  const effectivePackagePrice =
+    selectedPackage && isCatalogLang && selectedLang.option
+      ? calculatePriceByTier(selectedPackage.price, selectedLang.option.tier)
+      : selectedPackage?.price || 0;
+  const priceInfo = selectedPackage
+    ? formatPackagePrice({ ...selectedPackage, price: effectivePackagePrice }, lang)
+    : null;
 
   const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -94,6 +141,14 @@ export function OrderFormClient() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    if (!isCatalogLang && !isCustomLang) {
+      setErrorMsg(
+        lang === "ar"
+          ? "يرجى اختيار لغة أو لهجة تنفيذ المشروع قبل إرسال الطلب."
+          : "Please select the project language or dialect before submitting."
+      );
+      return;
+    }
     setSubmitting(true);
 
     try {
@@ -107,6 +162,9 @@ export function OrderFormClient() {
           email,
           serviceSlug,
           packageId,
+          projectLanguageId: isCatalogLang ? selectedLang.languageId || "" : "",
+          projectLanguageVariant: isCatalogLang ? selectedLang.variant || "" : "",
+          projectLanguageCustom: isCustomLang ? selectedLang.customText || "" : "",
           projectDescription,
           budget,
           referenceLinks,
@@ -128,13 +186,17 @@ export function OrderFormClient() {
   };
 
   if (confirmation) {
+    const confLangLabel = confirmation.projectLanguageName
+      ? `${confirmation.projectLanguageName}${confirmation.projectLanguageNameEn ? ` (${confirmation.projectLanguageNameEn})` : ""}${confirmation.projectLanguageVariant ? ` - ${confirmation.projectLanguageVariant}` : ""}`
+      : undefined;
     const waUrl = buildWhatsAppUrl(
       getOrderWhatsAppMessage(
         confirmation.reference,
         confirmation.fullName,
         confirmation.serviceName,
         confirmation.packageName,
-        lang
+        lang,
+        confLangLabel
       ),
       store.settings.whatsappNumber
     );
@@ -179,13 +241,25 @@ export function OrderFormClient() {
               <span className="font-semibold text-staky-muted">{lang === "ar" ? "الباقة:" : "Package:"}</span>
               <span className="font-bold text-staky-ink">{confirmation.packageName}</span>
             </div>
+            {confLangLabel && (
+              <div className="flex justify-between text-sm gap-2">
+                <span className="font-semibold text-staky-muted">{lang === "ar" ? "اللغة / اللهجة:" : "Language / Dialect:"}</span>
+                <span className="font-bold text-staky-ink text-end">{confLangLabel}</span>
+              </div>
+            )}
             <div className="flex justify-between text-sm">
               <span className="font-semibold text-staky-muted">{lang === "ar" ? "السعر المرجعي:" : "Estimated Price:"}</span>
-              <span className="font-extrabold text-staky-ink" dir="ltr">
-                {confPrice.prefix ? `${confPrice.prefix} ` : ""}
-                {confPrice.main}
-                {confPrice.suffix ? ` ${confPrice.suffix}` : ""}
-              </span>
+              {confirmation.pricePendingReview ? (
+                <span className="font-extrabold text-amber-700">
+                  {lang === "ar" ? "يُحدد بعد مراجعة اللغة" : "Pending language review"}
+                </span>
+              ) : (
+                <span className="font-extrabold text-staky-ink" dir="ltr">
+                  {confPrice.prefix ? `${confPrice.prefix} ` : ""}
+                  {confPrice.main}
+                  {confPrice.suffix ? ` ${confPrice.suffix}` : ""}
+                </span>
+              )}
             </div>
           </div>
 
@@ -340,6 +414,17 @@ export function OrderFormClient() {
             </div>
           </div>
 
+          <ProjectLanguageSelector
+            lang={lang}
+            options={store.projectLanguages || []}
+            value={selectedLang}
+            onChange={setSelectedLang}
+            packageId={selectedPackage?.id}
+            packageName={selectedPackage?.name}
+            serviceSlug={serviceSlug}
+            compact
+          />
+
           <div>
             <label className="block text-xs font-extrabold text-staky-ink mb-2">
               {lang === "ar" ? "7. وصف المشروع والأهداف *" : "7. Project Description & Goals *"}
@@ -451,17 +536,38 @@ export function OrderFormClient() {
                 <h2 className="text-2xl font-black text-staky-ink mt-0.5">{selectedPackage.name}</h2>
               </div>
               <div className="rounded-2xl bg-gradient-to-br from-violet-50 via-blue-50/70 to-pink-50/60 p-4">
-                {priceInfo.prefix && (
-                  <p className="text-[11px] font-bold text-violet-700">{priceInfo.prefix}</p>
+                {isCustomLang ? (
+                  <p className="text-lg font-black text-amber-800">
+                    {lang === "ar" ? "يُحدد بعد مراجعة اللغة" : "Pending review"}
+                  </p>
+                ) : (
+                  <>
+                    <p className="text-[11px] font-bold text-violet-700">
+                      {isCatalogLang
+                        ? lang === "ar"
+                          ? "السعر النهائي حسب اللغة المختارة"
+                          : "Final price for selected language"
+                        : lang === "ar"
+                          ? "السعر الأساسي (اختر اللغة لتحديد السعر النهائي)"
+                          : "Base price (select language first)"}
+                    </p>
+                    <div className="flex items-baseline gap-1.5 flex-wrap">
+                      <span className="text-3xl font-black text-staky-ink" dir="ltr">
+                        {priceInfo.main}
+                      </span>
+                      {priceInfo.suffix && (
+                        <span className="text-xs font-bold text-staky-muted">{priceInfo.suffix}</span>
+                      )}
+                    </div>
+                  </>
                 )}
-                <div className="flex items-baseline gap-1.5 flex-wrap">
-                  <span className="text-3xl font-black text-staky-ink" dir="ltr">
-                    {priceInfo.main}
-                  </span>
-                  {priceInfo.suffix && (
-                    <span className="text-xs font-bold text-staky-muted">{priceInfo.suffix}</span>
-                  )}
-                </div>
+                {(isCatalogLang || isCustomLang) && (
+                  <p className="mt-1.5 text-xs font-bold text-violet-800">
+                    {isCatalogLang && selectedLang.option
+                      ? `${selectedLang.option.nameAr} (${selectedLang.option.nameEn})${selectedLang.variant ? ` • ${selectedLang.variant}` : ""}`
+                      : selectedLang.customText}
+                  </p>
+                )}
                 <p className="mt-1.5 text-[11px] font-semibold text-staky-muted">
                   {selectedPackage.deliveryDays[lang]}
                 </p>

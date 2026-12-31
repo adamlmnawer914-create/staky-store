@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createOrder, readStore } from "@/lib/db";
+import { createLanguageSuggestion, createOrder, readStore } from "@/lib/db";
+import { calculatePriceByTier } from "@/lib/utils";
 import type { ProjectOrder } from "@/types/store";
 
 const orderSchema = z.object({
@@ -10,6 +11,9 @@ const orderSchema = z.object({
   email: z.string().trim().email("البريد الإلكتروني غير صالح").optional().or(z.literal("")),
   serviceSlug: z.string().trim().min(1),
   packageId: z.string().trim().min(1),
+  projectLanguageId: z.string().trim().max(100).optional().default(""),
+  projectLanguageVariant: z.string().trim().max(80).optional().default(""),
+  projectLanguageCustom: z.string().trim().max(120).optional().default(""),
   projectDescription: z.string().trim().min(10, "يرجى كتابة وصف مختصر للمشروع (10 أحرف على الأقل)").max(4000),
   budget: z.string().trim().max(120).optional().default(""),
   referenceLinks: z.string().trim().max(1000).optional().default(""),
@@ -55,6 +59,36 @@ export async function POST(request: Request) {
       );
     }
 
+    const customLang = parsed.data.projectLanguageCustom?.trim() || "";
+    const langOption = parsed.data.projectLanguageId
+      ? store.projectLanguages.find(
+          (l) => l.id === parsed.data.projectLanguageId && l.isActive
+        )
+      : undefined;
+
+    if (!langOption && !customLang) {
+      return NextResponse.json(
+        { error: "يرجى اختيار لغة أو لهجة تنفيذ المشروع، أو كتابة اللغة المطلوبة." },
+        { status: 400 }
+      );
+    }
+
+    const isCustomPending = !langOption && Boolean(customLang);
+    const computedPrice = langOption
+      ? calculatePriceByTier(pkg.price, langOption.tier)
+      : 0;
+    const multiplier = langOption
+      ? langOption.tier === "tier3"
+        ? 4
+        : langOption.tier === "tier2"
+          ? 2
+          : 1
+      : undefined;
+    const validVariant =
+      langOption?.variants?.includes(parsed.data.projectLanguageVariant)
+        ? parsed.data.projectLanguageVariant
+        : undefined;
+
     const reference = `STK-${new Date().getFullYear().toString().slice(-2)}${Math.floor(1000 + Math.random() * 9000)}`;
     const newOrder: ProjectOrder = {
       id: `ord-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -69,7 +103,16 @@ export async function POST(request: Request) {
       serviceName: service.name.ar,
       packageId: pkg.id,
       packageName: pkg.name,
-      packagePrice: pkg.price,
+      packagePrice: computedPrice,
+      basePackagePrice: pkg.price,
+      pricingTier: langOption?.tier,
+      pricingMultiplier: multiplier,
+      projectLanguageId: langOption?.id,
+      projectLanguageName: langOption ? langOption.nameAr : customLang,
+      projectLanguageNameEn: langOption ? langOption.nameEn : undefined,
+      projectLanguageVariant: validVariant,
+      projectLanguageCustom: isCustomPending ? customLang : undefined,
+      pricePendingReview: isCustomPending || undefined,
       isStartingFrom: pkg.isStartingFrom,
       isMonthly: pkg.isMonthly,
       projectDescription: parsed.data.projectDescription,
@@ -80,6 +123,20 @@ export async function POST(request: Request) {
 
     createOrder(newOrder);
 
+    if (isCustomPending) {
+      createLanguageSuggestion({
+        id: `lsug-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        createdAt: new Date().toISOString(),
+        requestedLanguage: customLang,
+        packageId: pkg.id,
+        packageName: pkg.name,
+        serviceSlug: service.slug,
+        customerName: parsed.data.fullName,
+        customerPhone: parsed.data.phone,
+        status: "pending",
+      });
+    }
+
     return NextResponse.json(
       {
         success: true,
@@ -89,6 +146,11 @@ export async function POST(request: Request) {
           serviceName: newOrder.serviceName,
           packageName: newOrder.packageName,
           packagePrice: newOrder.packagePrice,
+          basePackagePrice: newOrder.basePackagePrice,
+          projectLanguageName: newOrder.projectLanguageName,
+          projectLanguageNameEn: newOrder.projectLanguageNameEn,
+          projectLanguageVariant: newOrder.projectLanguageVariant,
+          pricePendingReview: newOrder.pricePendingReview,
           isStartingFrom: newOrder.isStartingFrom,
           isMonthly: newOrder.isMonthly,
           createdAt: newOrder.createdAt,

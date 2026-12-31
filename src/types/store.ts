@@ -121,6 +121,52 @@ export interface PortfolioItem {
 
 export type OrderStatus = "new" | "contacted" | "in_review" | "quoted" | "archived";
 
+export type PricingTierId = "tier1" | "tier2" | "tier3";
+
+export const TIER_MULTIPLIERS: Record<PricingTierId, number> = {
+  tier1: 1,
+  tier2: 2,
+  tier3: 4,
+};
+
+export type LanguageGroupId =
+  | "moroccan"
+  | "msa"
+  | "maghreb"
+  | "nile"
+  | "levant"
+  | "iraq"
+  | "gulf"
+  | "foreign";
+
+export interface ProjectLanguageOption {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  groupId: LanguageGroupId | string;
+  groupLabel: LocalizedText;
+  tier: PricingTierId;
+  variants?: string[];
+  isActive: boolean;
+  order: number;
+}
+
+export type LanguageSuggestionStatus = "pending" | "approved" | "dismissed";
+
+export interface LanguageSuggestion {
+  id: string;
+  createdAt: string;
+  requestedLanguage: string;
+  packageId?: string;
+  packageName?: string;
+  serviceSlug?: string;
+  customerName?: string;
+  customerPhone?: string;
+  status: LanguageSuggestionStatus;
+  assignedTier?: PricingTierId;
+  notes?: string;
+}
+
 export interface ProjectOrder {
   id: string;
   reference: string;
@@ -135,6 +181,15 @@ export interface ProjectOrder {
   packageId: string;
   packageName: string;
   packagePrice: number;
+  basePackagePrice?: number;
+  pricingTier?: PricingTierId;
+  pricingMultiplier?: number;
+  projectLanguageId?: string;
+  projectLanguageName?: string;
+  projectLanguageNameEn?: string;
+  projectLanguageVariant?: string;
+  projectLanguageCustom?: string;
+  pricePendingReview?: boolean;
   isStartingFrom: boolean;
   isMonthly: boolean;
   projectDescription: string;
@@ -170,5 +225,7 @@ export interface StoreData {
   portfolio: PortfolioItem[];
   faqs: FAQItem[];
   orders: ProjectOrder[];
+  projectLanguages: ProjectLanguageOption[];
+  languageSuggestions: LanguageSuggestion[];
   updatedAt: string;
 }

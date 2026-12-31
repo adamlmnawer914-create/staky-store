@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -27,16 +27,24 @@ import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import {
   buildWhatsAppUrl,
+  calculatePriceByTier,
   cn,
   formatNumber,
   formatPackagePrice,
   getPackageWhatsAppMessage,
 } from "@/lib/utils";
 import { getPackageTheme } from "@/lib/package-themes";
+import {
+  ProjectLanguageSelector,
+  type SelectedProjectLanguage,
+} from "@/components/packages/ProjectLanguageSelector";
 
 export function PackageDetailClient({ slug }: { slug: string }) {
   const { lang, store } = useApp();
   const pkg = store.packages.find((p) => p.slug === slug);
+  const [selectedLang, setSelectedLang] = useState<SelectedProjectLanguage>({
+    mode: "none",
+  });
 
   if (!pkg) {
     return (
@@ -94,12 +102,48 @@ export function PackageDetailClient({ slug }: { slug: string }) {
     .filter((p) => p.groupId === pkg.groupId)
     .sort((a, b) => a.tierOrder - b.tierOrder);
 
-  const priceInfo = formatPackagePrice(pkg, lang);
+  const isCustomPending = selectedLang.mode === "custom" && Boolean(selectedLang.customText);
+  const isCatalogSelected = selectedLang.mode === "catalog" && Boolean(selectedLang.option);
+  const effectivePrice =
+    isCatalogSelected && selectedLang.option
+      ? calculatePriceByTier(pkg.price, selectedLang.option.tier)
+      : pkg.price;
+
+  const displayPkg = {
+    ...pkg,
+    price: effectivePrice,
+  };
+  const priceInfo = formatPackagePrice(displayPkg, lang);
   const theme = getPackageTheme(pkg.slug, pkg.tierOrder);
   const isLux = Boolean(theme.isLuxury);
 
+  const selectedLangLabel =
+    isCatalogSelected && selectedLang.option
+      ? `${selectedLang.option.nameAr} (${selectedLang.option.nameEn})${selectedLang.variant ? ` - ${selectedLang.variant}` : ""}`
+      : isCustomPending
+        ? selectedLang.customText
+        : undefined;
+
+  const orderParams = new URLSearchParams({
+    service: pkg.serviceSlug,
+    package: pkg.id,
+  });
+  if (isCatalogSelected && selectedLang.option) {
+    orderParams.set("langOption", selectedLang.option.id);
+    if (selectedLang.variant) orderParams.set("variant", selectedLang.variant);
+  } else if (isCustomPending && selectedLang.customText) {
+    orderParams.set("customLang", selectedLang.customText);
+  }
+  const orderHref = `/order?${orderParams.toString()}`;
+
   const waUrl = buildWhatsAppUrl(
-    getPackageWhatsAppMessage(service?.name[lang] || pkg.serviceSlug, pkg, lang),
+    getPackageWhatsAppMessage(
+      service?.name[lang] || pkg.serviceSlug,
+      displayPkg,
+      lang,
+      selectedLangLabel,
+      isCustomPending
+    ),
     store.settings.whatsappNumber
   );
 
@@ -269,33 +313,79 @@ export function PackageDetailClient({ slug }: { slug: string }) {
                     style={{ color: isLux ? "#FDE047" : theme.text }}
                     className="text-xs font-extrabold uppercase tracking-wider mb-1.5"
                   >
-                    {priceInfo.prefix
-                      ? priceInfo.prefix
-                      : lang === "ar"
-                        ? "الاستثمار المطلوب"
-                        : "Package Investment"}
+                    {isCustomPending
+                      ? lang === "ar"
+                        ? "لغة/لهجة قيد المراجعة"
+                        : "Pending language review"
+                      : isCatalogSelected
+                        ? lang === "ar"
+                          ? "السعر النهائي حسب اللغة المختارة"
+                          : "Final price for selected language"
+                        : lang === "ar"
+                          ? "السعر الأساسي (اختر اللغة لتحديد السعر النهائي)"
+                          : "Base price (select language to calculate final price)"}
                   </p>
-                  <div className="flex items-baseline justify-center sm:justify-start gap-2 flex-wrap">
-                    <span
-                      className={cn(
-                        "text-4xl sm:text-5xl font-black tracking-tight",
-                        isLux ? "text-white" : "text-slate-900"
-                      )}
-                      dir="ltr"
-                    >
-                      {priceInfo.main}
-                    </span>
-                    {priceInfo.suffix && (
-                      <span
+                  {isCustomPending ? (
+                    <div className="space-y-1">
+                      <p
                         className={cn(
-                          "text-sm font-extrabold",
-                          isLux ? "text-amber-200" : "text-slate-600"
+                          "text-2xl sm:text-3xl font-black tracking-tight",
+                          isLux ? "text-white" : "text-slate-900"
                         )}
                       >
-                        {priceInfo.suffix}
+                        {lang === "ar" ? "يُحدد بعد المراجعة" : "Confirmed after review"}
+                      </p>
+                      <p className={cn("text-xs font-semibold", isLux ? "text-amber-200" : "text-slate-600")}>
+                        {selectedLang.customText}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="flex items-baseline justify-center sm:justify-start gap-2 flex-wrap">
+                      <span
+                        className={cn(
+                          "text-4xl sm:text-5xl font-black tracking-tight",
+                          isLux ? "text-white" : "text-slate-900"
+                        )}
+                        dir="ltr"
+                      >
+                        {priceInfo.main}
                       </span>
-                    )}
-                  </div>
+                      {priceInfo.suffix && (
+                        <span
+                          className={cn(
+                            "text-sm font-extrabold",
+                            isLux ? "text-amber-200" : "text-slate-600"
+                          )}
+                        >
+                          {priceInfo.suffix}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  {isCatalogSelected && selectedLang.option && (
+                    <p
+                      className={cn(
+                        "mt-2 text-xs font-bold",
+                        isLux ? "text-amber-200" : "text-violet-700"
+                      )}
+                    >
+                      {selectedLang.option.nameAr} ({selectedLang.option.nameEn})
+                      {selectedLang.variant ? ` • ${selectedLang.variant}` : ""}
+                    </p>
+                  )}
+                  {!isCatalogSelected && !isCustomPending && (
+                    <a
+                      href="#project-language-selector"
+                      className={cn(
+                        "mt-2 inline-block text-xs font-extrabold underline underline-offset-4",
+                        isLux ? "text-amber-200" : "text-violet-700"
+                      )}
+                    >
+                      {lang === "ar"
+                        ? "اختر لغة أو لهجة المشروع بالأسفل ←"
+                        : "Select project language/dialect below →"}
+                    </a>
+                  )}
                   <div
                     className={cn(
                       "mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs font-bold",
@@ -340,7 +430,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
                   )}
 
                   <Link
-                    href={`/order?service=${pkg.serviceSlug}&package=${pkg.id}`}
+                    href={orderHref}
                     className="group btn-staky-3d w-full inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold text-white"
                   >
                     <span className="relative z-10">{lang === "ar" ? "اطلب هذه الباقة" : "Order This Package"}</span>
@@ -423,6 +513,20 @@ export function PackageDetailClient({ slug }: { slug: string }) {
 
       {/* ==================== MAIN CONTENT SECTIONS ==================== */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 space-y-14">
+        {/* 0. Project Language & Dialect Selector */}
+        <Reveal>
+          <ProjectLanguageSelector
+            lang={lang}
+            options={store.projectLanguages || []}
+            value={selectedLang}
+            onChange={setSelectedLang}
+            packageId={pkg.id}
+            packageName={pkg.name}
+            serviceSlug={pkg.serviceSlug}
+            accentColor={theme.primary}
+          />
+        </Reveal>
+
         {/* 1. Deliverables Grid */}
         <Reveal>
           <section>
@@ -718,7 +822,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
             <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
               <div className="text-center lg:text-start">
                 <p style={{ color: theme.text }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
-                  {pkg.name} • {priceInfo.main}
+                  {pkg.name} • {isCustomPending ? (lang === "ar" ? "يُحدد بعد المراجعة" : "Pending review") : priceInfo.main}
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-black text-staky-ink">
                   {lang === "ar" ? "جاهز للانطلاق بهذه الباقة؟" : "Ready to Kick Off With This Package?"}
@@ -731,7 +835,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
               </div>
               <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
                 <Link
-                  href={`/order?service=${pkg.serviceSlug}&package=${pkg.id}`}
+                  href={orderHref}
                   className="btn-staky-3d inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-extrabold text-white"
                 >
                   <span className="relative z-10">{lang === "ar" ? "اطلب هذه الباقة" : "Order Package"}</span>

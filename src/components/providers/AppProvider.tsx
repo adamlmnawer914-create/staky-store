@@ -2,7 +2,15 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { MotionConfig } from "framer-motion";
-import type { Lang, FAQItem, PackageItem, PortfolioItem, Service, SiteSettings } from "@/types/store";
+import type {
+  Lang,
+  FAQItem,
+  PackageItem,
+  PortfolioItem,
+  ProjectLanguageOption,
+  Service,
+  SiteSettings,
+} from "@/types/store";
 
 interface PublicStoreState {
   settings: SiteSettings;
@@ -10,6 +18,7 @@ interface PublicStoreState {
   packages: PackageItem[];
   portfolio: PortfolioItem[];
   faqs: FAQItem[];
+  projectLanguages: ProjectLanguageOption[];
   updatedAt: string;
 }
 

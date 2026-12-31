@@ -1,6 +1,11 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import type { Lang, PackageItem } from "@/types/store";
+import {
+  TIER_MULTIPLIERS,
+  type Lang,
+  type PackageItem,
+  type PricingTierId,
+} from "@/types/store";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -11,6 +16,11 @@ export const DISPLAY_PHONE = "+212 658-230-526";
 
 export function formatNumber(n: number): string {
   return new Intl.NumberFormat("en-US").format(n);
+}
+
+export function calculatePriceByTier(basePrice: number, tier: PricingTierId): number {
+  const multiplier = TIER_MULTIPLIERS[tier] ?? 1;
+  return Math.round(basePrice * multiplier);
 }
 
 export function formatPackagePrice(
@@ -46,13 +56,24 @@ export function getServiceWhatsAppMessage(serviceName: string, lang: Lang = "ar"
 export function getPackageWhatsAppMessage(
   serviceName: string,
   pkg: Pick<PackageItem, "name" | "price" | "isStartingFrom" | "isMonthly">,
-  lang: Lang = "ar"
+  lang: Lang = "ar",
+  projectLanguageLabel?: string,
+  pricePendingReview?: boolean
 ): string {
-  const priceText = `${pkg.isStartingFrom ? (lang === "en" ? "Starting from " : "ابتداءً من ") : ""}${formatNumber(pkg.price)} DH${pkg.isStartingFrom ? "+" : ""}${pkg.isMonthly ? (lang === "en" ? "/month" : "/شهر") : ""}`;
+  const priceText = pricePendingReview
+    ? lang === "en"
+      ? "Pending language review"
+      : "يُحدد بعد مراجعة اللغة المطلوبة"
+    : `${pkg.isStartingFrom ? (lang === "en" ? "Starting from " : "ابتداءً من ") : ""}${formatNumber(pkg.price)} DH${pkg.isStartingFrom ? "+" : ""}${pkg.isMonthly ? (lang === "en" ? "/month" : "/شهر") : ""}`;
+  const langLine = projectLanguageLabel
+    ? lang === "en"
+      ? `\nProject language/dialect: ${projectLanguageLabel}`
+      : `\nلغة/لهجة المشروع: ${projectLanguageLabel}`
+    : "";
   if (lang === "en") {
-    return `Hello STAKY STORE 👋\nI am interested in the package "${pkg.name}" (${priceText}) under "${serviceName}".\nCould you share the next steps to get started?`;
+    return `Hello STAKY STORE 👋\nI am interested in the package "${pkg.name}" (${priceText}) under "${serviceName}".${langLine}\nCould you share the next steps to get started?`;
   }
-  return `مرحباً STAKY STORE 👋\nأنا مهتم بباقة «${pkg.name}» (${priceText}) ضمن خدمة «${serviceName}».\nهل يمكنكم تزويدي بالتفاصيل والخطوات التالية للبدء؟`;
+  return `مرحباً STAKY STORE 👋\nأنا مهتم بباقة «${pkg.name}» (${priceText}) ضمن خدمة «${serviceName}».${langLine}\nهل يمكنكم تزويدي بالتفاصيل والخطوات التالية للبدء؟`;
 }
 
 export function getOrderWhatsAppMessage(
@@ -60,10 +81,16 @@ export function getOrderWhatsAppMessage(
   fullName: string,
   serviceName: string,
   packageName: string,
-  lang: Lang = "ar"
+  lang: Lang = "ar",
+  projectLanguageLabel?: string
 ): string {
+  const langLine = projectLanguageLabel
+    ? lang === "en"
+      ? `\nLanguage/Dialect: ${projectLanguageLabel}`
+      : `\nاللغة/اللهجة: ${projectLanguageLabel}`
+    : "";
   if (lang === "en") {
-    return `Hello STAKY STORE 👋\nI just submitted a project request (#${reference}).\nName: ${fullName}\nService: ${serviceName}\nPackage: ${packageName}\nLooking forward to discussing the details.`;
+    return `Hello STAKY STORE 👋\nI just submitted a project request (#${reference}).\nName: ${fullName}\nService: ${serviceName}\nPackage: ${packageName}${langLine}\nLooking forward to discussing the details.`;
   }
-  return `مرحباً STAKY STORE 👋\nلقد أرسلت طلب مشروع جديد برقم مرجعي (#${reference}).\nالاسم: ${fullName}\nالخدمة: ${serviceName}\nالباقة: ${packageName}\nبانتظار تواصلكم لمناقشة التفاصيل.`;
+  return `مرحباً STAKY STORE 👋\nلقد أرسلت طلب مشروع جديد برقم مرجعي (#${reference}).\nالاسم: ${fullName}\nالخدمة: ${serviceName}\nالباقة: ${packageName}${langLine}\nبانتظار تواصلكم لمناقشة التفاصيل.`;
 }

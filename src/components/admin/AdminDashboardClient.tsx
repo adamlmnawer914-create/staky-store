@@ -17,19 +17,24 @@ import {
   CheckCircle2,
   Lock,
   Layers,
+  Globe2,
 } from "lucide-react";
 import type {
   FAQItem,
+  LanguageSuggestion,
   OrderStatus,
   PackageItem,
   PortfolioItem,
+  PricingTierId,
+  ProjectLanguageOption,
   Service,
   StoreData,
 } from "@/types/store";
+import { LANGUAGE_GROUPS } from "@/data/seed-languages";
 import { cn, formatNumber } from "@/lib/utils";
 import { useApp } from "@/components/providers/AppProvider";
 
-type AdminTab = "orders" | "services" | "packages" | "portfolio" | "faqs" | "settings";
+type AdminTab = "orders" | "services" | "languages" | "packages" | "portfolio" | "faqs" | "settings";
 
 const STATUS_LABELS: Record<OrderStatus, { ar: string; color: string }> = {
   new: { ar: "جديد", color: "bg-blue-50 text-blue-700 ring-blue-200" },
@@ -66,6 +71,13 @@ export function AdminDashboardClient() {
   const [portDescAr, setPortDescAr] = useState("");
   const [portBadge, setPortBadge] = useState<"Demo" | "Concept">("Concept");
   const [portServiceSlug, setPortServiceSlug] = useState("web-design-development");
+
+  // New Language state
+  const [newLangAr, setNewLangAr] = useState("");
+  const [newLangEn, setNewLangEn] = useState("");
+  const [newLangGroup, setNewLangGroup] = useState("foreign");
+  const [newLangTier, setNewLangTier] = useState<PricingTierId>("tier3");
+  const [newLangVariants, setNewLangVariants] = useState("");
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -124,6 +136,93 @@ export function AdminDashboardClient() {
     await fetch("/api/admin/logout", { method: "POST" });
     setAuthenticated(false);
     setStoreData(null);
+  };
+
+  const handleAddLanguage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newLangAr.trim() || !newLangEn.trim()) return;
+    const variants = newLangVariants
+      .split(",")
+      .map((v) => v.trim())
+      .filter(Boolean);
+    const res = await fetch("/api/admin/languages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nameAr: newLangAr.trim(),
+        nameEn: newLangEn.trim(),
+        groupId: newLangGroup,
+        tier: newLangTier,
+        variants,
+        isActive: true,
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      setStoreData((prev) =>
+        prev
+          ? { ...prev, projectLanguages: [...prev.projectLanguages, data.item as ProjectLanguageOption] }
+          : prev
+      );
+      setNewLangAr("");
+      setNewLangEn("");
+      setNewLangVariants("");
+      await refreshStore();
+      showToast("تمت إضافة اللغة/اللهجة بنجاح");
+    }
+  };
+
+  const handleSaveLanguage = async (id: string, patch: Partial<ProjectLanguageOption>) => {
+    const res = await fetch(`/api/admin/languages/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      setStoreData((prev) =>
+        prev
+          ? {
+              ...prev,
+              projectLanguages: prev.projectLanguages.map((l) => (l.id === id ? data.item : l)),
+            }
+          : prev
+      );
+      await refreshStore();
+      showToast("تم حفظ تعديلات اللغة/اللهجة");
+    }
+  };
+
+  const handleSuggestionAction = async (
+    id: string,
+    status: LanguageSuggestion["status"],
+    assignedTier?: PricingTierId,
+    addToCatalog?: boolean,
+    groupId?: string
+  ) => {
+    const res = await fetch("/api/admin/language-suggestions", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status, assignedTier, addToCatalog, groupId }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      setStoreData((prev) =>
+        prev
+          ? {
+              ...prev,
+              languageSuggestions: prev.languageSuggestions.map((s) =>
+                s.id === id ? data.suggestion : s
+              ),
+              projectLanguages: data.createdLanguage
+                ? [...prev.projectLanguages, data.createdLanguage]
+                : prev.projectLanguages,
+            }
+          : prev
+      );
+      await refreshStore();
+      showToast(status === "approved" ? "تم اعتماد الاقتراح" : "تم تحديث حالة الاقتراح");
+    }
   };
 
   const saveServicePatch = async (
@@ -420,6 +519,7 @@ export function AdminDashboardClient() {
         {[
           { id: "orders" as AdminTab, label: "الطلبات الواردة", icon: Inbox },
           { id: "services" as AdminTab, label: `حالة الخدمات (${storeData.services.length})`, icon: Layers },
+          { id: "languages" as AdminTab, label: `اللغات والتسعير (${(storeData.projectLanguages || []).length})`, icon: Globe2 },
           { id: "packages" as AdminTab, label: `الباقات والأسعار (${storeData.packages.length})`, icon: Package },
           { id: "portfolio" as AdminTab, label: "معرض الأعمال", icon: Briefcase },
           { id: "faqs" as AdminTab, label: "الأسئلة الشائعة", icon: HelpCircle },
@@ -487,7 +587,7 @@ export function AdminDashboardClient() {
                     </select>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-staky-slate">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs text-staky-slate">
                     <p>
                       <strong>الهاتف:</strong> <span dir="ltr">{ord.phone}</span>
                     </p>
@@ -495,8 +595,20 @@ export function AdminDashboardClient() {
                       <strong>الخدمة:</strong> {ord.serviceName}
                     </p>
                     <p>
-                      <strong>الباقة:</strong> {ord.packageName} ({formatNumber(ord.packagePrice)} DH
-                      {ord.isStartingFrom ? "+" : ""})
+                      <strong>الباقة:</strong> {ord.packageName}{" "}
+                      {ord.pricePendingReview ? (
+                        <span className="text-amber-700 font-bold">(بانتظار تسعير اللغة)</span>
+                      ) : (
+                        <>
+                          ({formatNumber(ord.packagePrice)} DH{ord.isStartingFrom ? "+" : ""})
+                        </>
+                      )}
+                    </p>
+                    <p>
+                      <strong>اللغة/اللهجة:</strong>{" "}
+                      {ord.projectLanguageName || "—"}{" "}
+                      {ord.projectLanguageVariant ? `(${ord.projectLanguageVariant})` : ""}
+                      {ord.pricingTier ? ` • ${ord.pricingTier.toUpperCase()} (×${ord.pricingMultiplier || 1})` : ""}
                     </p>
                   </div>
                   <p className="text-xs sm:text-sm text-staky-slate bg-slate-50 rounded-xl p-3">
@@ -543,6 +655,168 @@ export function AdminDashboardClient() {
                 />
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* ==================== TAB: LANGUAGES & PRICING TIERS ==================== */}
+      {tab === "languages" && (
+        <div className="glass-card-strong rounded-3xl p-5 sm:p-6 space-y-6">
+          <div>
+            <h2 className="text-lg font-extrabold text-staky-ink">
+              إدارة اللغات واللهجات وأصناف التسعير
+            </h2>
+            <p className="text-xs text-staky-muted mt-1">
+              الصنف الأول (×1) • الصنف الثاني (×2) • الصنف الثالث (×4) — تُحسب تلقائياً من السعر المغربي الأصلي لكل باقة.
+            </p>
+          </div>
+
+          {/* Add new language form */}
+          <form onSubmit={handleAddLanguage} className="rounded-2xl bg-slate-50 p-5 space-y-3 ring-1 ring-slate-200/70">
+            <h3 className="text-sm font-extrabold text-staky-ink flex items-center gap-1.5">
+              <Plus className="h-4 w-4 text-violet-600" />
+              إضافة لغة أو لهجة جديدة
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <input
+                type="text"
+                required
+                value={newLangAr}
+                onChange={(e) => setNewLangAr(e.target.value)}
+                placeholder="الاسم بالعربية (مثال: الهولندية)"
+                className="rounded-xl bg-white px-3.5 py-2.5 text-sm ring-1 ring-slate-200"
+              />
+              <input
+                type="text"
+                required
+                dir="ltr"
+                value={newLangEn}
+                onChange={(e) => setNewLangEn(e.target.value)}
+                placeholder="English name (e.g., Dutch)"
+                className="rounded-xl bg-white px-3.5 py-2.5 text-sm ring-1 ring-slate-200"
+              />
+              <select
+                value={newLangGroup}
+                onChange={(e) => setNewLangGroup(e.target.value)}
+                className="rounded-xl bg-white px-3.5 py-2.5 text-sm ring-1 ring-slate-200"
+              >
+                {LANGUAGE_GROUPS.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {g.label.ar}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={newLangTier}
+                onChange={(e) => setNewLangTier(e.target.value as PricingTierId)}
+                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold ring-1 ring-slate-200"
+              >
+                <option value="tier1">الصنف الأول (×1)</option>
+                <option value="tier2">الصنف الثاني (×2)</option>
+                <option value="tier3">الصنف الثالث (×4)</option>
+              </select>
+              <input
+                type="text"
+                dir="ltr"
+                value={newLangVariants}
+                onChange={(e) => setNewLangVariants(e.target.value)}
+                placeholder="Variants: US, UK, ..."
+                className="rounded-xl bg-white px-3.5 py-2.5 text-sm ring-1 ring-slate-200"
+              />
+            </div>
+            <button type="submit" className="rounded-xl staky-gradient-btn px-5 py-2.5 text-xs font-extrabold text-white">
+              إضافة اللغة / اللهجة
+            </button>
+          </form>
+
+          {/* Suggestions queue */}
+          {(storeData.languageSuggestions || []).length > 0 && (
+            <div className="rounded-2xl bg-amber-50/70 border border-amber-200 p-5 space-y-3">
+              <h3 className="text-sm font-extrabold text-amber-900">
+                اقتراحات اللغات الجديدة للمراجعة ({storeData.languageSuggestions.filter((s) => s.status === "pending").length} معلقة)
+              </h3>
+              <div className="space-y-2.5">
+                {storeData.languageSuggestions.map((sug) => (
+                  <div
+                    key={sug.id}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-white p-3.5 ring-1 ring-amber-200/80"
+                  >
+                    <div>
+                      <p className="text-sm font-extrabold text-staky-ink">{sug.requestedLanguage}</p>
+                      <p className="text-[11px] text-staky-muted">
+                        {sug.packageName ? `الباقة: ${sug.packageName} • ` : ""}
+                        {sug.customerName ? `العميل: ${sug.customerName} • ` : ""}
+                        الحالة: {sug.status === "pending" ? "قيد المراجعة" : sug.status === "approved" ? "معتمد" : "مرفوض"}
+                      </p>
+                    </div>
+                    {sug.status === "pending" && (
+                      <div className="flex flex-wrap gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSuggestionAction(sug.id, "approved", "tier1", true, "moroccan")}
+                          className="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white"
+                        >
+                          اعتماد (×1)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSuggestionAction(sug.id, "approved", "tier2", true, "gulf")}
+                          className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white"
+                        >
+                          اعتماد (×2)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSuggestionAction(sug.id, "approved", "tier3", true, "foreign")}
+                          className="rounded-lg bg-violet-600 px-3 py-1.5 text-[11px] font-bold text-white"
+                        >
+                          اعتماد (×4)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSuggestionAction(sug.id, "dismissed")}
+                          className="rounded-lg bg-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700"
+                        >
+                          تجاهل
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Languages table */}
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[820px] text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs font-extrabold text-slate-500">
+                  <th className="py-3 px-3 text-start">الاسم بالعربية</th>
+                  <th className="py-3 px-3 text-start">الاسم بالإنجليزية</th>
+                  <th className="py-3 px-3 text-start">التنويعات الإقليمية</th>
+                  <th className="py-3 px-3 text-center">الصنف السعري</th>
+                  <th className="py-3 px-3 text-center">الطلبات</th>
+                  <th className="py-3 px-3 text-center">الحالة</th>
+                  <th className="py-3 px-3 text-end">حفظ</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {(storeData.projectLanguages || []).map((langOpt) => {
+                  const orderCount = storeData.orders.filter(
+                    (o) => o.projectLanguageId === langOpt.id
+                  ).length;
+                  return (
+                    <AdminLanguageRow
+                      key={langOpt.id}
+                      item={langOpt}
+                      orderCount={orderCount}
+                      onSave={(patch) => handleSaveLanguage(langOpt.id, patch)}
+                    />
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
       )}
@@ -941,6 +1215,111 @@ function AdminServiceRow({
         </div>
       )}
     </div>
+  );
+}
+
+function AdminLanguageRow({
+  item,
+  orderCount,
+  onSave,
+}: {
+  item: ProjectLanguageOption;
+  orderCount: number;
+  onSave: (patch: Partial<ProjectLanguageOption>) => Promise<void>;
+}) {
+  const [nameAr, setNameAr] = useState(item.nameAr);
+  const [nameEn, setNameEn] = useState(item.nameEn);
+  const [tier, setTier] = useState<PricingTierId>(item.tier);
+  const [variantsText, setVariantsText] = useState((item.variants || []).join(", "));
+  const [isActive, setIsActive] = useState(item.isActive);
+  const [saving, setSaving] = useState(false);
+
+  const handleSave = async () => {
+    setSaving(true);
+    const variants = variantsText
+      .split(",")
+      .map((v) => v.trim())
+      .filter(Boolean);
+    await onSave({
+      nameAr: nameAr.trim() || item.nameAr,
+      nameEn: nameEn.trim() || item.nameEn,
+      tier,
+      variants,
+      isActive,
+    });
+    setSaving(false);
+  };
+
+  return (
+    <tr className="hover:bg-slate-50/70">
+      <td className="py-2.5 px-3">
+        <input
+          type="text"
+          value={nameAr}
+          onChange={(e) => setNameAr(e.target.value)}
+          className="w-40 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs font-bold ring-1 ring-slate-200"
+        />
+      </td>
+      <td className="py-2.5 px-3">
+        <input
+          type="text"
+          dir="ltr"
+          value={nameEn}
+          onChange={(e) => setNameEn(e.target.value)}
+          className="w-40 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs font-semibold ring-1 ring-slate-200"
+        />
+      </td>
+      <td className="py-2.5 px-3">
+        <input
+          type="text"
+          dir="ltr"
+          value={variantsText}
+          onChange={(e) => setVariantsText(e.target.value)}
+          placeholder="US, UK, ..."
+          className="w-44 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs ring-1 ring-slate-200"
+        />
+      </td>
+      <td className="py-2.5 px-3 text-center">
+        <select
+          value={tier}
+          onChange={(e) => setTier(e.target.value as PricingTierId)}
+          className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs font-bold ring-1 ring-slate-200"
+        >
+          <option value="tier1">×1 (أول)</option>
+          <option value="tier2">×2 (ثانٍ)</option>
+          <option value="tier3">×4 (ثالث)</option>
+        </select>
+      </td>
+      <td className="py-2.5 px-3 text-center">
+        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-violet-50 px-2 text-xs font-black text-violet-700">
+          {orderCount}
+        </span>
+      </td>
+      <td className="py-2.5 px-3 text-center">
+        <button
+          type="button"
+          onClick={() => setIsActive((v) => !v)}
+          className={cn(
+            "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold",
+            isActive ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
+          )}
+        >
+          {isActive ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+          <span>{isActive ? "مفعّلة" : "معطّلة"}</span>
+        </button>
+      </td>
+      <td className="py-2.5 px-3 text-end">
+        <button
+          type="button"
+          disabled={saving}
+          onClick={handleSave}
+          className="inline-flex items-center gap-1 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-violet-700 transition disabled:opacity-50"
+        >
+          <Save className="h-3.5 w-3.5" />
+          <span>{saving ? "..." : "حفظ"}</span>
+        </button>
+      </td>
+    </tr>
   );
 }
 
