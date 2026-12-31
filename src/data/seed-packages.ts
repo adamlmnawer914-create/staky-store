@@ -654,12 +654,21 @@ const mobilePackages = buildPackages("srv-mobile", "mobile-app-development", "gr
     features: [
       ["تطبيقات متعددة الأدوار (3+ أطراف)", "3+ interconnected mobile apps"],
       ["لوحات إدارة وتحكم متقدمة للمشرفين والمالية", "Operations, finance & support panels"],
-      ["تعدد الدول والعملات واللغات", "Multi-country, currency & language"],
+      ["دعم عدة أسواق دولية، مع إدارة الدول والعملات واللغات وإعدادات كل سوق من لوحة تحكم موحدة", "Multi-market international support with unified admin management of countries, currencies, languages & market settings"],
       ["اختبارات ضغط وأمان عالية المستوى", "Load & security penetration testing"],
     ],
-    limits: [["ابتداءً من — وفق العقد النهائي", "Starting from — defined in SOW"]],
-    notIncluded: [["مصاريف السحابة والمتاجر", "Cloud & store fees"]],
-    addons: [{ ar: "وحدة AI للتوصيات والتنبؤ بالطلب", en: "AI recommendation engine", price: 15000 }],
+    limits: [
+      ["حتى 3 دول/أسواق رئيسية في النسخة الأساسية (مع بنية قابلة لإضافة دول أخرى)", "Up to 3 primary countries/markets in base scope (extensible architecture)"],
+      ["حتى 3 عملات مع تحديد عملة افتراضية وأسعار مستقلة لكل سوق", "Up to 3 currencies with default currency & independent pricing per market"],
+      ["حتى 3 لغات داخل التطبيق مع دعم RTL/LTR وإدارة الترجمات", "Up to 3 app languages with RTL/LTR direction & translation management"],
+      ["ابتداءً من — وفق العقد النهائي وعدد الأسواق والتكاملات", "Starting from — finalized in SOW based on markets & integrations"],
+    ],
+    notIncluded: [
+      ["مصاريف السحابة، الاستضافة، ورسوم متاجر التطبيقات", "Cloud hosting & app store fees"],
+      ["رسوم مزودي أسعار الصرف (FX APIs)، بوابات الدفع المحلية/الدولية، وخدمات الترجمة الاحترافية", "FX API subscriptions, payment gateway fees & professional translation services"],
+      ["إضافة أسواق أو عملات أو لغات إضافية فوق النطاق الأساسي (تُحسب كإضافة منفصلة)", "Additional countries, currencies or languages beyond base scope (quoted separately)"],
+    ],
+    addons: [{ ar: "إضافة سوق/دولة إضافية مع إعداد العملة واللغة", en: "Additional market/country configuration", price: 12000 }],
   },
   {
     name: "App Supreme",

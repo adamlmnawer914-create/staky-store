@@ -661,6 +661,118 @@ export function PackageDetailClient({ slug }: { slug: string }) {
           </section>
         </Reveal>
 
+        {/* 1B. App Ultimate Multi-Market Breakdown */}
+        {pkg.slug === "app-ultimate" && (
+          <Reveal>
+            <section className="rounded-[2rem] bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3.5 py-1 text-xs font-extrabold text-violet-700 border border-violet-200/80 mb-3">
+                  <Globe2 className="h-3.5 w-3.5" />
+                  <span>{lang === "ar" ? "تفاصيل بنية الأسواق الدولية" : "Multi-Market Architecture Scope"}</span>
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black text-staky-ink">
+                  {lang === "ar"
+                    ? "تعدد الدول والعملات واللغات وإعدادات كل سوق"
+                    : "Multi-Country, Multi-Currency & Multi-Language Capabilities"}
+                </h2>
+                <p className="mt-1.5 text-xs sm:text-sm text-staky-slate leading-relaxed max-w-3xl">
+                  {lang === "ar"
+                    ? "تشمل النسخة الأساسية حتى 3 دول و3 عملات و3 لغات مع بنية تقنية قابلة للتوسع لإضافة أسواق أخرى لاحقاً حسب الحاجة."
+                    : "Base scope includes up to 3 countries, 3 currencies, and 3 languages with an extensible architecture to add more markets later."}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  {
+                    title: lang === "ar" ? "1. تعدد الدول (Multi-Country)" : "1. Multi-Country Support",
+                    items: lang === "ar"
+                      ? [
+                          "تحديد الدول التي يعمل فيها التطبيق.",
+                          "تخصيص الخدمات والمناطق المتاحة لكل دولة.",
+                          "إعداد بيانات كل دولة بشكل مستقل عند الحاجة.",
+                          "تفعيل أو تعطيل أي دولة من لوحة التحكم.",
+                        ]
+                      : [
+                          "Define active countries supported by the app.",
+                          "Customize services & regions per country.",
+                          "Configure country-specific metadata independently.",
+                          "Enable or disable markets from the admin panel.",
+                        ],
+                    tone: "from-violet-50/70 to-blue-50/40 border-violet-200/80",
+                  },
+                  {
+                    title: lang === "ar" ? "2. تعدد العملات (Multi-Currency)" : "2. Multi-Currency Support",
+                    items: lang === "ar"
+                      ? [
+                          "دعم عملات مختلفة حسب الدولة والسوق.",
+                          "عرض الأسعار بالعملة المناسبة للمستخدم.",
+                          "إمكانية تحديد أسعار مستقلة لكل دولة.",
+                          "إعداد العملة الافتراضية ودعم التحويل عند الحاجة.",
+                        ]
+                      : [
+                          "Support distinct currencies per country.",
+                          "Display prices in the user's market currency.",
+                          "Independent pricing overrides per country.",
+                          "Default currency per market & FX conversion support.",
+                        ],
+                    tone: "from-emerald-50/70 to-teal-50/40 border-emerald-200/80",
+                  },
+                  {
+                    title: lang === "ar" ? "3. تعدد اللغات (Multi-Language)" : "3. Multi-Language Support",
+                    items: lang === "ar"
+                      ? [
+                          "دعم عدة لغات وواجهات داخل التطبيق.",
+                          "دعم RTL للعربية و LTR للإنجليزية والفرنسية وغيرها.",
+                          "تغيير لغة التطبيق بسهولة من إعدادات المستخدم.",
+                          "إدارة الترجمات وإضافة لغات جديدة مستقبلاً.",
+                        ]
+                      : [
+                          "Multiple app languages & localized screens.",
+                          "Automatic RTL for Arabic & LTR for EN/FR/etc.",
+                          "In-app language switcher in user settings.",
+                          "Manage translations & extend languages later.",
+                        ],
+                    tone: "from-pink-50/70 to-rose-50/40 border-pink-200/80",
+                  },
+                  {
+                    title: lang === "ar" ? "4. لوحة الإدارة الموحدة" : "4. Unified Admin Control",
+                    items: lang === "ar"
+                      ? [
+                          "إدارة الدول المدعومة وتفعيلها أو تعطيلها.",
+                          "إدارة العملات وأسعار المنتجات والخدمات لكل دولة.",
+                          "إدارة اللغات المتاحة وإعدادات كل سوق بشكل مستقل.",
+                          "إضافة أسواق إضافية لاحقاً كإضافة مستقلة حسب النطاق.",
+                        ]
+                      : [
+                          "Manage active countries and market availability.",
+                          "Control currencies & per-country pricing rules.",
+                          "Manage available languages & per-market configs.",
+                          "Additional markets beyond base scope quoted separately.",
+                        ],
+                    tone: "from-amber-50/70 to-orange-50/40 border-amber-200/80",
+                  },
+                ].map((block) => (
+                  <div
+                    key={block.title}
+                    className={cn("rounded-3xl bg-gradient-to-br border p-5 sm:p-6 space-y-3", block.tone)}
+                  >
+                    <h3 className="text-base sm:text-lg font-black text-staky-ink">{block.title}</h3>
+                    <ul className="space-y-2">
+                      {block.items.map((it) => (
+                        <li key={it} className="flex items-start gap-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+                          <Check className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                          <span>{it}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        )}
+
         {/* 2. Scope Clarity (Limits vs Not Included) */}
         <Reveal>
           <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
