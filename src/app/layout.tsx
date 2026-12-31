@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | STAKY STORE",
   },
   description:
-    "المنصة الرسمية لوكالة STAKY الرقمية (Make Ideas Move.) — استكشف 8 خدمات رقمية و 69 باقة واضحة للمواقع والمتاجر والتطبيقات والبرمجيات والذكاء الاصطناعي والهوية البصرية و UI/UX والموشن والتسويق الرقمي.",
+    "المنصة الرسمية لمتجر STAKY STORE (Make Ideas Move.) — استكشف 8 خدمات رقمية و 37 باقة متاحة حالياً للمواقع والمتاجر وتطبيقات الهاتف والهوية البصرية والتسويق الرقمي.",
   keywords: [
     "STAKY",
     "STAKY STORE",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "STAKY STORE — Make Ideas Move.",
-    description: "نحوّل أفكارك إلى تجارب رقمية استثنائية. استعرض 8 خدمات و 69 باقة رقمية.",
+    description: "نحوّل أفكارك إلى تجارب رقمية استثنائية. استعرض 8 خدمات و 37 باقة رقمية متاحة حالياً.",
     type: "website",
     locale: "ar_MA",
     images: ["/images/staky-logo-horizontal.jpg"],

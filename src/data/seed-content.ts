@@ -10,8 +10,8 @@ export const SEED_SETTINGS: SiteSettings = {
     en: "We turn your ideas into extraordinary digital experiences.",
   },
   heroSubtitle: {
-    ar: "From Ideas to Digital Excellence — منصة STAKY STORE الرسمية لاستعراض جميع خدماتنا الرقمية الثماني وباقاتها الشاملة الـ 69 بكل وضوح وشفافية.",
-    en: "From Ideas to Digital Excellence — STAKY STORE's official platform showcasing our 8 core digital services and 69 transparent packages.",
+    ar: "From Ideas to Digital Excellence — منصة STAKY STORE الرسمية لاستعراض خدماتنا الرقمية وباقاتها المتاحة بكل وضوح وشفافية.",
+    en: "From Ideas to Digital Excellence — STAKY STORE's official platform showcasing our digital services and available transparent packages.",
   },
   whatsappNumber: WHATSAPP_NUMBER,
   displayPhone: DISPLAY_PHONE,

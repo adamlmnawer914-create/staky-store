@@ -8,7 +8,12 @@ import { Globe, Smartphone, Sparkles, Palette, Layers, TrendingUp } from "lucide
  * Silky 60fps 3D Glassmorphism orbital scene optimized for BOTH desktop and mobile phones.
  * Uses GPU-only transforms and disables expensive large blurs on small viewports.
  */
+import { useApp } from "@/components/providers/AppProvider";
+
 export function Hero3DScene() {
+  const { store } = useApp();
+  const serviceCount = store.services.length;
+  const packageCount = store.packages.length;
   return (
     <div className="relative mx-auto flex h-[320px] sm:h-[440px] lg:h-[500px] w-full max-w-[520px] items-center justify-center select-none overflow-visible">
       {/* Ambient glows — desktop only to eliminate mobile GPU lag */}
@@ -46,7 +51,7 @@ export function Hero3DScene() {
               STAKY STORE
             </p>
             <p className="text-[9px] sm:text-[11px] font-semibold text-slate-500">
-              8 Services • 69 Packages
+              {serviceCount} Services • {packageCount} Packages
             </p>
           </div>
           <span className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-pink-500 to-orange-400 text-white shadow-sm">

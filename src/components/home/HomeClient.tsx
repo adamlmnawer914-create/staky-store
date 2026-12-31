@@ -98,7 +98,7 @@ export function HomeClient() {
     {
       icon: SlidersHorizontal,
       gradient: "from-pink-500 to-orange-400",
-      title: { ar: "69 باقة واضحة وشفافة", en: "69 Transparent Packages" },
+      title: { ar: `${packages.length} باقة واضحة وشفافة`, en: `${packages.length} Transparent Packages` },
       desc: {
         ar: "باقات متدرجة تناسب المشاريع الناشئة والشركات الكبرى مع شرح دقيق لما يشمله كل مستوى.",
         en: "Clear tiered packages for startups and enterprises with exact deliverables listed.",
@@ -201,8 +201,8 @@ export function HomeClient() {
                 className="mt-4 mx-auto lg:mx-0 max-w-2xl text-base sm:text-lg text-staky-slate leading-relaxed"
               >
                 {lang === "ar"
-                  ? "المنصة الرسمية لـ STAKY STORE لاستعراض 8 خدمات رقمية متكاملة و 69 باقة واضحة — من صفحات الهبوط والمتاجر الإلكترونية حتى تطبيقات الهاتف والأنظمة والذكاء الاصطناعي والهوية البصرية."
-                  : "Explore STAKY STORE's official platform featuring 8 integrated digital services and 69 transparent packages—from landing pages & e-commerce to mobile apps, AI automation, branding & motion."}
+                  ? `المنصة الرسمية لـ STAKY STORE لاستعراض ${services.length} خدمات رقمية و ${packages.length} باقة واضحة متاحة حالياً — من صفحات الهبوط والمتاجر الإلكترونية حتى تطبيقات الهاتف والهوية البصرية والتسويق الرقمي.`
+                  : `Explore STAKY STORE's official platform featuring ${services.length} digital services and ${packages.length} transparent packages currently available—from landing pages & e-commerce to mobile apps, branding & digital marketing.`}
               </motion.p>
 
               {/* CTA Buttons */}
@@ -223,7 +223,7 @@ export function HomeClient() {
                   href="/packages"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm sm:text-base font-extrabold text-staky-ink shadow-glass ring-1 ring-slate-200/80 hover:bg-violet-50 hover:text-violet-700 hover:ring-violet-200 transition"
                 >
-                  <span>{lang === "ar" ? "تصفح جميع الباقات (69)" : "Browse All 69 Packages"}</span>
+                  <span>{lang === "ar" ? `تصفح جميع الباقات (${packages.length})` : `Browse All ${packages.length} Packages`}</span>
                 </Link>
               </motion.div>
 
@@ -236,7 +236,7 @@ export function HomeClient() {
               >
                 {[
                   { val: "08", lbl: lang === "ar" ? "خدمات رقمية" : "Core Services" },
-                  { val: "69", lbl: lang === "ar" ? "باقة واضحة" : "Total Packages" },
+                  { val: `${packages.length}`, lbl: lang === "ar" ? "باقة واضحة" : "Total Packages" },
                   { val: "09", lbl: lang === "ar" ? "مجموعات متخصصة" : "Package Groups" },
                 ].map((stat) => (
                   <div key={stat.val} className="glass-card rounded-2xl p-3 sm:p-4 text-center">
@@ -363,8 +363,8 @@ export function HomeClient() {
             }
             subtitle={
               lang === "ar"
-                ? "مختارات من أبرز الباقات عبر خدماتنا الثماني — ويمكنك تصفح جميع الـ 69 باقة ومقارنتها بالكامل."
-                : "Highlights across our core services — browse all 69 packages for the complete catalog."
+                ? `مختارات من أبرز الباقات عبر خدماتنا المتاحة — ويمكنك تصفح جميع الـ ${packages.length} باقة ومقارنتها بالكامل.`
+                : `Highlights across our available services — browse all ${packages.length} packages for the complete catalog.`
             }
           />
 
@@ -388,7 +388,7 @@ export function HomeClient() {
               href="/packages"
               className="inline-flex items-center gap-2 rounded-full staky-gradient-btn px-8 py-4 text-sm sm:text-base font-extrabold text-white"
             >
-              <span>{lang === "ar" ? "عرض ومقارنة جميع الباقات الـ 69" : "View & Compare All 69 Packages"}</span>
+              <span>{lang === "ar" ? `عرض ومقارنة جميع الباقات الـ ${packages.length}` : `View & Compare All ${packages.length} Packages`}</span>
               <ArrowUpLeft className="h-5 w-5" />
             </Link>
           </div>
