@@ -36,7 +36,7 @@ export function UiUxShowcase({ service, packages = [] }: { service: Service; pac
 
   return (
     <div className="pb-16 overflow-hidden">
-      {/* ==================== FIGMA CANVAS HERO (COMING SOON) ==================== */}
+      {/* ==================== UI/UX CANVAS HERO (COMING SOON) ==================== */}
       <section className="relative pt-10 pb-16 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFF7ED] via-[#FDF2F8] to-[#F5F3FF]">
         <div className="hidden md:block pointer-events-none absolute -top-20 end-10 h-72 w-72 rounded-full bg-orange-300/25 blur-3xl" />
         <div className="hidden md:block pointer-events-none absolute bottom-0 start-0 h-72 w-72 rounded-full bg-pink-300/25 blur-3xl" />
@@ -106,12 +106,12 @@ export function UiUxShowcase({ service, packages = [] }: { service: Service; pac
               </div>
             </div>
 
-            {/* Figma Artboard Canvas Visual */}
+            {/* UI/UX Artboard Canvas Visual */}
             <div className="lg:col-span-6">
               <div className="relative rounded-[2rem] bg-white border border-orange-200/80 p-5 sm:p-6 shadow-[0_28px_64px_-20px_rgba(249,115,22,0.25)] bg-soft-grid">
                 <div className="flex items-center justify-between mb-4">
                   <span className="rounded-full bg-orange-50 px-3 py-1 text-[10px] font-extrabold text-orange-700 border border-orange-200">
-                    Figma Canvas • Auto Layout
+                    UI/UX Canvas • Auto Layout
                   </span>
                   {isComingSoon && (
                     <span className="rounded-full bg-amber-500 px-3 py-1 text-[10px] font-extrabold text-white">

@@ -204,7 +204,7 @@ export const SEED_SERVICES: Service[] = [
       {
         step: 2,
         title: { ar: "تصميم الشاشات والنماذج التفاعلية", en: "Screen Design & Interactive Prototype" },
-        description: { ar: "نصمم واجهات التطبيق على Figma ونبني Prototype تفاعلياً لتجربة التنقل قبل كتابة أي سطر برمجي.", en: "We design all app screens in Figma and deliver an interactive prototype to validate UX before coding." },
+        description: { ar: "نخطط واجهات التطبيق وتجربة التنقل بوضوح لتنسجم مع أهداف المشروع وهويتك البصرية قبل البدء في البرمجة.", en: "We map out app screens and navigation flows aligned with your brand and goals before building." },
         duration: { ar: "5 - 14 يوماً", en: "5 - 14 days" },
         icon: "Layers",
       },
@@ -230,7 +230,7 @@ export const SEED_SERVICES: Service[] = [
         icon: "UploadCloud",
       },
     ],
-    toolsAndTech: ["Flutter", "React Native", "Swift / Kotlin", "Firebase", "Supabase / Node.js", "REST / GraphQL", "Figma", "App Store & Play Console"],
+    toolsAndTech: ["Flutter", "React Native", "Swift / Kotlin", "Firebase", "Supabase / Node.js", "REST / GraphQL", "App Store & Play Console"],
     comparison: {
       title: { ar: "الفرق بين مستويات تطبيقات الهاتف", en: "Simple Apps vs Advanced vs Enterprise" },
       subtitle: { ar: "مسار واضح ينمو مع حجم مشروعك وعدد المستخدمين.", en: "A clear architecture path tailored to your product complexity." },
@@ -688,12 +688,12 @@ export const SEED_SERVICES: Service[] = [
       {
         step: 5,
         title: { ar: "دليل العلامة وتسليم الملفات المصدرية", en: "Brand Book & Master Files" },
-        description: { ar: "نسلمك جميع الملفات بدقة عالية (SVG, PDF, PNG, AI/Figma) مع دليل استخدام واضح.", en: "We deliver vector masters (SVG, PDF, PNG, source files) plus the Brand Book." },
+        description: { ar: "نسلمك جميع الملفات بدقة عالية (SVG, PDF, PNG, ملفات المصدر) مع دليل استخدام واضح.", en: "We deliver vector masters (SVG, PDF, PNG, source files) plus the Brand Book." },
         duration: { ar: "1 - 2 يوم", en: "1 - 2 days" },
         icon: "FolderCheck",
       },
     ],
-    toolsAndTech: ["Adobe Illustrator", "Photoshop", "Figma", "After Effects", "Brand Book Systems", "Print-Ready CMYK", "Digital RGB"],
+    toolsAndTech: ["Adobe Illustrator", "Photoshop", "After Effects", "Brand Book Systems", "Print-Ready CMYK", "Digital RGB"],
     comparison: {
       title: { ar: "الفرق بين باقات الهوية البصرية", en: "Logo vs Full Brand System" },
       subtitle: { ar: "من شعار متقن للبداية إلى منظومة علامة تجارية متكاملة.", en: "From a crisp starter mark to an enterprise brand universe." },
@@ -762,7 +762,7 @@ export const SEED_SERVICES: Service[] = [
     },
     intro: {
       ar: "نجمع بين جماليات التصميم الحديث وعلم تجربة المستخدم لنبني Wireframes، Prototypes تفاعلية، و Design Systems كاملة تجعل فريق التطوير يعمل بسرعة وتناسق فائق.",
-      en: "We blend modern aesthetics with UX research to deliver wireframes, interactive prototypes, and scalable Figma design systems ready for engineering handoff.",
+      en: "We blend modern aesthetics with UX research to deliver wireframes, interactive prototypes, and scalable design systems ready for engineering handoff.",
     },
     icon: "Layers",
     gradient: "from-orange-400 via-pink-500 to-violet-500",
@@ -796,9 +796,9 @@ export const SEED_SERVICES: Service[] = [
     pricingEditableNote: true,
     whatWeDeliver: [
       { ar: "دراسة رحلة المستخدم وبناء Wireframes وهيكلة المعلومات.", en: "User journeys, information architecture, and low-fi wireframes." },
-      { ar: "تصميم واجهات High-Fidelity للمواقع والتطبيقات على Figma.", en: "High-fidelity UI design for web, mobile apps, and SaaS dashboards." },
+      { ar: "تصميم واجهات High-Fidelity للمواقع والتطبيقات.", en: "High-fidelity UI design for web, mobile apps, and SaaS dashboards." },
       { ar: "نماذج تفاعلية (Interactive Prototypes) قابلة للتجربة والاختبار.", en: "Clickable interactive prototypes for validation and investor demos." },
-      { ar: "Design Systems متكاملة بالمكونات والمتغيرات والألوان.", en: "Scalable Figma Design Systems with components and design tokens." },
+      { ar: "Design Systems متكاملة بالمكونات والمتغيرات والألوان.", en: "Scalable Design Systems with components and design tokens." },
     ],
     problemsSolved: [
       { ar: "مستخدمون يغادرون المنتج لأنهم لا يفهمون كيف يستخدمونه.", en: "Users dropping off due to confusing navigation and flows." },
@@ -807,7 +807,7 @@ export const SEED_SERVICES: Service[] = [
     ],
     idealFor: [
       { ar: "الشركات الناشئة التي تجهز منتج SaaS أو تطبيقاً جديداً.", en: "Startups designing a new SaaS platform or mobile app." },
-      { ar: "فرق التطوير التي تحتاج تصميماً احترافياً جاهزاً للتنفيذ.", en: "Engineering teams needing crisp, dev-ready Figma files." },
+      { ar: "فرق التطوير التي تحتاج تصميماً احترافياً جاهزاً للتنفيذ.", en: "Engineering teams needing crisp, dev-ready design assets." },
       { ar: "المنتجات القائمة التي تحتاج تحسين التحويل وإعادة التصميم.", en: "Existing products seeking a UX audit and visual refresh." },
     ],
     practicalExamples: [
@@ -833,26 +833,26 @@ export const SEED_SERVICES: Service[] = [
       {
         step: 3,
         title: { ar: "التصميم البصري ونظام المكونات", en: "Visual UI & Design System" },
-        description: { ar: "نصمم الشاشات بدقة عالية مع الألوان، الخطوط، الحالات المختلفة، والمكونات القابلة لإعادة الاستخدام.", en: "We craft pixel-sharp screens, micro-states, and reusable Figma components." },
+        description: { ar: "نصمم الشاشات بدقة عالية مع الألوان، الخطوط، الحالات المختلفة، والمكونات القابلة لإعادة الاستخدام.", en: "We craft pixel-sharp screens, micro-states, and reusable UI components." },
         duration: { ar: "5 - 14 يوماً", en: "5 - 14 days" },
         icon: "Component",
       },
       {
         step: 4,
         title: { ar: "الـ Prototype التفاعلي والاختبار", en: "Interactive Prototyping" },
-        description: { ar: "نربط الشاشات داخل Figma لتجربة المنتج وكأنه يعمل فعلياً وجمع الملاحظات وتحسينه.", en: "We link interactive flows for stakeholder review and usability testing." },
+        description: { ar: "نربط الشاشات لتجربة المنتج وكأنه يعمل فعلياً وجمع الملاحظات وتحسينه.", en: "We link interactive flows for stakeholder review and usability testing." },
         duration: { ar: "2 - 4 أيام", en: "2 - 4 days" },
         icon: "MousePointerClick",
       },
       {
         step: 5,
         title: { ar: "التسليم للمطورين (Dev Handoff)", en: "Engineering Handoff" },
-        description: { ar: "نرتب ملف Figma بمقاسات واضحة وأيقونات وTokens جاهزة للبرمجة مباشرة بدون تخمين.", en: "We organize specs, tokens, assets, and notes for effortless development." },
+        description: { ar: "نرتب عناصر التصميم بمقاسات واضحة وأيقونات وTokens جاهزة للبرمجة مباشرة بدون تخمين.", en: "We organize specs, tokens, assets, and notes for effortless development." },
         duration: { ar: "1 - 2 يوم", en: "1 - 2 days" },
         icon: "FileCode",
       },
     ],
-    toolsAndTech: ["Figma", "Auto Layout", "Variables & Tokens", "Interactive Prototypes", "Framer", "UX Audits", "RTL/LTR Design"],
+    toolsAndTech: ["Auto Layout", "Variables & Tokens", "Interactive Prototypes", "UX Audits", "RTL/LTR Design"],
     comparison: {
       title: { ar: "مستويات تصميم UI/UX", en: "UI/UX Package Scope Comparison" },
       subtitle: { ar: "من شاشات محددة إلى Design System كامل لمنتج رقمي.", en: "From targeted landing screens to full product design systems." },
@@ -863,7 +863,7 @@ export const SEED_SERVICES: Service[] = [
           color: "from-amber-400 to-orange-500",
           points: [
             { ar: "تصميم صفحة أو عدد محدود من شاشات الموقع/التطبيق.", en: "Core landing page or small set of app screens." },
-            { ar: "ملفات Figma منظمة وجاهزة للتطوير.", en: "Clean, organized Figma files ready for dev." },
+            { ar: "ملفات تصميم منظمة وجاهزة للتطوير.", en: "Clean, organized design assets ready for dev." },
           ],
         },
         {
@@ -899,7 +899,7 @@ export const SEED_SERVICES: Service[] = [
         label: { ar: "باقات تصميم UI/UX", en: "UI/UX Packages" },
         shortLabel: { ar: "UI/UX", en: "UI/UX" },
         description: {
-          ar: "Wireframes، واجهات، Prototypes، و Design Systems على Figma.",
+          ar: "Wireframes، واجهات، Prototypes، و Design Systems احترافية.",
           en: "Wireframes, interfaces, interactive prototypes, and design systems.",
         },
         badge: { ar: "6 باقات", en: "6 Packages" },
