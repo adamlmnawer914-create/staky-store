@@ -11,7 +11,6 @@ import {
   AlertCircle,
   Users,
   Lightbulb,
-  Wrench,
   Smartphone,
   Bell,
   MapPin,
@@ -397,21 +396,6 @@ export function MobileAppShowcase({
           })}
         </div>
 
-        {/* Tools Strip */}
-        <div className="mt-8 rounded-3xl bg-white border border-slate-200/80 p-5 flex flex-wrap items-center justify-center gap-2.5 shadow-sm">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold text-staky-ink me-2">
-            <Wrench className="h-4 w-4 text-blue-600" />
-            <span>{lang === "ar" ? "التقنيات المعتمدة:" : "Tech Stack:"}</span>
-          </span>
-          {service.toolsAndTech.map((tool) => (
-            <span
-              key={tool}
-              className="rounded-full bg-gradient-to-r from-blue-50 to-violet-50 px-3.5 py-1.5 text-xs font-bold text-indigo-800 border border-indigo-100"
-            >
-              {tool}
-            </span>
-          ))}
-        </div>
       </section>
 
       {/* ==================== TIER COMPARISON ==================== */}

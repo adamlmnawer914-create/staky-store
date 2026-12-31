@@ -312,6 +312,31 @@ export const SEED_SERVICES: Service[] = [
     gradient: "from-emerald-500 via-teal-500 to-blue-600",
     accentColor: "#0EA5E9",
     softBg: "from-emerald-50/80 via-teal-50/70 to-sky-50/70",
+    isComingSoon: true,
+    comingSoonMessage: {
+      title: {
+        ar: "Software & Systems — Coming Soon",
+        en: "Software & Systems — Coming Soon",
+      },
+      paragraphs: [
+        {
+          ar: "نعتذر، خدمة تطوير البرمجيات والأنظمة غير متاحة للطلب حالياً في STAKY STORE.",
+          en: "We apologize — Software & Systems development is not currently available for ordering at STAKY STORE.",
+        },
+        {
+          ar: "نعمل حالياً على تجهيز هذه الخدمة لتعود إليكم بجودة أعلى وباقات أكثر وضوحاً وتنظيماً.",
+          en: "We are currently preparing this service to return with higher quality and clearer, more structured packages.",
+        },
+        {
+          ar: "سيتم الإعلان عن موعد الإطلاق الرسمي لهذه الخدمة لاحقاً.",
+          en: "The official launch date for this service will be announced later.",
+        },
+        {
+          ar: "شكراً لتفهمكم واهتمامكم بـ STAKY STORE.",
+          en: "Thank you for your understanding and interest in STAKY STORE.",
+        },
+      ],
+    },
     pricingEditableNote: true,
     whatWeDeliver: [
       { ar: "أنظمة CRM لإدارة العملاء والمبيعات ومتابعة الصفقات.", en: "CRM platforms for pipeline, leads, and customer lifecycle." },
@@ -450,6 +475,31 @@ export const SEED_SERVICES: Service[] = [
     gradient: "from-fuchsia-500 via-purple-600 to-indigo-600",
     accentColor: "#A855F7",
     softBg: "from-fuchsia-50/85 via-purple-50/75 to-indigo-50/70",
+    isComingSoon: true,
+    comingSoonMessage: {
+      title: {
+        ar: "AI & Automation — Coming Soon",
+        en: "AI & Automation — Coming Soon",
+      },
+      paragraphs: [
+        {
+          ar: "نعتذر، خدمة الذكاء الاصطناعي وأتمتة الأعمال غير متاحة للطلب حالياً في STAKY STORE.",
+          en: "We apologize — AI & Automation is not currently available for ordering at STAKY STORE.",
+        },
+        {
+          ar: "نعمل حالياً على تطوير حلول ذكية ومسارات أتمتة عملية تلائم احتياجات الشركات والمتاجر بشكل أفضل.",
+          en: "We are currently refining practical AI solutions and automation workflows tailored to businesses and stores.",
+        },
+        {
+          ar: "سيتم الإعلان عن موعد الإطلاق الرسمي لهذه الخدمة لاحقاً.",
+          en: "The official launch date for this service will be announced later.",
+        },
+        {
+          ar: "شكراً لتفهمكم واهتمامكم بـ STAKY STORE.",
+          en: "Thank you for your understanding and interest in STAKY STORE.",
+        },
+      ],
+    },
     pricingEditableNote: true,
     whatWeDeliver: [
       { ar: "AI Chatbots ذكية لخدمة العملاء والمبيعات على WhatsApp والموقع.", en: "AI chatbots for support & lead qualification on WhatsApp and web." },
@@ -719,6 +769,30 @@ export const SEED_SERVICES: Service[] = [
     accentColor: "#F97316",
     softBg: "from-orange-50/85 via-pink-50/70 to-violet-50/65",
     isComingSoon: true,
+    comingSoonMessage: {
+      title: {
+        ar: "UI/UX Design — Coming Soon",
+        en: "UI/UX Design — Coming Soon",
+      },
+      paragraphs: [
+        {
+          ar: "نعتذر، خدمة تصميم واجهات المستخدم وتجربة الاستخدام غير متاحة حالياً كخدمة مستقلة لدى STAKY STORE.",
+          en: "We apologize — UI/UX Design is not currently available as a standalone service at STAKY STORE.",
+        },
+        {
+          ar: "يمكنكم الاستفادة من تصميم الواجهات وتجربة المستخدم ضمن مشاريع تطوير المواقع والمتاجر الإلكترونية وتطبيقات الهواتف.",
+          en: "You can still benefit from UI/UX design as part of our Website, E-commerce Store, and Mobile App Development projects.",
+        },
+        {
+          ar: "سيتم الإعلان عن الإطلاق الرسمي للخدمة المستقلة لاحقاً.",
+          en: "The official launch date for the standalone service will be announced later.",
+        },
+        {
+          ar: "شكراً لاهتمامكم بـ STAKY STORE.",
+          en: "Thank you for your interest in STAKY STORE.",
+        },
+      ],
+    },
     pricingEditableNote: true,
     whatWeDeliver: [
       { ar: "دراسة رحلة المستخدم وبناء Wireframes وهيكلة المعلومات.", en: "User journeys, information architecture, and low-fi wireframes." },
@@ -853,6 +927,31 @@ export const SEED_SERVICES: Service[] = [
     gradient: "from-yellow-400 via-orange-500 to-pink-500",
     accentColor: "#F59E0B",
     softBg: "from-amber-50/90 via-orange-50/70 to-pink-50/60",
+    isComingSoon: true,
+    comingSoonMessage: {
+      title: {
+        ar: "Motion Graphics & Video Production — Coming Soon",
+        en: "Motion Graphics & Video Production — Coming Soon",
+      },
+      paragraphs: [
+        {
+          ar: "نعتذر، خدمة إنتاج الفيديو والموشن جرافيك غير متاحة للطلب حالياً في STAKY STORE.",
+          en: "We apologize — Motion Graphics & Video Production is not currently available for ordering at STAKY STORE.",
+        },
+        {
+          ar: "نعمل حالياً على تجهيز هذه الخدمة لتعود إليكم بجودة إنتاج أعلى وخيارات أكثر مرونة.",
+          en: "We are currently preparing this service to return with higher production quality and more flexible options.",
+        },
+        {
+          ar: "سيتم الإعلان عن موعد الإطلاق الرسمي لهذه الخدمة لاحقاً.",
+          en: "The official launch date for this service will be announced later.",
+        },
+        {
+          ar: "شكراً لتفهمكم واهتمامكم بـ STAKY STORE.",
+          en: "Thank you for your understanding and interest in STAKY STORE.",
+        },
+      ],
+    },
     pricingEditableNote: true,
     whatWeDeliver: [
       { ar: "فيديوهات Explainer Videos تشرح خدمتك أو تطبيقك بأسلوب بسيط.", en: "Explainer videos clarifying your product or service effortlessly." },

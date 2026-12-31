@@ -71,6 +71,11 @@ export function Footer() {
                 >
                   <span className="text-[11px] font-bold text-slate-400">{srv.number}</span>
                   <span>{srv.shortTitle[lang]}</span>
+                  {srv.isComingSoon && (
+                    <span className="rounded-full bg-amber-50 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-700 border border-amber-200">
+                      Soon
+                    </span>
+                  )}
                 </Link>
               ))}
             </div>

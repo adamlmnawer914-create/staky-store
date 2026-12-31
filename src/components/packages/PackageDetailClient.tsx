@@ -55,6 +55,40 @@ export function PackageDetailClient({ slug }: { slug: string }) {
   }
 
   const service = store.services.find((s) => s.id === pkg.serviceId);
+
+  if (service?.isComingSoon) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-24 text-center">
+        <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-1.5 text-xs font-extrabold text-amber-800 border border-amber-300 mb-5">
+          <span className="h-2 w-2 rounded-full bg-amber-500" />
+          <span>Coming Soon</span>
+        </span>
+        <h1 className="text-3xl font-extrabold text-staky-ink">
+          {service.name[lang]}
+        </h1>
+        <p className="mt-3 text-sm text-staky-slate">
+          {lang === "ar"
+            ? "هذه الباقة غير متاحة للطلب حالياً. يمكنك الاطلاع على تفاصيل الخدمة أو تصفح الباقات المتاحة."
+            : "This package is not currently available for ordering. You can view the service status or browse available packages."}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href={`/services/${service.slug}`}
+            className="inline-flex items-center gap-2 rounded-full staky-gradient-btn px-6 py-3 text-sm font-bold text-white"
+          >
+            {lang === "ar" ? "عرض حالة الخدمة" : "View Service Status"}
+          </Link>
+          <Link
+            href="/packages"
+            className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-6 py-3 text-sm font-bold text-staky-ink hover:bg-slate-200 transition"
+          >
+            {lang === "ar" ? "تصفح الباقات المتاحة" : "Browse Available Packages"}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   const group = service?.groups.find((g) => g.id === pkg.groupId);
   const siblings = store.packages
     .filter((p) => p.groupId === pkg.groupId)

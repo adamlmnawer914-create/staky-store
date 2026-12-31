@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import type { StoreData, PackageItem, ProjectOrder, FAQItem, PortfolioItem, SiteSettings } from "@/types/store";
+import type { StoreData, Service, PackageItem, ProjectOrder, FAQItem, PortfolioItem, SiteSettings } from "@/types/store";
 import { SEED_SERVICES } from "@/data/seed-services";
 import { SEED_PACKAGES } from "@/data/seed-packages";
 import { SEED_FAQS, SEED_PORTFOLIO, SEED_SETTINGS } from "@/data/seed-content";
@@ -75,15 +75,35 @@ export function writeStore(nextData: StoreData): StoreData {
 
 export function getPublicStoreData() {
   const store = readStore();
-  // Never expose customer orders to public endpoints
+  const comingSoonServiceIds = new Set(
+    store.services.filter((s) => s.isComingSoon).map((s) => s.id)
+  );
+  // Never expose customer orders to public endpoints; hide packages of Coming Soon services without deleting them
   return {
     settings: store.settings,
     services: store.services,
-    packages: store.packages.filter((p) => p.isVisible),
+    packages: store.packages.filter(
+      (p) => p.isVisible && !comingSoonServiceIds.has(p.serviceId)
+    ),
     portfolio: store.portfolio.filter((p) => p.isVisible),
     faqs: store.faqs,
     updatedAt: store.updatedAt,
   };
+}
+
+export function updateServiceById(id: string, patch: Partial<Pick<Service, "isComingSoon" | "comingSoonMessage">>): Service | null {
+  const store = readStore();
+  const idx = store.services.findIndex((s) => s.id === id);
+  if (idx === -1) return null;
+  const updated: Service = {
+    ...store.services[idx],
+    ...patch,
+    id: store.services[idx].id, // immutable
+  };
+  const services = [...store.services];
+  services[idx] = updated;
+  writeStore({ ...store, services });
+  return updated;
 }
 
 export function updatePackageById(id: string, patch: Partial<PackageItem>): PackageItem | null {

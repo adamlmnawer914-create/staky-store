@@ -52,7 +52,7 @@ export function ServiceDetailClient({ slug }: { slug: string }) {
       case "branding-visual-identity":
         return <BrandingShowcase service={service} packages={servicePackages} />;
       case "ui-ux-product-design":
-        return <UiUxShowcase service={service} />;
+        return <UiUxShowcase service={service} packages={servicePackages} />;
       case "motion-graphics-video":
         return <MotionShowcase service={service} packages={servicePackages} />;
       case "digital-marketing":

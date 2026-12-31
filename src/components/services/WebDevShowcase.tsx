@@ -17,7 +17,6 @@ import {
   AlertCircle,
   Users,
   Lightbulb,
-  Wrench,
   Gauge,
 } from "lucide-react";
 import type { Service, PackageItem } from "@/types/store";
@@ -320,15 +319,6 @@ export function WebDevShowcase({
               </Reveal>
             );
           })}
-        </div>
-        <div className="mt-8 rounded-3xl bg-white border border-slate-200/80 p-5 flex flex-wrap items-center justify-center gap-2.5 shadow-sm">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold text-staky-ink me-2">
-            <Wrench className="h-4 w-4 text-violet-600" />
-            <span>{lang === "ar" ? "الأدوات والتقنيات:" : "Stack:"}</span>
-          </span>
-          {service.toolsAndTech.map((t) => (
-            <span key={t} className="rounded-full bg-violet-50 px-3.5 py-1.5 text-xs font-bold text-violet-800 border border-violet-100">{t}</span>
-          ))}
         </div>
       </section>
 

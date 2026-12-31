@@ -16,18 +16,20 @@ import {
   Plus,
   CheckCircle2,
   Lock,
+  Layers,
 } from "lucide-react";
 import type {
   FAQItem,
   OrderStatus,
   PackageItem,
   PortfolioItem,
+  Service,
   StoreData,
 } from "@/types/store";
 import { cn, formatNumber } from "@/lib/utils";
 import { useApp } from "@/components/providers/AppProvider";
 
-type AdminTab = "orders" | "packages" | "portfolio" | "faqs" | "settings";
+type AdminTab = "orders" | "services" | "packages" | "portfolio" | "faqs" | "settings";
 
 const STATUS_LABELS: Record<OrderStatus, { ar: string; color: string }> = {
   new: { ar: "جديد", color: "bg-blue-50 text-blue-700 ring-blue-200" },
@@ -122,6 +124,36 @@ export function AdminDashboardClient() {
     await fetch("/api/admin/logout", { method: "POST" });
     setAuthenticated(false);
     setStoreData(null);
+  };
+
+  const saveServicePatch = async (
+    id: string,
+    patch: Partial<Pick<Service, "isComingSoon" | "comingSoonMessage">>
+  ) => {
+    const res = await fetch(`/api/admin/services/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      setStoreData((prev) =>
+        prev
+          ? {
+              ...prev,
+              services: prev.services.map((s) => (s.id === id ? data.service : s)),
+            }
+          : prev
+      );
+      await refreshStore();
+      showToast(
+        patch.isComingSoon === false
+          ? "تم تفعيل الخدمة وأصبحت متاحة للطلب"
+          : patch.isComingSoon === true
+            ? "تم تحويل الخدمة إلى Coming Soon بنجاح"
+            : "تم حفظ إعدادات الخدمة بنجاح"
+      );
+    }
   };
 
   const savePackagePatch = async (id: string, patch: Partial<PackageItem>) => {
@@ -387,7 +419,8 @@ export function AdminDashboardClient() {
       <div className="flex flex-wrap gap-2 mb-6">
         {[
           { id: "orders" as AdminTab, label: "الطلبات الواردة", icon: Inbox },
-          { id: "packages" as AdminTab, label: "الباقات والأسعار (69)", icon: Package },
+          { id: "services" as AdminTab, label: `حالة الخدمات (${storeData.services.length})`, icon: Layers },
+          { id: "packages" as AdminTab, label: `الباقات والأسعار (${storeData.packages.length})`, icon: Package },
           { id: "portfolio" as AdminTab, label: "معرض الأعمال", icon: Briefcase },
           { id: "faqs" as AdminTab, label: "الأسئلة الشائعة", icon: HelpCircle },
           { id: "settings" as AdminTab, label: "الإعدادات", icon: Settings },
@@ -473,6 +506,44 @@ export function AdminDashboardClient() {
               ))}
             </div>
           )}
+        </div>
+      )}
+
+      {/* ==================== TAB: SERVICES STATUS ==================== */}
+      {tab === "services" && (
+        <div className="glass-card-strong rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-extrabold text-staky-ink">
+                التحكم في حالة الخدمات (Available / Coming Soon)
+              </h2>
+              <p className="text-xs text-staky-muted mt-1">
+                يمكنك تحويل أي خدمة بين متاحة للطلب وقريباً (Coming Soon) فوراً دون حذف باقاتها أو تعديل الكود.
+              </p>
+            </div>
+            <div className="flex items-center gap-2 text-xs font-extrabold">
+              <span className="rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 ring-1 ring-emerald-200">
+                متاحة: {storeData.services.filter((s) => !s.isComingSoon).length}
+              </span>
+              <span className="rounded-full bg-amber-50 text-amber-800 px-3 py-1 ring-1 ring-amber-200">
+                Coming Soon: {storeData.services.filter((s) => s.isComingSoon).length}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4">
+            {storeData.services.map((srv) => {
+              const pkgCount = storeData.packages.filter((p) => p.serviceId === srv.id).length;
+              return (
+                <AdminServiceRow
+                  key={srv.id}
+                  service={srv}
+                  packageCount={pkgCount}
+                  onSave={(patch) => saveServicePatch(srv.id, patch)}
+                />
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -691,6 +762,183 @@ export function AdminDashboardClient() {
             <span>حفظ الإعدادات</span>
           </button>
         </form>
+      )}
+    </div>
+  );
+}
+
+function AdminServiceRow({
+  service,
+  packageCount,
+  onSave,
+}: {
+  service: Service;
+  packageCount: number;
+  onSave: (patch: Partial<Pick<Service, "isComingSoon" | "comingSoonMessage">>) => Promise<void>;
+}) {
+  const [isComingSoon, setIsComingSoon] = useState(Boolean(service.isComingSoon));
+  const [editingMsg, setEditingMsg] = useState(false);
+  const [msgTitleAr, setMsgTitleAr] = useState(
+    service.comingSoonMessage?.title?.ar || `${service.name.en} — Coming Soon`
+  );
+  const [msgBodyAr, setMsgBodyAr] = useState(
+    service.comingSoonMessage?.paragraphs?.map((p) => p.ar).join("\n") || ""
+  );
+  const [msgBodyEn, setMsgBodyEn] = useState(
+    service.comingSoonMessage?.paragraphs?.map((p) => p.en).join("\n") || ""
+  );
+  const [saving, setSaving] = useState(false);
+
+  const toggleStatus = async () => {
+    const next = !isComingSoon;
+    setIsComingSoon(next);
+    setSaving(true);
+    await onSave({ isComingSoon: next });
+    setSaving(false);
+  };
+
+  const handleSaveMessage = async () => {
+    setSaving(true);
+    const arLines = msgBodyAr
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const enLines = msgBodyEn
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const maxLen = Math.max(arLines.length, enLines.length);
+    const paragraphs = Array.from({ length: maxLen }, (_, idx) => ({
+      ar: arLines[idx] || enLines[idx] || "",
+      en: enLines[idx] || arLines[idx] || "",
+    })).filter((p) => p.ar || p.en);
+
+    await onSave({
+      isComingSoon,
+      comingSoonMessage: {
+        title: { ar: msgTitleAr.trim() || `${service.name.en} — Coming Soon`, en: msgTitleAr.trim() || `${service.name.en} — Coming Soon` },
+        paragraphs,
+      },
+    });
+    setSaving(false);
+    setEditingMsg(false);
+  };
+
+  return (
+    <div
+      className={cn(
+        "rounded-2xl bg-white p-4 sm:p-5 ring-1 transition space-y-4",
+        isComingSoon ? "ring-amber-200 bg-amber-50/20" : "ring-emerald-200 bg-emerald-50/10"
+      )}
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3 min-w-0">
+          <span
+            className={cn(
+              "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-xs font-black text-white shadow-sm",
+              service.gradient
+            )}
+          >
+            {service.number}
+          </span>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm sm:text-base font-extrabold text-staky-ink">
+                {service.name.ar}
+              </h3>
+              <span
+                className={cn(
+                  "rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ring-1",
+                  isComingSoon
+                    ? "bg-amber-50 text-amber-800 ring-amber-300"
+                    : "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                )}
+              >
+                {isComingSoon ? "Coming Soon" : "Available"}
+              </span>
+            </div>
+            <p className="text-xs text-staky-muted mt-0.5" dir="ltr">
+              {service.name.en} • {packageCount} باقة محفوظة في قاعدة البيانات
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setEditingMsg((v) => !v)}
+            className="rounded-full bg-slate-100 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200 transition"
+          >
+            {editingMsg ? "إغلاق الرسالة" : "تعديل رسالة Coming Soon"}
+          </button>
+          <button
+            type="button"
+            disabled={saving}
+            onClick={toggleStatus}
+            className={cn(
+              "rounded-full px-4 py-2 text-xs font-extrabold text-white transition shadow-sm disabled:opacity-60",
+              isComingSoon
+                ? "bg-emerald-600 hover:bg-emerald-700"
+                : "bg-amber-500 hover:bg-amber-600"
+            )}
+          >
+            {saving
+              ? "..."
+              : isComingSoon
+                ? "تحويل إلى Available"
+                : "تحويل إلى Coming Soon"}
+          </button>
+        </div>
+      </div>
+
+      {editingMsg && (
+        <div className="pt-4 border-t border-slate-200/80 space-y-3">
+          <div>
+            <label className="block text-xs font-bold text-staky-ink mb-1">
+              عنوان الرسالة
+            </label>
+            <input
+              type="text"
+              value={msgTitleAr}
+              onChange={(e) => setMsgTitleAr(e.target.value)}
+              className="w-full rounded-xl bg-white px-3.5 py-2 text-sm ring-1 ring-slate-200"
+            />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-staky-ink mb-1">
+                فقرات الرسالة بالعربية (فقرة في كل سطر)
+              </label>
+              <textarea
+                rows={4}
+                value={msgBodyAr}
+                onChange={(e) => setMsgBodyAr(e.target.value)}
+                className="w-full rounded-xl bg-white px-3.5 py-2 text-sm ring-1 ring-slate-200"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-staky-ink mb-1">
+                فقرات الرسالة بالإنجليزية (فقرة في كل سطر)
+              </label>
+              <textarea
+                rows={4}
+                dir="ltr"
+                value={msgBodyEn}
+                onChange={(e) => setMsgBodyEn(e.target.value)}
+                className="w-full rounded-xl bg-white px-3.5 py-2 text-sm ring-1 ring-slate-200"
+              />
+            </div>
+          </div>
+          <button
+            type="button"
+            disabled={saving}
+            onClick={handleSaveMessage}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-extrabold text-white hover:bg-violet-700 transition disabled:opacity-60"
+          >
+            <Save className="h-3.5 w-3.5" />
+            <span>حفظ الرسالة</span>
+          </button>
+        </div>
       )}
     </div>
   );

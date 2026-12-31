@@ -17,7 +17,6 @@ import {
   AlertCircle,
   Users,
   Lightbulb,
-  Wrench,
 } from "lucide-react";
 import type { Service, PackageItem } from "@/types/store";
 import { useApp } from "@/components/providers/AppProvider";
@@ -209,12 +208,6 @@ export function MarketingShowcase({ service, packages }: { service: Service; pac
               </Reveal>
             );
           })}
-        </div>
-        <div className="mt-8 rounded-3xl bg-white border border-slate-200/80 p-5 flex flex-wrap items-center justify-center gap-2.5 shadow-sm">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold text-staky-ink me-2"><Wrench className="h-4 w-4 text-cyan-600" /><span>{lang === "ar" ? "الأدوات:" : "Tools:"}</span></span>
-          {service.toolsAndTech.map((t) => (
-            <span key={t} className="rounded-full bg-cyan-50 px-3.5 py-1.5 text-xs font-bold text-cyan-800 border border-cyan-200">{t}</span>
-          ))}
         </div>
       </section>
 

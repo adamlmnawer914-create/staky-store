@@ -50,7 +50,7 @@ export async function POST(request: Request) {
     }
     if (service.isComingSoon) {
       return NextResponse.json(
-        { error: "هذه الخدمة غير متاحة حالياً كخدمة مستقلة (Coming Soon)." },
+        { error: "هذه الخدمة غير متاحة للطلب حالياً (Coming Soon)." },
         { status: 400 }
       );
     }

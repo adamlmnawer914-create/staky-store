@@ -230,9 +230,14 @@ export function Header() {
                       >
                         <DynamicIcon name={srv.icon} className="h-4 w-4" />
                       </div>
-                      <span className="text-sm font-semibold text-staky-ink">
+                      <span className="text-sm font-semibold text-staky-ink truncate">
                         {srv.number} — {srv.shortTitle[lang]}
                       </span>
+                      {srv.isComingSoon && (
+                        <span className="ms-auto shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold text-amber-700 border border-amber-200">
+                          Soon
+                        </span>
+                      )}
                     </Link>
                   ))}
                 </div>

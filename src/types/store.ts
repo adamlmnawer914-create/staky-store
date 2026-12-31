@@ -46,6 +46,10 @@ export interface Service {
   softBg: string;
   isMonthly?: boolean;
   isComingSoon?: boolean;
+  comingSoonMessage?: {
+    title?: LocalizedText;
+    paragraphs: LocalizedText[];
+  };
   pricingEditableNote?: boolean;
   whatWeDeliver: LocalizedText[];
   problemsSolved: LocalizedText[];

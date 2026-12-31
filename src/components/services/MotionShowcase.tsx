@@ -17,17 +17,19 @@ import {
   AlertCircle,
   Users,
   Lightbulb,
-  Wrench,
+  Info,
 } from "lucide-react";
 import type { Service, PackageItem } from "@/types/store";
 import { useApp } from "@/components/providers/AppProvider";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { PackageCard } from "@/components/ui/PackageCard";
 import { Reveal, SectionHeader } from "@/components/ui/MotionPrimitives";
+import { ComingSoonNotice } from "@/components/services/ComingSoonNotice";
 import { buildWhatsAppUrl, cn, getServiceWhatsAppMessage } from "@/lib/utils";
 
 export function MotionShowcase({ service, packages }: { service: Service; packages: PackageItem[] }) {
   const { lang, store } = useApp();
+  const isComingSoon = Boolean(service.isComingSoon);
   const waUrl = buildWhatsAppUrl(getServiceWhatsAppMessage(service.name[lang], lang), store.settings.whatsappNumber);
 
   const formats = [
@@ -59,9 +61,16 @@ export function MotionShowcase({ service, packages }: { service: Service; packag
                   <Clapperboard className="h-3.5 w-3.5" />
                   <span>{lang === "ar" ? "الخدمة 07 • الموشن والفيديو" : "Service 07 • Motion & Video"}</span>
                 </span>
-                <span className="rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm">
-                  {packages.length} {lang === "ar" ? "باقات" : "Packages"}
-                </span>
+                {isComingSoon ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3.5 py-1.5 text-xs font-extrabold text-amber-800 border border-amber-300 shadow-sm">
+                    <span className="h-2 w-2 rounded-full bg-amber-500" />
+                    <span>Coming Soon</span>
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm">
+                    {packages.length} {lang === "ar" ? "باقات" : "Packages"}
+                  </span>
+                )}
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-black leading-[1.18] tracking-tight text-staky-ink">
@@ -81,14 +90,26 @@ export function MotionShowcase({ service, packages }: { service: Service; packag
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-                <a href="#packages" className="btn-staky-3d w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 text-sm sm:text-base font-extrabold text-white">
-                  <span className="relative z-10">{lang === "ar" ? `تصفح الباقات (${packages.length})` : `Explore ${packages.length} Packages`}</span>
-                  <ArrowUpLeft className="relative z-10 h-5 w-5" />
-                </a>
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp-3d w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 text-sm sm:text-base font-extrabold text-white">
-                  <MessageCircle className="relative z-10 h-5 w-5" />
-                  <span className="relative z-10">{lang === "ar" ? "استشارة عبر WhatsApp" : "Ask on WhatsApp"}</span>
-                </a>
+                {isComingSoon ? (
+                  <a
+                    href="#coming-soon-notice"
+                    className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-amber-600 transition"
+                  >
+                    <span>Coming Soon</span>
+                    <Info className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <>
+                    <a href="#packages" className="btn-staky-3d w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 text-sm sm:text-base font-extrabold text-white">
+                      <span className="relative z-10">{lang === "ar" ? `تصفح الباقات (${packages.length})` : `Explore ${packages.length} Packages`}</span>
+                      <ArrowUpLeft className="relative z-10 h-5 w-5" />
+                    </a>
+                    <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp-3d w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 text-sm sm:text-base font-extrabold text-white">
+                      <MessageCircle className="relative z-10 h-5 w-5" />
+                      <span className="relative z-10">{lang === "ar" ? "استشارة عبر WhatsApp" : "Ask on WhatsApp"}</span>
+                    </a>
+                  </>
+                )}
               </div>
             </div>
 
@@ -209,12 +230,6 @@ export function MotionShowcase({ service, packages }: { service: Service; packag
             );
           })}
         </div>
-        <div className="mt-8 rounded-3xl bg-white border border-slate-200/80 p-5 flex flex-wrap items-center justify-center gap-2.5 shadow-sm">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold text-staky-ink me-2"><Wrench className="h-4 w-4 text-amber-600" /><span>{lang === "ar" ? "الأدوات:" : "Tools:"}</span></span>
-          {service.toolsAndTech.map((t) => (
-            <span key={t} className="rounded-full bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-800 border border-amber-200">{t}</span>
-          ))}
-        </div>
       </section>
 
       {/* ==================== COMPARISON ==================== */}
@@ -244,19 +259,23 @@ export function MotionShowcase({ service, packages }: { service: Service; packag
         </div>
       </section>
 
-      {/* ==================== PACKAGES ==================== */}
-      <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <SectionHeader
-          badge={lang === "ar" ? "باقات الموشن والفيديو" : "Motion Packages"}
-          title={lang === "ar" ? "اجعل علامتك تتحرك وتخطف الأنظار" : "Make Your Brand Move & Command Attention"}
-          subtitle={lang === "ar" ? `${packages.length} باقات متاحة للموشن جرافيك وإنتاج الفيديو` : `${packages.length} packages available for motion & video`}
-        />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {packages.map((pkg) => (
-            <PackageCard key={pkg.id} pkg={pkg} serviceName="Motion & Video" />
-          ))}
-        </div>
-      </section>
+      {/* ==================== COMING SOON OR PACKAGES ==================== */}
+      {isComingSoon ? (
+        <ComingSoonNotice service={service} />
+      ) : (
+        <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+          <SectionHeader
+            badge={lang === "ar" ? "باقات الموشن والفيديو" : "Motion Packages"}
+            title={lang === "ar" ? "اجعل علامتك تتحرك وتخطف الأنظار" : "Make Your Brand Move & Command Attention"}
+            subtitle={lang === "ar" ? `${packages.length} باقات متاحة للموشن جرافيك وإنتاج الفيديو` : `${packages.length} packages available for motion & video`}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {packages.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} serviceName="Motion & Video" />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

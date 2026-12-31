@@ -11,24 +11,28 @@ import {
   AlertCircle,
   Users,
   Lightbulb,
-  Wrench,
   MousePointerClick,
   GitBranch,
   Component,
   Sparkles,
+  MessageCircle,
 } from "lucide-react";
-import type { Service } from "@/types/store";
+import type { Service, PackageItem } from "@/types/store";
 import { useApp } from "@/components/providers/AppProvider";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
+import { PackageCard } from "@/components/ui/PackageCard";
 import { Reveal, SectionHeader } from "@/components/ui/MotionPrimitives";
-import { cn } from "@/lib/utils";
+import { ComingSoonNotice } from "@/components/services/ComingSoonNotice";
+import { buildWhatsAppUrl, cn, getServiceWhatsAppMessage } from "@/lib/utils";
 
 /**
- * UI/UX Design showcase — keeps Coming Soon status, exact Arabic notice,
- * and NO standalone packages, pricing, or buy/order buttons.
+ * UI/UX Design showcase — dynamically respects service.isComingSoon
+ * from the Admin Dashboard.
  */
-export function UiUxShowcase({ service }: { service: Service }) {
-  const { lang } = useApp();
+export function UiUxShowcase({ service, packages = [] }: { service: Service; packages?: PackageItem[] }) {
+  const { lang, store } = useApp();
+  const isComingSoon = Boolean(service.isComingSoon);
+  const waUrl = buildWhatsAppUrl(getServiceWhatsAppMessage(service.name[lang], lang), store.settings.whatsappNumber);
 
   return (
     <div className="pb-16 overflow-hidden">
@@ -50,10 +54,16 @@ export function UiUxShowcase({ service }: { service: Service }) {
                   <Layers className="h-3.5 w-3.5" />
                   <span>{lang === "ar" ? "الخدمة 06 • UI/UX Design" : "Service 06 • UI/UX Design"}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3.5 py-1.5 text-xs font-extrabold text-amber-800 border border-amber-300 shadow-sm">
-                  <span className="h-2 w-2 rounded-full bg-amber-500" />
-                  <span>Coming Soon</span>
-                </span>
+                {isComingSoon ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3.5 py-1.5 text-xs font-extrabold text-amber-800 border border-amber-300 shadow-sm">
+                    <span className="h-2 w-2 rounded-full bg-amber-500" />
+                    <span>Coming Soon</span>
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-gradient-to-r from-orange-500 via-pink-500 to-violet-600 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm">
+                    {packages.length} {lang === "ar" ? "باقات" : "Packages"}
+                  </span>
+                )}
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-black leading-[1.18] tracking-tight text-staky-ink">
@@ -73,13 +83,26 @@ export function UiUxShowcase({ service }: { service: Service }) {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <a
-                  href="#coming-soon-notice"
-                  className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-amber-600 transition"
-                >
-                  <span>Coming Soon</span>
-                  <Info className="h-4 w-4" />
-                </a>
+                {isComingSoon ? (
+                  <a
+                    href="#coming-soon-notice"
+                    className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-amber-600 transition"
+                  >
+                    <span>Coming Soon</span>
+                    <Info className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <>
+                    <a href="#packages" className="btn-staky-3d w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 text-sm sm:text-base font-extrabold text-white">
+                      <span className="relative z-10">{lang === "ar" ? `تصفح الباقات (${packages.length})` : `Explore ${packages.length} Packages`}</span>
+                      <ArrowUpLeft className="relative z-10 h-5 w-5" />
+                    </a>
+                    <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp-3d w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 text-sm sm:text-base font-extrabold text-white">
+                      <MessageCircle className="relative z-10 h-5 w-5" />
+                      <span className="relative z-10">{lang === "ar" ? "استشارة عبر WhatsApp" : "Ask on WhatsApp"}</span>
+                    </a>
+                  </>
+                )}
               </div>
             </div>
 
@@ -90,9 +113,11 @@ export function UiUxShowcase({ service }: { service: Service }) {
                   <span className="rounded-full bg-orange-50 px-3 py-1 text-[10px] font-extrabold text-orange-700 border border-orange-200">
                     Figma Canvas • Auto Layout
                   </span>
-                  <span className="rounded-full bg-amber-500 px-3 py-1 text-[10px] font-extrabold text-white">
-                    Coming Soon
-                  </span>
+                  {isComingSoon && (
+                    <span className="rounded-full bg-amber-500 px-3 py-1 text-[10px] font-extrabold text-white">
+                      Coming Soon
+                    </span>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
@@ -135,54 +160,23 @@ export function UiUxShowcase({ service }: { service: Service }) {
         </div>
       </section>
 
-      {/* ==================== OFFICIAL COMING SOON MESSAGE ==================== */}
-      <section id="coming-soon-notice" className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-14">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[2.25rem] bg-white border-2 border-amber-200 p-8 sm:p-12 text-center shadow-[0_24px_60px_-20px_rgba(249,115,22,0.2)]">
-            <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500" />
-            <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-1.5 text-xs font-extrabold text-amber-800 border border-amber-300 mb-5">
-              <span className="h-2 w-2 rounded-full bg-amber-500" />
-              <span>Coming Soon</span>
-            </span>
-
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-staky-ink">
-              UI/UX Design — Coming Soon
-            </h2>
-
-            <div className="mt-6 space-y-4 text-sm sm:text-base text-staky-slate leading-relaxed max-w-2xl mx-auto">
-              <p>
-                {lang === "ar"
-                  ? "نعتذر، خدمة تصميم واجهات المستخدم وتجربة الاستخدام غير متاحة حالياً كخدمة مستقلة لدى STAKY STORE."
-                  : "We apologize — UI/UX Design is not currently available as a standalone service at STAKY STORE."}
-              </p>
-              <p>
-                {lang === "ar"
-                  ? "يمكنكم الاستفادة من تصميم الواجهات وتجربة المستخدم ضمن مشاريع تطوير المواقع والمتاجر الإلكترونية وتطبيقات الهواتف."
-                  : "You can still benefit from UI/UX design as part of our Website, E-commerce Store, and Mobile App Development projects."}
-              </p>
-              <p>
-                {lang === "ar"
-                  ? "سيتم الإعلان عن الإطلاق الرسمي للخدمة المستقلة لاحقاً."
-                  : "The official launch date for the standalone service will be announced later."}
-              </p>
-              <p className="font-extrabold text-staky-ink pt-2">
-                {lang === "ar" ? "شكراً لاهتمامكم بـ STAKY STORE." : "Thank you for your interest in STAKY STORE."}
-              </p>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/services/web-design-development" className="inline-flex items-center gap-2 rounded-full staky-gradient-btn px-6 py-3 text-sm font-extrabold text-white">
-                <span>{lang === "ar" ? "تطوير المواقع والمتاجر" : "Web & E-commerce"}</span>
-                <ArrowUpLeft className="h-4 w-4" />
-              </Link>
-              <Link href="/services/mobile-app-development" className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-extrabold text-white hover:bg-violet-700 transition">
-                <span>{lang === "ar" ? "تطوير تطبيقات الهاتف" : "Mobile Apps"}</span>
-                <ArrowUpLeft className="h-4 w-4" />
-              </Link>
-            </div>
+      {/* ==================== COMING SOON OR PACKAGES ==================== */}
+      {isComingSoon ? (
+        <ComingSoonNotice service={service} />
+      ) : (
+        <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+          <SectionHeader
+            badge={lang === "ar" ? "باقات تصميم UI/UX" : "UI/UX Packages"}
+            title={lang === "ar" ? "واجهات وتجربة مستخدم مدروسة بالكامل" : "Thoughtful Product Interfaces & Design Systems"}
+            subtitle={lang === "ar" ? `${packages.length} باقات متاحة لتصميم UI/UX` : `${packages.length} packages available for UI/UX design`}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {packages.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} serviceName="UI/UX Design" />
+            ))}
           </div>
-        </Reveal>
-      </section>
+        </section>
+      )}
 
       {/* ==================== BENTO ==================== */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
@@ -241,12 +235,6 @@ export function UiUxShowcase({ service }: { service: Service }) {
               </Reveal>
             );
           })}
-        </div>
-        <div className="mt-8 rounded-3xl bg-white border border-slate-200/80 p-5 flex flex-wrap items-center justify-center gap-2.5 shadow-sm">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold text-staky-ink me-2"><Wrench className="h-4 w-4 text-orange-600" /><span>{lang === "ar" ? "الأدوات:" : "Tools:"}</span></span>
-          {service.toolsAndTech.map((t) => (
-            <span key={t} className="rounded-full bg-orange-50 px-3.5 py-1.5 text-xs font-bold text-orange-800 border border-orange-200">{t}</span>
-          ))}
         </div>
       </section>
     </div>
