@@ -12,6 +12,7 @@ interface RawPkgSpec {
   bestFor: [string, string];
   demoUrl?: string;
   includedLanguages?: number;
+  visible?: boolean;
   features: [string, string][];
   limits: [string, string][];
   notIncluded: [string, string][];
@@ -52,7 +53,7 @@ function buildPackages(
       isMonthly: Boolean(spec.monthly),
       isProposedPrice,
       isPopular: Boolean(spec.popular),
-      isVisible,
+      isVisible: spec.visible !== undefined ? spec.visible : isVisible,
       deliveryDays: { ar: spec.delivery[0], en: spec.delivery[1] },
       revisions: { ar: spec.revisions[0], en: spec.revisions[1] },
       tagline: { ar: spec.tagline[0], en: spec.tagline[1] },
@@ -983,6 +984,7 @@ const brandingPackages = buildPackages("srv-branding", "branding-visual-identity
     name: "Brand Business",
     price: 5500,
     popular: true,
+    visible: false,
     delivery: ["10 - 12 يوماً", "10 - 12 days"],
     revisions: ["4 جولات تعديل", "4 revision rounds"],
     tagline: ["هوية بصرية متكاملة جاهزة للويب والتغليف ومنصات التواصل.", "Comprehensive identity system ready for web, packaging & social."],
@@ -1000,6 +1002,7 @@ const brandingPackages = buildPackages("srv-branding", "branding-visual-identity
   {
     name: "Brand Signature",
     price: 9500,
+    visible: false,
     delivery: ["2 - 3 أسابيع", "2 - 3 weeks"],
     revisions: ["مراجعات مرنة", "Flexible revisions"],
     tagline: ["تجربة علامة تجارية فاخرة تشمل التغليف والعرض التقديمي.", "Flagship brand identity featuring packaging line and pitch deck."],
@@ -1018,6 +1021,7 @@ const brandingPackages = buildPackages("srv-branding", "branding-visual-identity
     name: "Brand Enterprise",
     price: 18000,
     plus: true,
+    visible: false,
     delivery: ["3 - 5 أسابيع", "3 - 5 weeks"],
     revisions: ["مراجعات كاملة", "Full coverage"],
     tagline: ["بناء عالم علامة تجارية متكامل للمؤسسات والمنتجات متعددة الخطوط.", "Enterprise brand architecture across product lines and global touchpoints."],
@@ -1269,6 +1273,7 @@ const marketingPackages = buildPackages("srv-marketing", "digital-marketing", "g
     name: "Marketing Basic",
     price: 2500,
     monthly: true,
+    visible: false,
     delivery: ["باقة شهرية متجددة", "Monthly recurring"],
     revisions: ["اجتماع شهري", "Monthly sync"],
     tagline: ["محتوى منتظم مع إدارة حملات إعلانية أساسية لرفع الوصول والرسائل.", "Regular content plus core paid ads management for steady leads."],
@@ -1287,6 +1292,7 @@ const marketingPackages = buildPackages("srv-marketing", "digital-marketing", "g
     name: "Marketing Starter",
     price: 4000,
     monthly: true,
+    visible: false,
     delivery: ["باقة شهرية متجددة", "Monthly recurring"],
     revisions: ["متابعة أسبوعية", "Weekly check-ins"],
     tagline: ["باقة نمو متوازنة تجمع صناعة المحتوى وإدارة الإعلانات واختبارها.", "Balanced growth retainer uniting content creation and paid testing."],
@@ -1306,6 +1312,7 @@ const marketingPackages = buildPackages("srv-marketing", "digital-marketing", "g
     price: 6500,
     popular: true,
     monthly: true,
+    visible: false,
     delivery: ["باقة شهرية متجددة", "Monthly recurring"],
     revisions: ["تقارير نصف شهرية", "Bi-weekly reporting"],
     tagline: ["خدمة تسويق رقمي متكاملة لرفع المبيعات وبناء علامة قوية شهرياً.", "Full growth management driving sales, brand authority, and organic reach."],
@@ -1325,6 +1332,7 @@ const marketingPackages = buildPackages("srv-marketing", "digital-marketing", "g
     name: "Marketing Pro",
     price: 9500,
     monthly: true,
+    visible: false,
     delivery: ["باقة شهرية متجددة", "Monthly recurring"],
     revisions: ["اجتماعات أسبوعية", "Weekly strategy syncs"],
     tagline: ["محرك نمو شامل متعدد القنوات مع SEO متقدم وتحسين مستمر للعائد.", "Full-funnel omni-channel growth engine with advanced SEO & CRO."],
@@ -1344,6 +1352,7 @@ const marketingPackages = buildPackages("srv-marketing", "digital-marketing", "g
     price: 15000,
     plus: true,
     monthly: true,
+    visible: false,
     delivery: ["باقة شهرية مخصصة", "Custom monthly retainer"],
     revisions: ["مرافقة مباشرة ومستمرة", "Direct ongoing management"],
     tagline: ["شريك نمو استراتيجي متكامل لإدارة ميزانيات كبيرة وأسواق متعددة.", "Strategic growth partnership managing multi-market expansion & scale."],
