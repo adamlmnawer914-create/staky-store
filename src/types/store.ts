@@ -101,6 +101,7 @@ export interface PackageItem {
   addons: PackageAddon[];
   bestFor: LocalizedText;
   demoUrl?: string;
+  includedLanguages?: number;
 }
 
 export interface PortfolioItem {
@@ -167,6 +168,15 @@ export interface LanguageSuggestion {
   notes?: string;
 }
 
+export interface SelectedLanguageEntry {
+  languageId?: string;
+  nameAr: string;
+  nameEn?: string;
+  variant?: string;
+  tier?: PricingTierId;
+  customText?: string;
+}
+
 export interface ProjectOrder {
   id: string;
   reference: string;
@@ -189,6 +199,7 @@ export interface ProjectOrder {
   projectLanguageNameEn?: string;
   projectLanguageVariant?: string;
   projectLanguageCustom?: string;
+  projectLanguagesSelected?: SelectedLanguageEntry[];
   pricePendingReview?: boolean;
   isStartingFrom: boolean;
   isMonthly: boolean;

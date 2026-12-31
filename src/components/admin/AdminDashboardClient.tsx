@@ -606,8 +606,11 @@ export function AdminDashboardClient() {
                     </p>
                     <p>
                       <strong>اللغة/اللهجة:</strong>{" "}
-                      {ord.projectLanguageName || "—"}{" "}
-                      {ord.projectLanguageVariant ? `(${ord.projectLanguageVariant})` : ""}
+                      {ord.projectLanguagesSelected && ord.projectLanguagesSelected.length > 0
+                        ? ord.projectLanguagesSelected
+                            .map((l) => `${l.nameAr}${l.variant ? ` (${l.variant})` : ""}`)
+                            .join(" + ")
+                        : `${ord.projectLanguageName || "—"}${ord.projectLanguageVariant ? ` (${ord.projectLanguageVariant})` : ""}`}
                       {ord.pricingTier ? ` • ${ord.pricingTier.toUpperCase()} (×${ord.pricingMultiplier || 1})` : ""}
                     </p>
                   </div>
@@ -804,7 +807,9 @@ export function AdminDashboardClient() {
               <tbody className="divide-y divide-slate-100">
                 {(storeData.projectLanguages || []).map((langOpt) => {
                   const orderCount = storeData.orders.filter(
-                    (o) => o.projectLanguageId === langOpt.id
+                    (o) =>
+                      o.projectLanguageId === langOpt.id ||
+                      o.projectLanguagesSelected?.some((s) => s.languageId === langOpt.id)
                   ).length;
                   return (
                     <AdminLanguageRow

@@ -18,7 +18,7 @@ import {
 import { useApp } from "@/components/providers/AppProvider";
 import {
   buildWhatsAppUrl,
-  calculatePriceByTier,
+  calculatePriceForTiers,
   formatPackagePrice,
   getOrderWhatsAppMessage,
 } from "@/lib/utils";
@@ -26,6 +26,8 @@ import {
   ProjectLanguageSelector,
   type SelectedProjectLanguage,
 } from "@/components/packages/ProjectLanguageSelector";
+import { MultiLanguageSelector } from "@/components/packages/MultiLanguageSelector";
+import type { PricingTierId } from "@/types/store";
 
 interface UploadedFileMeta {
   name: string;
@@ -61,31 +63,71 @@ export function OrderFormClient() {
   const initialLangOptionId = searchParams.get("langOption") || "";
   const initialVariant = searchParams.get("variant") || "";
   const initialCustomLang = searchParams.get("customLang") || "";
+  const initialLangMulti = searchParams.get("langMulti") || "";
 
-  const buildInitialLangState = (): SelectedProjectLanguage => {
+  const buildInitialLangStates = (): SelectedProjectLanguage[] => {
+    if (initialLangMulti) {
+      try {
+        const arr = JSON.parse(initialLangMulti) as {
+          languageId?: string;
+          variant?: string;
+          customText?: string;
+        }[];
+        if (Array.isArray(arr) && arr.length > 0) {
+          return arr.map((entry) => {
+            if (entry.languageId) {
+              const found = (store.projectLanguages || []).find(
+                (l) => l.id === entry.languageId && l.isActive
+              );
+              if (found) {
+                return {
+                  mode: "catalog" as const,
+                  languageId: found.id,
+                  option: found,
+                  variant:
+                    entry.variant && found.variants?.includes(entry.variant)
+                      ? entry.variant
+                      : found.variants?.[0],
+                };
+              }
+            }
+            if (entry.customText?.trim()) {
+              return { mode: "custom" as const, customText: entry.customText.trim() };
+            }
+            return { mode: "none" as const };
+          });
+        }
+      } catch {
+        // ignore malformed param
+      }
+    }
     if (initialLangOptionId) {
       const found = (store.projectLanguages || []).find(
         (l) => l.id === initialLangOptionId && l.isActive
       );
       if (found) {
-        return {
-          mode: "catalog",
-          languageId: found.id,
-          option: found,
-          variant:
-            initialVariant && found.variants?.includes(initialVariant)
-              ? initialVariant
-              : found.variants?.[0],
-        };
+        return [
+          {
+            mode: "catalog",
+            languageId: found.id,
+            option: found,
+            variant:
+              initialVariant && found.variants?.includes(initialVariant)
+                ? initialVariant
+                : found.variants?.[0],
+          },
+        ];
       }
     }
     if (initialCustomLang.trim()) {
-      return {
-        mode: "custom",
-        customText: initialCustomLang.trim(),
-      };
+      return [
+        {
+          mode: "custom",
+          customText: initialCustomLang.trim(),
+        },
+      ];
     }
-    return { mode: "none" };
+    return [{ mode: "none" }];
   };
 
   const [fullName, setFullName] = useState("");
@@ -94,7 +136,7 @@ export function OrderFormClient() {
   const [email, setEmail] = useState("");
   const [serviceSlug, setServiceSlug] = useState(initialServiceSlug);
   const [packageId, setPackageId] = useState(initialPackageId);
-  const [selectedLang, setSelectedLang] = useState<SelectedProjectLanguage>(buildInitialLangState);
+  const [selectedLangs, setSelectedLangs] = useState<SelectedProjectLanguage[]>(buildInitialLangStates);
   const [projectDescription, setProjectDescription] = useState("");
   const [budget, setBudget] = useState("");
   const [referenceLinks, setReferenceLinks] = useState("");
@@ -114,15 +156,38 @@ export function OrderFormClient() {
 
   const selectedService = store.services.find((s) => s.slug === serviceSlug);
   const selectedPackage = store.packages.find((p) => p.id === packageId);
-  const isCustomLang = selectedLang.mode === "custom" && Boolean(selectedLang.customText);
-  const isCatalogLang = selectedLang.mode === "catalog" && Boolean(selectedLang.option);
+  const requiredLangCount =
+    selectedPackage?.includedLanguages && selectedPackage.includedLanguages > 1
+      ? selectedPackage.includedLanguages
+      : 1;
+  const langSlots = Array.from(
+    { length: requiredLangCount },
+    (_, i) => selectedLangs[i] || { mode: "none" as const }
+  );
+  const filledLangSlots = langSlots.filter(
+    (s) => (s.mode === "catalog" && Boolean(s.option)) || (s.mode === "custom" && Boolean(s.customText))
+  );
+  const isCustomLang = filledLangSlots.some((s) => s.mode === "custom");
+  const isCatalogLang = !isCustomLang && filledLangSlots.length > 0;
+  const isAllLangsFilled = filledLangSlots.length === requiredLangCount;
+  const selectedTiers = filledLangSlots
+    .map((s) => (s.mode === "catalog" ? s.option?.tier : undefined))
+    .filter((t): t is PricingTierId => Boolean(t));
   const effectivePackagePrice =
-    selectedPackage && isCatalogLang && selectedLang.option
-      ? calculatePriceByTier(selectedPackage.price, selectedLang.option.tier)
+    selectedPackage && isCatalogLang && selectedTiers.length > 0
+      ? calculatePriceForTiers(selectedPackage.price, selectedTiers).finalPrice
       : selectedPackage?.price || 0;
   const priceInfo = selectedPackage
     ? formatPackagePrice({ ...selectedPackage, price: effectivePackagePrice }, lang)
     : null;
+  const selectedLangSummary = filledLangSlots
+    .map((s) =>
+      s.mode === "catalog" && s.option
+        ? `${s.option.nameAr}${s.variant ? ` (${s.variant})` : ""}`
+        : s.customText || ""
+    )
+    .filter(Boolean)
+    .join(" + ");
 
   const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -141,15 +206,25 @@ export function OrderFormClient() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    if (!isCatalogLang && !isCustomLang) {
+    if (!isAllLangsFilled) {
       setErrorMsg(
-        lang === "ar"
-          ? "يرجى اختيار لغة أو لهجة تنفيذ المشروع قبل إرسال الطلب."
-          : "Please select the project language or dialect before submitting."
+        requiredLangCount > 1
+          ? lang === "ar"
+            ? `يرجى اختيار ${requiredLangCount} لغات/لهجات مختلفة قبل إرسال الطلب.`
+            : `Please select ${requiredLangCount} distinct languages/dialects before submitting.`
+          : lang === "ar"
+            ? "يرجى اختيار لغة أو لهجة تنفيذ المشروع قبل إرسال الطلب."
+            : "Please select the project language or dialect before submitting."
       );
       return;
     }
     setSubmitting(true);
+
+    const payloadLangs = langSlots.map((s) => ({
+      languageId: s.mode === "catalog" ? s.languageId : undefined,
+      variant: s.mode === "catalog" ? s.variant : undefined,
+      customText: s.mode === "custom" ? s.customText : undefined,
+    }));
 
     try {
       const res = await fetch("/api/orders", {
@@ -162,9 +237,7 @@ export function OrderFormClient() {
           email,
           serviceSlug,
           packageId,
-          projectLanguageId: isCatalogLang ? selectedLang.languageId || "" : "",
-          projectLanguageVariant: isCatalogLang ? selectedLang.variant || "" : "",
-          projectLanguageCustom: isCustomLang ? selectedLang.customText || "" : "",
+          projectLanguagesSelected: payloadLangs,
           projectDescription,
           budget,
           referenceLinks,
@@ -414,16 +487,30 @@ export function OrderFormClient() {
             </div>
           </div>
 
-          <ProjectLanguageSelector
-            lang={lang}
-            options={store.projectLanguages || []}
-            value={selectedLang}
-            onChange={setSelectedLang}
-            packageId={selectedPackage?.id}
-            packageName={selectedPackage?.name}
-            serviceSlug={serviceSlug}
-            compact
-          />
+          {requiredLangCount > 1 ? (
+            <MultiLanguageSelector
+              lang={lang}
+              options={store.projectLanguages || []}
+              count={requiredLangCount}
+              values={langSlots}
+              onChange={(next) => setSelectedLangs(next)}
+              packageId={selectedPackage?.id}
+              packageName={selectedPackage?.name}
+              serviceSlug={serviceSlug}
+              compact
+            />
+          ) : (
+            <ProjectLanguageSelector
+              lang={lang}
+              options={store.projectLanguages || []}
+              value={langSlots[0]}
+              onChange={(next) => setSelectedLangs([next])}
+              packageId={selectedPackage?.id}
+              packageName={selectedPackage?.name}
+              serviceSlug={serviceSlug}
+              compact
+            />
+          )}
 
           <div>
             <label className="block text-xs font-extrabold text-staky-ink mb-2">
@@ -561,11 +648,9 @@ export function OrderFormClient() {
                     </div>
                   </>
                 )}
-                {(isCatalogLang || isCustomLang) && (
+                {selectedLangSummary && (
                   <p className="mt-1.5 text-xs font-bold text-violet-800">
-                    {isCatalogLang && selectedLang.option
-                      ? `${selectedLang.option.nameAr} (${selectedLang.option.nameEn})${selectedLang.variant ? ` • ${selectedLang.variant}` : ""}`
-                      : selectedLang.customText}
+                    {selectedLangSummary}
                   </p>
                 )}
                 <p className="mt-1.5 text-[11px] font-semibold text-staky-muted">

@@ -11,6 +11,7 @@ interface RawPkgSpec {
   tagline: [string, string];
   bestFor: [string, string];
   demoUrl?: string;
+  includedLanguages?: number;
   features: [string, string][];
   limits: [string, string][];
   notIncluded: [string, string][];
@@ -66,6 +67,7 @@ function buildPackages(
       addons,
       bestFor: { ar: spec.bestFor[0], en: spec.bestFor[1] },
       ...(spec.demoUrl ? { demoUrl: spec.demoUrl } : {}),
+      ...(spec.includedLanguages ? { includedLanguages: spec.includedLanguages } : {}),
     };
   });
 }
@@ -158,13 +160,14 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
   {
     name: "Landing Pro",
     price: 3000,
+    includedLanguages: 2,
     delivery: ["6 - 8 أيام", "6 - 8 days"],
     revisions: ["4 جولات تعديل", "4 revision rounds"],
     tagline: ["صفحة هبوط تفاعلية بلمسة Glassmorphism و 3D وحركة متقدمة.", "Interactive landing page with Glassmorphism, 3D accents & rich motion."],
     bestFor: ["المنتجات التقنية، SaaS، والعلامات الطموحة.", "Tech products, SaaS startups, and ambitious brands."],
     features: [
       ["تصميم UI/UX فاخر + مجسمات/عناصر 3D", "Premium UI/UX with 3D visual elements"],
-      ["دعم لغتين (مثلاً عربي RTL + إنجليزي/فرنسي)", "Bilingual support (e.g., AR RTL + EN/FR)"],
+      ["دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR", "Support for 2 client-selected languages/dialects from STAKY's approved list, with automatic RTL/LTR direction"],
       ["أنيميشن Framer Motion متقدمة وخفيفة", "Polished Framer Motion interactions"],
       ["تكامل CRM أو البريد الإلكتروني الآلي", "CRM or automated email integration"],
       ["أعلى معايير الأداء والـ SEO", "Top-tier SEO and Core Web Vitals"],
@@ -179,6 +182,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
   {
     name: "Landing Signature",
     price: 5000,
+    includedLanguages: 2,
     delivery: ["8 - 10 أيام", "8 - 10 days"],
     revisions: ["مراجعات مرنة", "Flexible revisions"],
     tagline: ["تجربة رقمية مميزة بهوية بصرية حصرية وتجربة تفاعلية لا تُنسى.", "Signature web experience with custom visual storytelling and micro-interactions."],
@@ -186,7 +190,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
     features: [
       ["تصميم حصري على Figma قبل التطوير", "Custom Figma design approval before dev"],
       ["صفحة رئيسية + حتى 4 صفحات مساندة", "Main landing + up to 4 supporting pages"],
-      ["دعم كامل للعربية والفرنسية أو الإنجليزية", "Full bilingual RTL/LTR experience"],
+      ["دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR", "Support for 2 client-selected languages/dialects from STAKY's approved list, with automatic RTL/LTR direction"],
       ["أنيميشن مخصصة وتجربة Scroll Storytelling", "Custom scroll storytelling animations"],
       ["ربط كامل لأدوات التحليل والـ CRM", "Full analytics, pixels & CRM wiring"],
     ],
@@ -197,6 +201,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
   {
     name: "Landing Premium",
     price: 7500,
+    includedLanguages: 3,
     delivery: ["10 - 14 يوماً", "10 - 14 days"],
     revisions: ["مراجعات مرنة", "Flexible revisions"],
     tagline: ["موقع هبوط متقدم مع لوحة تحكم لتعديل المحتوى والعروض في أي وقت.", "Premium conversion site with editable CMS and advanced integrations."],
@@ -205,7 +210,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
       ["كل مميزات Signature", "Everything in Signature"],
       ["لوحة تحكم (CMS) لتعديل النصوص والصور والأسعار", "Custom CMS for text, images & pricing"],
       ["حاسبة أو نموذج تفاعلي متعدد الخطوات", "Multi-step interactive lead/quote funnel"],
-      ["دعم حتى 3 لغات", "Up to 3 languages"],
+      ["دعم حتى 3 لغات يختارها العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR", "Support for up to 3 client-selected languages/dialects from STAKY's approved list, with automatic RTL/LTR direction"],
       ["ضمان ودعم تقني لمدة 60 يوماً", "60-day technical warranty & support"],
     ],
     limits: [["حتى 7 صفحات", "Up to 7 pages"]],
@@ -373,12 +378,13 @@ const ecommercePackages = buildPackages("srv-web", "web-design-development", "gr
   {
     name: "Store Pro",
     price: 7000,
+    includedLanguages: 2,
     delivery: ["10 - 14 يوماً", "10 - 14 days"],
     revisions: ["4 جولات تعديل", "4 revision rounds"],
     tagline: ["متجر احترافي ثنائي اللغة مع الدفع الإلكتروني وربط الشحن الآلي.", "Pro bilingual store with online payments and automated shipping."],
     bestFor: ["العلامات المتنامية التي تبيع في عدة مدن أو دول.", "Growing brands selling nationwide or cross-border."],
     features: [
-      ["دعم كامل للغتين (عربي RTL + فرنسي/إنجليزي)", "Full bilingual RTL/LTR store"],
+      ["دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR", "Support for 2 client-selected languages/dialects from STAKY's approved list, with automatic RTL/LTR direction"],
       ["ربط بوابة دفع إلكتروني (Stripe / CMI / PayPal)", "Online payment gateway setup"],
       ["ربط شركات التوصيل والتتبع التلقائي", "Shipping integration & status alerts"],
       ["أنيميشن تفاعلية سلسة لبطاقات المنتجات", "Polished motion UX & quick-add cart"],
@@ -569,13 +575,14 @@ const mobilePackages = buildPackages("srv-mobile", "mobile-app-development", "gr
     name: "App Business",
     price: 18000,
     popular: true,
+    includedLanguages: 2,
     delivery: ["5 - 7 أسابيع", "5 - 7 weeks"],
     revisions: ["4 جولات تعديل", "4 revision rounds"],
     tagline: ["تطبيق أعمال متقدم ثنائي اللغة مع الدفع الإلكتروني وتكامل الأنظمة.", "Advanced bilingual business app with payments and API integrations."],
     bestFor: ["الشركات الناشئة الممولة والعلامات التجارية النامية.", "Funded startups and growing digital brands."],
     features: [
       ["Android & iOS بأداء عالٍ وتصميم مخصص", "High-performance Android & iOS"],
-      ["دعم لغتين (عربي RTL + فرنسي/إنجليزي)", "Bilingual RTL/LTR experience"],
+      ["دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR", "Support for 2 client-selected languages/dialects from STAKY's approved list, with automatic RTL/LTR direction"],
       ["دفع إلكتروني + كوبونات + إشعارات متقدمة", "Payments, promos & smart push"],
       ["لوحة تحكم شاملة مع تقارير وتحليلات", "Admin dashboard with analytics"],
       ["دعم النشر على Google Play و App Store", "Play Store & App Store publishing support"],

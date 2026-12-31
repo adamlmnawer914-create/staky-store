@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createLanguageSuggestion, createOrder, readStore } from "@/lib/db";
-import { calculatePriceByTier } from "@/lib/utils";
-import type { ProjectOrder } from "@/types/store";
+import { calculatePriceForTiers } from "@/lib/utils";
+import type { PricingTierId, ProjectOrder, SelectedLanguageEntry } from "@/types/store";
+
+const selectedLangItemSchema = z.object({
+  languageId: z.string().trim().max(100).optional(),
+  variant: z.string().trim().max(80).optional(),
+  customText: z.string().trim().max(120).optional(),
+});
 
 const orderSchema = z.object({
   fullName: z.string().trim().min(2, "الاسم الكامل مطلوب").max(120),
@@ -14,6 +20,7 @@ const orderSchema = z.object({
   projectLanguageId: z.string().trim().max(100).optional().default(""),
   projectLanguageVariant: z.string().trim().max(80).optional().default(""),
   projectLanguageCustom: z.string().trim().max(120).optional().default(""),
+  projectLanguagesSelected: z.array(selectedLangItemSchema).max(5).optional(),
   projectDescription: z.string().trim().min(10, "يرجى كتابة وصف مختصر للمشروع (10 أحرف على الأقل)").max(4000),
   budget: z.string().trim().max(120).optional().default(""),
   referenceLinks: z.string().trim().max(1000).optional().default(""),
@@ -59,35 +66,119 @@ export async function POST(request: Request) {
       );
     }
 
-    const customLang = parsed.data.projectLanguageCustom?.trim() || "";
-    const langOption = parsed.data.projectLanguageId
-      ? store.projectLanguages.find(
-          (l) => l.id === parsed.data.projectLanguageId && l.isActive
-        )
-      : undefined;
+    const requiredCount = pkg.includedLanguages && pkg.includedLanguages > 1 ? pkg.includedLanguages : 1;
 
-    if (!langOption && !customLang) {
+    // Normalize into array of selections (supports both multi-lang and single-lang payloads)
+    const rawSelections =
+      parsed.data.projectLanguagesSelected && parsed.data.projectLanguagesSelected.length > 0
+        ? parsed.data.projectLanguagesSelected
+        : parsed.data.projectLanguageId || parsed.data.projectLanguageCustom
+          ? [
+              {
+                languageId: parsed.data.projectLanguageId || undefined,
+                variant: parsed.data.projectLanguageVariant || undefined,
+                customText: parsed.data.projectLanguageCustom || undefined,
+              },
+            ]
+          : [];
+
+    if (rawSelections.length === 0) {
       return NextResponse.json(
-        { error: "يرجى اختيار لغة أو لهجة تنفيذ المشروع، أو كتابة اللغة المطلوبة." },
+        { error: "يرجى اختيار لغة أو لهجة تنفيذ المشروع قبل إرسال الطلب." },
         { status: 400 }
       );
     }
 
-    const isCustomPending = !langOption && Boolean(customLang);
-    const computedPrice = langOption
-      ? calculatePriceByTier(pkg.price, langOption.tier)
-      : 0;
-    const multiplier = langOption
-      ? langOption.tier === "tier3"
-        ? 4
-        : langOption.tier === "tier2"
-          ? 2
-          : 1
-      : undefined;
-    const validVariant =
-      langOption?.variants?.includes(parsed.data.projectLanguageVariant)
-        ? parsed.data.projectLanguageVariant
-        : undefined;
+    if (rawSelections.length > requiredCount) {
+      return NextResponse.json(
+        { error: `لا يُسمح باختيار أكثر من ${requiredCount} لغات ضمن هذه الباقة.` },
+        { status: 400 }
+      );
+    }
+
+    if (requiredCount > 1 && rawSelections.length < requiredCount) {
+      return NextResponse.json(
+        {
+          error:
+            requiredCount === 2
+              ? "يرجى اختيار اللغتين المطلوبتين لهذه الباقة."
+              : `يرجى اختيار ${requiredCount} لغات مختلفة لهذه الباقة.`,
+        },
+        { status: 400 }
+      );
+    }
+
+    const seenIds = new Set<string>();
+    const resolvedEntries: SelectedLanguageEntry[] = [];
+    const customSuggestions: string[] = [];
+
+    for (const entry of rawSelections) {
+      const customText = entry.customText?.trim() || "";
+      if (entry.languageId) {
+        const opt = store.projectLanguages.find(
+          (l) => l.id === entry.languageId && l.isActive
+        );
+        if (!opt) {
+          return NextResponse.json(
+            { error: "إحدى اللغات المختارة غير متوفرة حالياً." },
+            { status: 400 }
+          );
+        }
+        if (seenIds.has(opt.id)) {
+          return NextResponse.json(
+            { error: "لا يمكن اختيار اللغة أو اللهجة نفسها مرتين." },
+            { status: 400 }
+          );
+        }
+        seenIds.add(opt.id);
+        const validVariant =
+          entry.variant && opt.variants?.includes(entry.variant)
+            ? entry.variant
+            : undefined;
+        resolvedEntries.push({
+          languageId: opt.id,
+          nameAr: opt.nameAr,
+          nameEn: opt.nameEn,
+          ...(validVariant ? { variant: validVariant } : {}),
+          tier: opt.tier,
+        });
+      } else if (customText) {
+        if (seenIds.has(`custom:${customText.toLowerCase()}`)) {
+          return NextResponse.json(
+            { error: "لا يمكن اختيار اللغة نفسها مرتين." },
+            { status: 400 }
+          );
+        }
+        seenIds.add(`custom:${customText.toLowerCase()}`);
+        customSuggestions.push(customText);
+        resolvedEntries.push({
+          nameAr: customText,
+          customText,
+        });
+      } else {
+        return NextResponse.json(
+          { error: "يرجى استكمال اختيار جميع اللغات المطلوبة." },
+          { status: 400 }
+        );
+      }
+    }
+
+    const hasCustomPending = customSuggestions.length > 0;
+    const tiers: PricingTierId[] = resolvedEntries
+      .map((e) => e.tier)
+      .filter((t): t is PricingTierId => Boolean(t));
+
+    const pricingCalc = !hasCustomPending && tiers.length > 0
+      ? calculatePriceForTiers(pkg.price, tiers)
+      : null;
+
+    const combinedNameAr = resolvedEntries
+      .map((e) => `${e.nameAr}${e.variant ? ` (${e.variant})` : ""}`)
+      .join(" + ");
+    const combinedNameEn = resolvedEntries
+      .map((e) => `${e.nameEn || e.nameAr}${e.variant ? ` (${e.variant})` : ""}`)
+      .join(" + ");
+    const primaryEntry = resolvedEntries[0];
 
     const reference = `STK-${new Date().getFullYear().toString().slice(-2)}${Math.floor(1000 + Math.random() * 9000)}`;
     const newOrder: ProjectOrder = {
@@ -103,16 +194,17 @@ export async function POST(request: Request) {
       serviceName: service.name.ar,
       packageId: pkg.id,
       packageName: pkg.name,
-      packagePrice: computedPrice,
+      packagePrice: pricingCalc ? pricingCalc.finalPrice : 0,
       basePackagePrice: pkg.price,
-      pricingTier: langOption?.tier,
-      pricingMultiplier: multiplier,
-      projectLanguageId: langOption?.id,
-      projectLanguageName: langOption ? langOption.nameAr : customLang,
-      projectLanguageNameEn: langOption ? langOption.nameEn : undefined,
-      projectLanguageVariant: validVariant,
-      projectLanguageCustom: isCustomPending ? customLang : undefined,
-      pricePendingReview: isCustomPending || undefined,
+      pricingTier: pricingCalc?.tier,
+      pricingMultiplier: pricingCalc?.multiplier,
+      projectLanguageId: primaryEntry?.languageId,
+      projectLanguageName: combinedNameAr,
+      projectLanguageNameEn: combinedNameEn,
+      projectLanguageVariant: primaryEntry?.variant,
+      projectLanguageCustom: hasCustomPending ? customSuggestions.join(", ") : undefined,
+      projectLanguagesSelected: resolvedEntries,
+      pricePendingReview: hasCustomPending || undefined,
       isStartingFrom: pkg.isStartingFrom,
       isMonthly: pkg.isMonthly,
       projectDescription: parsed.data.projectDescription,
@@ -123,11 +215,11 @@ export async function POST(request: Request) {
 
     createOrder(newOrder);
 
-    if (isCustomPending) {
+    for (const sug of customSuggestions) {
       createLanguageSuggestion({
         id: `lsug-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         createdAt: new Date().toISOString(),
-        requestedLanguage: customLang,
+        requestedLanguage: sug,
         packageId: pkg.id,
         packageName: pkg.name,
         serviceSlug: service.slug,
@@ -150,6 +242,7 @@ export async function POST(request: Request) {
           projectLanguageName: newOrder.projectLanguageName,
           projectLanguageNameEn: newOrder.projectLanguageNameEn,
           projectLanguageVariant: newOrder.projectLanguageVariant,
+          projectLanguagesSelected: newOrder.projectLanguagesSelected,
           pricePendingReview: newOrder.pricePendingReview,
           isStartingFrom: newOrder.isStartingFrom,
           isMonthly: newOrder.isMonthly,

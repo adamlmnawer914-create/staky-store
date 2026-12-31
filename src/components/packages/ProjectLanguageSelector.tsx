@@ -58,6 +58,8 @@ interface Props {
   serviceSlug?: string;
   accentColor?: string;
   compact?: boolean;
+  disabledIds?: string[];
+  hideHeader?: boolean;
 }
 
 export function ProjectLanguageSelector({
@@ -70,6 +72,8 @@ export function ProjectLanguageSelector({
   serviceSlug,
   accentColor = "#7C3AED",
   compact = false,
+  disabledIds = [],
+  hideHeader = false,
 }: Props) {
   const [open, setOpen] = useState(!compact);
   const [activeGroup, setActiveGroup] = useState<string>("all");
@@ -210,27 +214,34 @@ export function ProjectLanguageSelector({
 
   return (
     <div
-      id="project-language-selector"
+      id={hideHeader ? undefined : "project-language-selector"}
       className={cn(
-        "relative overflow-hidden rounded-[2rem] bg-white border border-slate-200/80 shadow-[0_20px_50px_-24px_rgba(79,70,229,0.18)] scroll-mt-24",
-        compact ? "p-4 sm:p-5" : "p-5 sm:p-8"
+        hideHeader
+          ? "relative"
+          : "relative overflow-hidden rounded-[2rem] bg-white border border-slate-200/80 shadow-[0_20px_50px_-24px_rgba(79,70,229,0.18)] scroll-mt-24",
+        hideHeader ? "" : compact ? "p-4 sm:p-5" : "p-5 sm:p-8"
       )}
     >
       {/* Top gradient accent ribbon */}
-      <div
-        className="absolute inset-x-0 top-0 h-1.5"
-        style={{
-          background: `linear-gradient(90deg, ${accentColor}, #3B82F6, #EC4899)`,
-        }}
-      />
+      {!hideHeader && (
+        <div
+          className="absolute inset-x-0 top-0 h-1.5"
+          style={{
+            background: `linear-gradient(90deg, ${accentColor}, #3B82F6, #EC4899)`,
+          }}
+        />
+      )}
 
       {/* Subtle ambient background corner glow */}
-      <div
-        className="pointer-events-none absolute -top-20 -end-20 h-52 w-52 rounded-full blur-3xl opacity-15"
-        style={{ background: accentColor }}
-      />
+      {!hideHeader && (
+        <div
+          className="pointer-events-none absolute -top-20 -end-20 h-52 w-52 rounded-full blur-3xl opacity-15"
+          style={{ background: accentColor }}
+        />
+      )}
 
       {/* Header */}
+      {!hideHeader && (
       <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pt-1">
         <div className="flex items-start gap-3.5">
           <span
@@ -287,6 +298,7 @@ export function ProjectLanguageSelector({
           </button>
         )}
       </div>
+      )}
 
       {/* Selected Summary Banner */}
       <AnimatePresence initial={false}>
@@ -509,16 +521,20 @@ export function ProjectLanguageSelector({
                         {group.items.map((opt) => {
                           const selected =
                             value.mode === "catalog" && value.languageId === opt.id;
+                          const isDisabled = !selected && disabledIds.includes(opt.id);
                           return (
                             <button
                               key={opt.id}
                               type="button"
+                              disabled={isDisabled}
                               onClick={() => handleSelectOption(opt)}
                               className={cn(
                                 "group relative flex flex-col items-start justify-between rounded-2xl p-3.5 text-start transition-all duration-200 border",
                                 selected
                                   ? "border-transparent bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-600 text-white shadow-lg shadow-violet-500/25 -translate-y-0.5"
-                                  : "border-slate-200/80 bg-white text-staky-ink hover:border-violet-300 hover:bg-violet-50/40 hover:-translate-y-0.5 hover:shadow-sm"
+                                  : isDisabled
+                                    ? "border-slate-100 bg-slate-50/70 text-slate-400 opacity-55 cursor-not-allowed"
+                                    : "border-slate-200/80 bg-white text-staky-ink hover:border-violet-300 hover:bg-violet-50/40 hover:-translate-y-0.5 hover:shadow-sm"
                               )}
                             >
                               <div className="flex w-full items-center justify-between gap-2">
@@ -551,7 +567,11 @@ export function ProjectLanguageSelector({
                                 >
                                   {lang === "ar" ? opt.nameEn : opt.nameAr}
                                 </span>
-                                {opt.variants && opt.variants.length > 0 && (
+                                {isDisabled ? (
+                                  <span className="shrink-0 rounded-md bg-slate-200/80 px-1.5 py-0.5 text-[9px] font-bold text-slate-500">
+                                    {lang === "ar" ? "مختارة" : "Picked"}
+                                  </span>
+                                ) : opt.variants && opt.variants.length > 0 ? (
                                   <span
                                     className={cn(
                                       "shrink-0 rounded-md px-1.5 py-0.5 text-[9px] font-bold",
@@ -562,7 +582,7 @@ export function ProjectLanguageSelector({
                                   >
                                     {opt.variants.length}
                                   </span>
-                                )}
+                                ) : null}
                               </div>
                             </button>
                           );

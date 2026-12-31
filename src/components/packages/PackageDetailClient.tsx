@@ -28,7 +28,7 @@ import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import {
   buildWhatsAppUrl,
-  calculatePriceByTier,
+  calculatePriceForTiers,
   cn,
   formatPackagePrice,
   getPackageWhatsAppMessage,
@@ -38,13 +38,15 @@ import {
   ProjectLanguageSelector,
   type SelectedProjectLanguage,
 } from "@/components/packages/ProjectLanguageSelector";
+import { MultiLanguageSelector } from "@/components/packages/MultiLanguageSelector";
+import type { PricingTierId } from "@/types/store";
 
 export function PackageDetailClient({ slug }: { slug: string }) {
   const { lang, store } = useApp();
   const pkg = store.packages.find((p) => p.slug === slug);
-  const [selectedLang, setSelectedLang] = useState<SelectedProjectLanguage>({
-    mode: "none",
-  });
+  const [selectedLangs, setSelectedLangs] = useState<SelectedProjectLanguage[]>([
+    { mode: "none" },
+  ]);
 
   if (!pkg) {
     return (
@@ -102,12 +104,27 @@ export function PackageDetailClient({ slug }: { slug: string }) {
     .filter((p) => p.groupId === pkg.groupId)
     .sort((a, b) => a.tierOrder - b.tierOrder);
 
-  const isCustomPending = selectedLang.mode === "custom" && Boolean(selectedLang.customText);
-  const isCatalogSelected = selectedLang.mode === "catalog" && Boolean(selectedLang.option);
-  const effectivePrice =
-    isCatalogSelected && selectedLang.option
-      ? calculatePriceByTier(pkg.price, selectedLang.option.tier)
-      : pkg.price;
+  const requiredCount = pkg.includedLanguages && pkg.includedLanguages > 1 ? pkg.includedLanguages : 1;
+  const slots = Array.from(
+    { length: requiredCount },
+    (_, i) => selectedLangs[i] || { mode: "none" as const }
+  );
+  const filledSlots = slots.filter(
+    (s) => (s.mode === "catalog" && Boolean(s.option)) || (s.mode === "custom" && Boolean(s.customText))
+  );
+  const isCustomPending = filledSlots.some((s) => s.mode === "custom");
+  const isAllSelected = filledSlots.length === requiredCount;
+  const catalogTiers = filledSlots
+    .map((s) => (s.mode === "catalog" ? s.option?.tier : undefined))
+    .filter((t): t is PricingTierId => Boolean(t));
+
+  const pricingCalc =
+    !isCustomPending && catalogTiers.length > 0
+      ? calculatePriceForTiers(pkg.price, catalogTiers)
+      : null;
+
+  const isCatalogSelected = !isCustomPending && catalogTiers.length > 0;
+  const effectivePrice = pricingCalc ? pricingCalc.finalPrice : pkg.price;
 
   const displayPkg = {
     ...pkg,
@@ -118,21 +135,34 @@ export function PackageDetailClient({ slug }: { slug: string }) {
   const isLux = Boolean(theme.isLuxury);
 
   const selectedLangLabel =
-    isCatalogSelected && selectedLang.option
-      ? `${selectedLang.option.nameAr} (${selectedLang.option.nameEn})${selectedLang.variant ? ` - ${selectedLang.variant}` : ""}`
-      : isCustomPending
-        ? selectedLang.customText
-        : undefined;
+    filledSlots.length > 0
+      ? filledSlots
+          .map((s) =>
+            s.mode === "catalog" && s.option
+              ? `${s.option.nameAr}${s.variant ? ` (${s.variant})` : ""}`
+              : s.customText || ""
+          )
+          .filter(Boolean)
+          .join(" + ")
+      : undefined;
 
   const orderParams = new URLSearchParams({
     service: pkg.serviceSlug,
     package: pkg.id,
   });
-  if (isCatalogSelected && selectedLang.option) {
-    orderParams.set("langOption", selectedLang.option.id);
-    if (selectedLang.variant) orderParams.set("variant", selectedLang.variant);
-  } else if (isCustomPending && selectedLang.customText) {
-    orderParams.set("customLang", selectedLang.customText);
+  if (requiredCount > 1 && filledSlots.length > 0) {
+    const encoded = filledSlots
+      .map((s) => ({
+        languageId: s.mode === "catalog" ? s.languageId : undefined,
+        variant: s.mode === "catalog" ? s.variant : undefined,
+        customText: s.mode === "custom" ? s.customText : undefined,
+      }));
+    orderParams.set("langMulti", JSON.stringify(encoded));
+  } else if (filledSlots[0]?.mode === "catalog" && filledSlots[0].option) {
+    orderParams.set("langOption", filledSlots[0].option.id);
+    if (filledSlots[0].variant) orderParams.set("variant", filledSlots[0].variant);
+  } else if (filledSlots[0]?.mode === "custom" && filledSlots[0].customText) {
+    orderParams.set("customLang", filledSlots[0].customText);
   }
   const orderHref = `/order?${orderParams.toString()}`;
 
@@ -317,13 +347,21 @@ export function PackageDetailClient({ slug }: { slug: string }) {
                       ? lang === "ar"
                         ? "لغة/لهجة قيد المراجعة"
                         : "Pending language review"
-                      : isCatalogSelected
+                      : isAllSelected
                         ? lang === "ar"
-                          ? "السعر النهائي حسب اللغة المختارة"
-                          : "Final price for selected language"
-                        : lang === "ar"
-                          ? "السعر الأساسي (اختر اللغة لتحديد السعر النهائي)"
-                          : "Base price (select language to calculate final price)"}
+                          ? "السعر النهائي حسب اختيارك"
+                          : "Final price for your selection"
+                        : requiredCount > 1 && filledSlots.length > 0
+                          ? lang === "ar"
+                            ? `اختر ${requiredCount - filledSlots.length} لغة متبقية`
+                            : `Select ${requiredCount - filledSlots.length} more language(s)`
+                          : lang === "ar"
+                            ? requiredCount > 1
+                              ? `السعر الأساسي (اختر ${requiredCount} لغات لتأكيد السعر)`
+                              : "السعر الأساسي (اختر اللغة لتحديد السعر النهائي)"
+                            : requiredCount > 1
+                              ? `Base price (select ${requiredCount} languages)`
+                              : "Base price (select language to calculate final price)"}
                   </p>
                   {isCustomPending ? (
                     <div className="space-y-1">
@@ -336,7 +374,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
                         {lang === "ar" ? "يُحدد بعد المراجعة" : "Confirmed after review"}
                       </p>
                       <p className={cn("text-xs font-semibold", isLux ? "text-amber-200" : "text-slate-600")}>
-                        {selectedLang.customText}
+                        {selectedLangLabel}
                       </p>
                     </div>
                   ) : (
@@ -362,7 +400,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
                       )}
                     </div>
                   )}
-                  {isCatalogSelected && selectedLang.option && (
+                  {isCatalogSelected && selectedLangLabel && (
                     <a
                       href="#project-language-selector"
                       className={cn(
@@ -373,10 +411,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
                       )}
                     >
                       <Globe2 className="h-3.5 w-3.5 shrink-0" />
-                      <span>
-                        {selectedLang.option.nameAr} ({selectedLang.option.nameEn})
-                        {selectedLang.variant ? ` • ${selectedLang.variant}` : ""}
-                      </span>
+                      <span>{selectedLangLabel}</span>
                       <span className="text-[10px] opacity-75">
                         {lang === "ar" ? "تغيير" : "Change"}
                       </span>
@@ -404,9 +439,13 @@ export function PackageDetailClient({ slug }: { slug: string }) {
                           <Globe2 className="h-4 w-4" />
                         </span>
                         <span className="truncate">
-                          {lang === "ar"
-                            ? "اختر لغة أو لهجة المشروع"
-                            : "Choose project language / dialect"}
+                          {requiredCount > 1
+                            ? lang === "ar"
+                              ? `اختر لغات المشروع (${requiredCount})`
+                              : `Choose ${requiredCount} languages`
+                            : lang === "ar"
+                              ? "اختر لغة أو لهجة المشروع"
+                              : "Choose project language / dialect"}
                         </span>
                       </span>
                       <span
@@ -548,16 +587,30 @@ export function PackageDetailClient({ slug }: { slug: string }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 space-y-14">
         {/* 0. Project Language & Dialect Selector */}
         <Reveal>
-          <ProjectLanguageSelector
-            lang={lang}
-            options={store.projectLanguages || []}
-            value={selectedLang}
-            onChange={setSelectedLang}
-            packageId={pkg.id}
-            packageName={pkg.name}
-            serviceSlug={pkg.serviceSlug}
-            accentColor={theme.primary}
-          />
+          {requiredCount > 1 ? (
+            <MultiLanguageSelector
+              lang={lang}
+              options={store.projectLanguages || []}
+              count={requiredCount}
+              values={slots}
+              onChange={(next) => setSelectedLangs(next)}
+              packageId={pkg.id}
+              packageName={pkg.name}
+              serviceSlug={pkg.serviceSlug}
+              accentColor={theme.primary}
+            />
+          ) : (
+            <ProjectLanguageSelector
+              lang={lang}
+              options={store.projectLanguages || []}
+              value={slots[0]}
+              onChange={(next) => setSelectedLangs([next])}
+              packageId={pkg.id}
+              packageName={pkg.name}
+              serviceSlug={pkg.serviceSlug}
+              accentColor={theme.primary}
+            />
+          )}
         </Reveal>
 
         {/* 1. Deliverables Grid */}

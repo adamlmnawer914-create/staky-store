@@ -23,6 +23,26 @@ export function calculatePriceByTier(basePrice: number, tier: PricingTierId): nu
   return Math.round(basePrice * multiplier);
 }
 
+export function getHighestTier(tiers: PricingTierId[]): PricingTierId {
+  if (tiers.includes("tier3")) return "tier3";
+  if (tiers.includes("tier2")) return "tier2";
+  return "tier1";
+}
+
+export function calculatePriceForTiers(basePrice: number, tiers: PricingTierId[]): {
+  tier: PricingTierId;
+  multiplier: number;
+  finalPrice: number;
+} {
+  const tier = getHighestTier(tiers);
+  const multiplier = TIER_MULTIPLIERS[tier] ?? 1;
+  return {
+    tier,
+    multiplier,
+    finalPrice: Math.round(basePrice * multiplier),
+  };
+}
+
 export function formatPackagePrice(
   pkg: Pick<PackageItem, "price" | "isStartingFrom" | "isMonthly">,
   lang: Lang = "ar"
