@@ -297,8 +297,8 @@ export function OrderFormClient() {
           </h1>
           <p className="mt-3 text-base text-staky-slate leading-relaxed">
             {lang === "ar"
-              ? "شكراً لتواصلك مع STAKY STORE. سيقوم فريقنا بمراجعة تفاصيل مشروعك والتواصل معك قريباً قبل الاتفاق والدفع."
-              : "Thank you for choosing STAKY STORE. Our team will review your project brief and reach out shortly before finalizing scope and payment."}
+              ? "شكراً لتواصلك مع STAKY STORE. ستتم مراجعة تفاصيل مشروعك والتواصل معك قريباً قبل الاتفاق والدفع."
+              : "Thank you for choosing STAKY STORE. Your project brief will be reviewed and we will reach out shortly before finalizing scope and payment."}
           </p>
 
           <div className="mt-8 rounded-3xl bg-slate-50 p-6 text-start space-y-2.5 ring-1 ring-slate-200/70">
@@ -671,8 +671,8 @@ export function OrderFormClient() {
               </p>
               <p>
                 {lang === "ar"
-                  ? "يتم حفظ طلبك ومراجعته من فريقنا أولاً، ثم نتفق معك على كل التفاصيل قبل الدفع."
-                  : "Your request is saved securely and reviewed by our team before any agreement or payment."}
+                  ? "يتم حفظ طلبك ومراجعته أولاً، ثم نتفق معك على كل التفاصيل قبل الدفع."
+                  : "Your request is saved securely and reviewed before any agreement or payment."}
               </p>
             </div>
           </div>

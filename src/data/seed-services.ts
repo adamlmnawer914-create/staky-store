@@ -1102,7 +1102,7 @@ export const SEED_SERVICES: Service[] = [
     idealFor: [
       { ar: "المتاجر الإلكترونية الراغبة في زيادة الطلبات شهرياً.", en: "E-commerce stores scaling monthly order volume." },
       { ar: "الشركات المحلية ومقدمو الخدمات (عيادات، عقارات، تدريب).", en: "Local businesses, clinics, real estate, and academies." },
-      { ar: "العلامات التي تريد فريق تسويق رقمي متكاملاً بتكلفة مرنة.", en: "Brands seeking a flexible, full-stack growth partner." },
+      { ar: "العلامات التي تريد شريك تسويق رقمي متكاملاً بتكلفة مرنة.", en: "Brands seeking a flexible, full-stack growth partner." },
     ],
     practicalExamples: [
       { ar: "إطلاق حملات Meta & TikTok لمتجر إلكتروني مع اختبار عدة إعلانات.", en: "Meta & TikTok scaling campaigns with ongoing creative testing." },

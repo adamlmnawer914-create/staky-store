@@ -185,7 +185,7 @@ export const SEED_FAQS: FAQItem[] = [
   },
   {
     id: "faq-6",
-    question: { ar: "كيف أتواصل مباشرة مع فريق STAKY STORE؟", en: "How can I reach the STAKY STORE team directly?" },
+    question: { ar: "كيف أتواصل مباشرة مع STAKY STORE؟", en: "How can I reach STAKY STORE directly?" },
     answer: {
       ar: "يمكنك إرسال طلب مشروع من داخل أي صفحة باقة، أو التواصل معنا فوراً عبر WhatsApp على الرقم الرسمي +212 658-230-526 مع تضمين اسم الخدمة والباقة تلقائياً.",
       en: "Submit a project request from any package page, or reach us directly on WhatsApp at +212 658-230-526 with your chosen service and package pre-filled.",

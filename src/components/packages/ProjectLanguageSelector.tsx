@@ -634,7 +634,7 @@ export function ProjectLanguageSelector({
                 <p className="text-xs text-amber-900 leading-relaxed font-semibold">
                   {lang === "ar"
                     ? "اكتب اسم اللغة أو اللهجة المطلوبة وسنراجعها ونحدد لك السعر المناسب قبل البدء (لا يظهر سعر تلقائي قبل موافقة الإدارة)."
-                    : "Type your preferred language or dialect. Our team will review it and confirm pricing before we start."}
+                    : "Type your preferred language or dialect. It will be reviewed and pricing will be confirmed before we start."}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <input

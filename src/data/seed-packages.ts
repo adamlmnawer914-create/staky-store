@@ -280,13 +280,13 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
     bestFor: ["الشركات العالمية، الإطلاقات الكبرى، والمنصات المبتكرة.", "Global launches, flagship brands & ambitious custom builds."],
     features: [
       ["معمارية وتجربة حصرية مصممة من الصفر", "100% custom architecture & flagship UI"],
-      ["فريق متخصص (مصمم UI/UX + مطورون + AI + حركة)", "Dedicated multidisciplinary squad"],
+      ["تنفيذ متكامل يشمل التصميم والتطوير والذكاء الاصطناعي والحركة", "End-to-end execution across design, development, AI & motion"],
       ["تكامل كامل مع جميع أنظمة الشركة", "Full enterprise systems integration"],
       ["دعم ومرافقة استراتيجية طويلة المدى", "Long-term strategic support & SLA"],
     ],
     limits: [["يعتمد على نطاق المشروع النهائي", "Defined by final custom scope"]],
     notIncluded: [["المصاريف السحابية والتراخيص الخارجية", "External cloud & SaaS licenses"]],
-    addons: [{ ar: "فريق تطوير مخصص شهرياً", en: "Dedicated monthly dev retainer", price: 15000 }],
+    addons: [{ ar: "دعم وتطوير شهري مستمر", en: "Dedicated monthly dev retainer", price: 15000 }],
   },
 ]);
 
@@ -477,11 +477,11 @@ const ecommercePackages = buildPackages("srv-web", "web-design-development", "gr
       ["تصميم ومعمارية موزعة عالية التوافر", "Distributed high-availability architecture"],
       ["تعدد الدول، اللغات، العملات، والضرائب", "Multi-region, currency, tax & language"],
       ["تكاملات ERP/WMS/CRM عميقة وأتمتة شاملة", "Deep ERP/WMS/CRM orchestration"],
-      ["فريق هندسة وتصميم مخصص للمشروع", "Dedicated design & engineering squad"],
+      ["تنفيذ مخصص وشامل للتصميم والهندسة البرمجية للمشروع", "Dedicated end-to-end design & engineering execution"],
     ],
     limits: [["حسب نطاق المشروع النهائي", "Defined by final scope"]],
     notIncluded: [["تكاليف البنية التحتية والتراخيص الخارجية", "External cloud & SaaS fees"]],
-    addons: [{ ar: "فريق دعم وتطوير شهري", en: "Dedicated SLA engineering retainer", price: 18000 }],
+    addons: [{ ar: "دعم وتطوير تقني شهري", en: "Dedicated SLA engineering retainer", price: 18000 }],
   },
   {
     name: "Store Custom",
@@ -673,11 +673,11 @@ const mobilePackages = buildPackages("srv-mobile", "mobile-app-development", "gr
       ["معمارية Microservices موزعة", "Distributed microservices backend"],
       ["تطبيقات Native أو هجينة محسّنة بأقصى أداء", "Peak-performance native/hybrid clients"],
       ["أنظمة مراقبة فورية (Observability) وتنبيهات", "24/7 observability & alerting setup"],
-      ["فريق هندسة وضمان جودة مخصص", "Dedicated engineering & QA squad"],
+      ["مراجعة تقنية واختبارات شاملة للجودة والأداء قبل التسليم", "Comprehensive technical review, quality & performance testing before delivery"],
     ],
     limits: [["ابتداءً من — يعتمد على النطاق", "Starting from — scoped to contract"]],
     notIncluded: [["البنية التحتية الخارجية", "External infrastructure costs"]],
-    addons: [{ ar: "فريق تطوير دائم", en: "Dedicated ongoing squad", price: 25000 }],
+    addons: [{ ar: "صيانة وتطوير شهري مستمر", en: "Ongoing monthly development & maintenance", price: 25000 }],
   },
   {
     name: "App Infinity",
@@ -908,7 +908,7 @@ const aiPackages = buildPackages("srv-ai", "ai-automation", "grp-ai", true, [
     ],
     limits: [["ابتداءً من — يعتمد على حجم البيانات والربط", "Starting from — scoped by complexity"]],
     notIncluded: [["مصاريف السيرفرات السحابية", "Cloud compute bills"]],
-    addons: [{ ar: "فريق AI وصيانة شهري", en: "Monthly AI ops retainer", price: 12000 }],
+    addons: [{ ar: "صيانة وتطوير AI شهري", en: "Monthly AI ops retainer", price: 12000 }],
   },
 ]);
 
@@ -1293,7 +1293,7 @@ const marketingPackages = buildPackages("srv-marketing", "digital-marketing", "g
     monthly: true,
     delivery: ["باقة شهرية متجددة", "Monthly recurring"],
     revisions: ["تقارير نصف شهرية", "Bi-weekly reporting"],
-    tagline: ["فريق تسويق رقمي متكامل لرفع المبيعات وبناء علامة قوية شهرياً.", "Full growth squad driving sales, brand authority, and organic reach."],
+    tagline: ["خدمة تسويق رقمي متكاملة لرفع المبيعات وبناء علامة قوية شهرياً.", "Full growth management driving sales, brand authority, and organic reach."],
     bestFor: ["العلامات النشطة ذات الميزانية الإعلانية المتوسطة.", "Active brands scaling paid acquisition."],
     features: [
       ["إدارة حملات Meta + TikTok + Google Ads", "Meta, TikTok & Google Ads management"],
@@ -1330,11 +1330,11 @@ const marketingPackages = buildPackages("srv-marketing", "digital-marketing", "g
     plus: true,
     monthly: true,
     delivery: ["باقة شهرية مخصصة", "Custom monthly retainer"],
-    revisions: ["فريق مخصص", "Dedicated growth team"],
+    revisions: ["مرافقة مباشرة ومستمرة", "Direct ongoing management"],
     tagline: ["شريك نمو استراتيجي متكامل لإدارة ميزانيات كبيرة وأسواق متعددة.", "Strategic growth partnership managing multi-market expansion & scale."],
     bestFor: ["المؤسسات الكبرى والعلامات متعددة الدول.", "Enterprises and multi-region brands."],
     features: [
-      ["فريق مخصص (استراتيجي + مشتري إعلانات + مصمم + محتوى)", "Dedicated multi-specialist squad"],
+      ["إدارة متكاملة تشمل الاستراتيجية والإعلانات والتصميم والمحتوى", "Integrated management across strategy, ads, design & content"],
       ["إدارة متعددة الأسواق واللغات", "Multi-market & multilingual campaigns"],
       ["SEO تقني متكامل + أتمتة CRM وتتبع متقدم", "Technical SEO, CAPI & CRM automation"],
       ["تقارير تنفيذية واجتماعات قيادة دورية", "Executive briefings & quarterly roadmap"],

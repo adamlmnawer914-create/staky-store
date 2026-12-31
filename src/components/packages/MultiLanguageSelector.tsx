@@ -207,7 +207,7 @@ export function MultiLanguageSelector({
           <Info className="h-4 w-4 shrink-0 mt-0.5 text-blue-600" />
           <span>
             {lang === "ar"
-              ? "تشمل هذه الباقة لغتين فقط. يمكن إضافة لغة ثالثة لاحقاً كإضافة مستقلة بعد مراجعة السعر مع فريقنا."
+              ? "تشمل هذه الباقة لغتين فقط. يمكن إضافة لغة ثالثة لاحقاً كإضافة مستقلة بعد مراجعة السعر مع STAKY STORE."
               : "This package includes 2 languages only. A third language can be added later as a separate add-on upon request."}
           </span>
         </div>
