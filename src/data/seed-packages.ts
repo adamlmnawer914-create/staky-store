@@ -202,6 +202,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
   {
     name: "Landing Premium",
     price: 7500,
+    visible: false,
     includedLanguages: 3,
     delivery: ["10 - 14 يوماً", "10 - 14 days"],
     revisions: ["مراجعات مرنة", "Flexible revisions"],
@@ -221,6 +222,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
   {
     name: "Landing Elite",
     price: 12000,
+    visible: false,
     delivery: ["2 - 3 أسابيع", "2 - 3 weeks"],
     revisions: ["شامل طوال المشروع", "Included through project"],
     tagline: ["منصة تسويقية فائقة مع صفحات هبوط متعددة وبنية تقنية للمنافسة العالمية.", "Elite marketing platform with multi-landing architecture and enterprise polish."],
@@ -239,6 +241,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
   {
     name: "Landing Enterprise",
     price: 20000,
+    visible: false,
     delivery: ["3 - 4 أسابيع", "3 - 4 weeks"],
     revisions: ["مراجعات كاملة", "Full revision coverage"],
     tagline: ["منصة هبوط وموقع تعريفي مؤسساتي متعدد الأسواق واللغات.", "Enterprise-grade web platform built for multi-market growth."],
@@ -257,6 +260,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
   {
     name: "Landing Ultimate",
     price: 35000,
+    visible: false,
     delivery: ["4 - 6 أسابيع", "4 - 6 weeks"],
     revisions: ["مراجعات كاملة", "Full revision coverage"],
     tagline: ["منظومة رقمية متقدمة تجمع التصميم السينمائي 3D والموشن جرافيك والتكاملات التقنية المتقدمة", "Advanced digital ecosystem blending cinematic 3D design, motion graphics & technical integrations."],
@@ -274,6 +278,7 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
   {
     name: "Landing Infinity",
     price: 50000,
+    visible: false,
     plus: true,
     delivery: ["يُحدد حسب النطاق", "Scoped by project"],
     revisions: ["غير محدود خلال التنفيذ", "Unlimited during execution"],
@@ -416,6 +421,7 @@ const ecommercePackages = buildPackages("srv-web", "web-design-development", "gr
   {
     name: "Store Premium",
     price: 18000,
+    visible: false,
     delivery: ["3 - 4 أسابيع", "3 - 4 weeks"],
     revisions: ["مراجعات مرنة", "Flexible revisions"],
     tagline: ["منصة تجارة إلكترونية متقدمة لإدارة الطلبات ولوحات تحكم مالية.", "Advanced commerce platform with order management and financial KPIs."],
@@ -434,6 +440,7 @@ const ecommercePackages = buildPackages("srv-web", "web-design-development", "gr
   {
     name: "Store Enterprise",
     price: 25000,
+    visible: false,
     delivery: ["4 - 6 أسابيع", "4 - 6 weeks"],
     revisions: ["مراجعات كاملة", "Full revision coverage"],
     tagline: ["منظومة تجارة إلكترونية مؤسساتية تدعم الجملة والتجزئة والفروع.", "Enterprise commerce architecture supporting B2B, B2C, and branches."],
@@ -452,6 +459,7 @@ const ecommercePackages = buildPackages("srv-web", "web-design-development", "gr
   {
     name: "Store Ultimate",
     price: 40000,
+    visible: false,
     delivery: ["6 - 8 أسابيع", "6 - 8 weeks"],
     revisions: ["مراجعات كاملة", "Full revision coverage"],
     tagline: ["متجر/منصة متكاملة بقدرات Marketplace وتكاملات تقنية متقدمة.", "Full-scale commerce platform with marketplace capabilities and advanced technical integrations."],
@@ -469,6 +477,7 @@ const ecommercePackages = buildPackages("srv-web", "web-design-development", "gr
   {
     name: "Store Infinity",
     price: 60000,
+    visible: false,
     plus: true,
     delivery: ["يُحدد حسب النطاق", "Scoped by project"],
     revisions: ["غير محدود خلال التنفيذ", "Unlimited during execution"],
@@ -487,6 +496,7 @@ const ecommercePackages = buildPackages("srv-web", "web-design-development", "gr
   {
     name: "Store Custom",
     price: 100000,
+    visible: false,
     plus: true,
     delivery: ["يُحدد بعقد المشروع", "Defined in contract"],
     revisions: ["مخصص بالكامل", "Fully custom"],
@@ -612,6 +622,7 @@ const mobilePackages = buildPackages("srv-mobile", "mobile-app-development", "gr
   {
     name: "App Signature",
     price: 45000,
+    visible: false,
     delivery: ["10 - 12 أسبوعاً", "10 - 12 weeks"],
     revisions: ["مراجعات مرنة", "Flexible revisions"],
     tagline: ["منظومة تطبيقات فاخرة تجمع تجربة UI/UX مذهلة بأداء مؤسساتي.", "Signature mobile ecosystem delivering world-class UX and reliability."],
@@ -635,6 +646,7 @@ const mobilePackages = buildPackages("srv-mobile", "mobile-app-development", "gr
   {
     name: "App Enterprise",
     price: 65000,
+    visible: false,
     plus: true,
     delivery: ["12 - 16 أسبوعاً", "12 - 16 weeks"],
     revisions: ["كامل طوال التنفيذ", "Full coverage"],
@@ -653,6 +665,7 @@ const mobilePackages = buildPackages("srv-mobile", "mobile-app-development", "gr
   {
     name: "App Ultimate",
     price: 95000,
+    visible: false,
     plus: true,
     delivery: ["4 - 5 أشهر", "4 - 5 months"],
     revisions: ["مخصص بالكامل", "Fully custom"],
@@ -680,6 +693,7 @@ const mobilePackages = buildPackages("srv-mobile", "mobile-app-development", "gr
   {
     name: "App Supreme",
     price: 120000,
+    visible: false,
     plus: true,
     delivery: ["5 - 6 أشهر", "5 - 6 months"],
     revisions: ["مخصص بالكامل", "Fully custom"],
@@ -698,6 +712,7 @@ const mobilePackages = buildPackages("srv-mobile", "mobile-app-development", "gr
   {
     name: "App Infinity",
     price: 150000,
+    visible: false,
     plus: true,
     delivery: ["يُحدد بعقد المشروع", "Contractually scoped"],
     revisions: ["غير محدود خلال العقد", "Unlimited during contract"],
