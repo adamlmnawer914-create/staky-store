@@ -21,6 +21,8 @@ import {
   Layers,
   Target,
   Zap,
+  Globe2,
+  ChevronDown,
 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
@@ -363,27 +365,60 @@ export function PackageDetailClient({ slug }: { slug: string }) {
                     </div>
                   )}
                   {isCatalogSelected && selectedLang.option && (
-                    <p
+                    <a
+                      href="#project-language-selector"
                       className={cn(
-                        "mt-2 text-xs font-bold",
-                        isLux ? "text-amber-200" : "text-violet-700"
+                        "mt-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition",
+                        isLux
+                          ? "bg-white/15 text-amber-200 ring-1 ring-amber-300/40 hover:bg-white/25"
+                          : "bg-white text-violet-700 ring-1 ring-violet-200/90 shadow-sm hover:bg-violet-50"
                       )}
                     >
-                      {selectedLang.option.nameAr} ({selectedLang.option.nameEn})
-                      {selectedLang.variant ? ` • ${selectedLang.variant}` : ""}
-                    </p>
+                      <Globe2 className="h-3.5 w-3.5 shrink-0" />
+                      <span>
+                        {selectedLang.option.nameAr} ({selectedLang.option.nameEn})
+                        {selectedLang.variant ? ` • ${selectedLang.variant}` : ""}
+                      </span>
+                      <span className="text-[10px] opacity-75">
+                        {lang === "ar" ? "تغيير" : "Change"}
+                      </span>
+                    </a>
                   )}
                   {!isCatalogSelected && !isCustomPending && (
                     <a
                       href="#project-language-selector"
                       className={cn(
-                        "mt-2 inline-block text-xs font-extrabold underline underline-offset-4",
-                        isLux ? "text-amber-200" : "text-violet-700"
+                        "group mt-3.5 w-full inline-flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold transition-all",
+                        isLux
+                          ? "bg-white/12 text-white ring-1 ring-amber-300/45 hover:bg-white/20"
+                          : "bg-white/95 text-staky-ink ring-1 ring-violet-200 shadow-sm hover:ring-violet-400 hover:shadow-md"
                       )}
                     >
-                      {lang === "ar"
-                        ? "اختر لغة أو لهجة المشروع بالأسفل ←"
-                        : "Select project language/dialect below →"}
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={cn(
+                            "flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-white shadow-sm",
+                            isLux
+                              ? "bg-amber-400/90 text-slate-900"
+                              : "bg-gradient-to-br from-violet-600 to-blue-600"
+                          )}
+                        >
+                          <Globe2 className="h-4 w-4" />
+                        </span>
+                        <span className="truncate">
+                          {lang === "ar"
+                            ? "اختر لغة أو لهجة المشروع"
+                            : "Choose project language / dialect"}
+                        </span>
+                      </span>
+                      <span
+                        className={cn(
+                          "flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-transform group-hover:translate-y-0.5",
+                          isLux ? "bg-white/15 text-amber-200" : "bg-violet-50 text-violet-600"
+                        )}
+                      >
+                        <ChevronDown className="h-4 w-4" />
+                      </span>
                     </a>
                   )}
                   <div
