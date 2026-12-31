@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import {
   Check,
   X,
-  Plus,
   Clock,
   RefreshCw,
   ArrowUpLeft,
@@ -31,7 +30,6 @@ import {
   buildWhatsAppUrl,
   calculatePriceByTier,
   cn,
-  formatNumber,
   formatPackagePrice,
   getPackageWhatsAppMessage,
 } from "@/lib/utils";
@@ -662,50 +660,6 @@ export function PackageDetailClient({ slug }: { slug: string }) {
             </div>
           </section>
         </Reveal>
-
-        {/* 3. Optional Paid Add-ons */}
-        {pkg.addons.length > 0 && (
-          <Reveal>
-            <section className="rounded-[2rem] bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
-              <div className="mb-6">
-                <h2 className="text-xl sm:text-2xl font-black text-staky-ink">
-                  {lang === "ar" ? "إضافات مدفوعة لتعزيز الباقة" : "Optional Paid Add-ons"}
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  {lang === "ar"
-                    ? "يمكنك ذكر أي إضافة ترغب بها داخل وصف مشروعك عند الطلب."
-                    : "Mention any add-on you want in your project brief when ordering."}
-                </p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {pkg.addons.map((addon, i) => (
-                  <div
-                    key={i}
-                    style={{ borderColor: theme.border, background: theme.cardBg }}
-                    className="flex items-center justify-between gap-3 rounded-2xl p-4 border shadow-sm"
-                  >
-                    <span className="flex items-center gap-2.5 text-sm font-extrabold text-slate-900">
-                      <span
-                        style={{ background: theme.buttonGradient }}
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-white"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </span>
-                      <span>{addon.name[lang]}</span>
-                    </span>
-                    <span
-                      style={{ color: theme.text }}
-                      className="text-xs font-black bg-white px-3 py-1 rounded-full border border-slate-200 shrink-0"
-                      dir="ltr"
-                    >
-                      +{formatNumber(addon.price)} DH
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </Reveal>
-        )}
 
         {/* 4. Parent Service Mini Workflow Strip */}
         {service && service.processSteps.length > 0 && (
