@@ -15,6 +15,19 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoverOpenedAtRef = useRef<number>(0);
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => clearCloseTimer();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -101,24 +114,44 @@ export function Header() {
             {lang === "ar" ? "الرئيسية" : "Home"}
           </Link>
 
-          {/* Services Dropdown — pointerType==="mouse" prevents double-trigger on touch/hybrid devices */}
+          {/* Services Dropdown — centered in both RTL/LTR with hover grace bridge & touch-safe click */}
           <div
             ref={dropdownRef}
             className="relative"
             onPointerEnter={(e) => {
-              if (e.pointerType === "mouse") setServicesOpen(true);
+              if (e.pointerType === "mouse") {
+                clearCloseTimer();
+                if (!servicesOpen) {
+                  hoverOpenedAtRef.current = Date.now();
+                  setServicesOpen(true);
+                }
+              }
             }}
             onPointerLeave={(e) => {
-              if (e.pointerType === "mouse") setServicesOpen(false);
+              if (e.pointerType === "mouse") {
+                clearCloseTimer();
+                closeTimerRef.current = setTimeout(() => {
+                  setServicesOpen(false);
+                }, 160);
+              }
             }}
           >
             <button
               type="button"
               aria-expanded={servicesOpen}
-              onClick={() => setServicesOpen((v) => !v)}
+              aria-haspopup="menu"
+              onClick={() => {
+                clearCloseTimer();
+                // If mouse hover just opened the menu moments ago, keep it open on click instead of closing it
+                if (servicesOpen && Date.now() - hoverOpenedAtRef.current < 450) {
+                  hoverOpenedAtRef.current = 0;
+                  return;
+                }
+                setServicesOpen((v) => !v);
+              }}
               className={cn(
                 "flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors",
-                pathname.startsWith("/services")
+                pathname.startsWith("/services") || servicesOpen
                   ? "bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow-sm"
                   : "text-staky-slate hover:text-staky-ink hover:bg-slate-100/80"
               )}
@@ -128,8 +161,11 @@ export function Header() {
             </button>
 
             {servicesOpen && (
-              <div className="absolute top-full start-1/2 -translate-x-1/2 pt-3 w-[560px]">
-                <div className="glass-card-strong rounded-3xl p-4 grid grid-cols-2 gap-2 shadow-xl">
+              <div
+                onPointerEnter={clearCloseTimer}
+                className="absolute top-full left-1/2 -translate-x-1/2 z-50 pt-2.5 w-[560px] max-w-[calc(100vw-2rem)]"
+              >
+                <div className="rounded-3xl bg-white/98 backdrop-blur-xl border border-slate-200/90 p-4 grid grid-cols-2 gap-2 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.18)]">
                   {store.services.map((srv) => (
                     <Link
                       key={srv.id}
