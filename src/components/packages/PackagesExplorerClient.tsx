@@ -196,12 +196,16 @@ export function PackagesExplorerClient() {
         </div>
       ) : shouldGroupByService ? (
         <div className="space-y-16">
-          {store.services.filter((srv) => !srv.isComingSoon).map((srv) => {
+          {store.services.filter((srv) => !srv.isComingSoon).map((srv, sIdx) => {
             const srvPackages = filtered.filter((p) => p.serviceId === srv.id);
             if (srvPackages.length === 0) return null;
 
             return (
-              <section key={srv.id} id={`service-${srv.slug}`} className="scroll-mt-24">
+              <section
+                key={srv.id}
+                id={`service-${srv.slug}`}
+                className={cn("scroll-mt-24", sIdx > 0 && "cv-section")}
+              >
                 {/* Stylish Service Section Divider */}
                 <div className="relative mb-8">
                   <div className="glass-card-strong rounded-3xl p-5 sm:p-6 overflow-hidden">

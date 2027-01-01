@@ -2,19 +2,36 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
 import { ChevronDown } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { SectionHeader } from "@/components/ui/MotionPrimitives";
 import { cn } from "@/lib/utils";
-import { WebDevShowcase } from "@/components/services/WebDevShowcase";
-import { MobileAppShowcase } from "@/components/services/MobileAppShowcase";
-import { SoftwareShowcase } from "@/components/services/SoftwareShowcase";
-import { AiAutomationShowcase } from "@/components/services/AiAutomationShowcase";
-import { BrandingShowcase } from "@/components/services/BrandingShowcase";
-import { UiUxShowcase } from "@/components/services/UiUxShowcase";
-import { MotionShowcase } from "@/components/services/MotionShowcase";
-import { MarketingShowcase } from "@/components/services/MarketingShowcase";
+
+const WebDevShowcase = dynamic(() =>
+  import("@/components/services/WebDevShowcase").then((m) => m.WebDevShowcase)
+);
+const MobileAppShowcase = dynamic(() =>
+  import("@/components/services/MobileAppShowcase").then((m) => m.MobileAppShowcase)
+);
+const SoftwareShowcase = dynamic(() =>
+  import("@/components/services/SoftwareShowcase").then((m) => m.SoftwareShowcase)
+);
+const AiAutomationShowcase = dynamic(() =>
+  import("@/components/services/AiAutomationShowcase").then((m) => m.AiAutomationShowcase)
+);
+const BrandingShowcase = dynamic(() =>
+  import("@/components/services/BrandingShowcase").then((m) => m.BrandingShowcase)
+);
+const UiUxShowcase = dynamic(() =>
+  import("@/components/services/UiUxShowcase").then((m) => m.UiUxShowcase)
+);
+const MotionShowcase = dynamic(() =>
+  import("@/components/services/MotionShowcase").then((m) => m.MotionShowcase)
+);
+const MarketingShowcase = dynamic(() =>
+  import("@/components/services/MarketingShowcase").then((m) => m.MarketingShowcase)
+);
 
 export function ServiceDetailClient({ slug }: { slug: string }) {
   const { lang, store } = useApp();
@@ -90,25 +107,16 @@ export function ServiceDetailClient({ slug }: { slug: string }) {
                     </span>
                     <ChevronDown
                       className={cn(
-                        "h-5 w-5 shrink-0 text-violet-600 transition-transform",
+                        "h-5 w-5 shrink-0 text-violet-600 transition-transform duration-150",
                         isOpen && "rotate-180"
                       )}
                     />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="px-6 pb-5 pt-2 text-sm text-staky-slate leading-relaxed border-t border-slate-100">
-                          {faq.answer[lang]}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {isOpen && (
+                    <p className="px-6 pb-5 pt-2 text-sm text-staky-slate leading-relaxed border-t border-slate-100">
+                      {faq.answer[lang]}
+                    </p>
+                  )}
                 </div>
               );
             })}

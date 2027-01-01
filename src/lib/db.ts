@@ -1,4 +1,5 @@
 import fs from "fs";
+import os from "os";
 import path from "path";
 import type {
   StoreData,
@@ -18,9 +19,13 @@ import { SEED_PROJECT_LANGUAGES } from "@/data/seed-languages";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
+const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
+const TMP_UPLOADS_DIR = path.join(os.tmpdir(), "staky-store-uploads");
 
-// In-memory fallback for read-only serverless environments (e.g., Vercel without external DB yet)
+// In-memory cache with mtime tracking for O(1) reads & serverless fallback
 let memoryCache: StoreData | null = null;
+let lastStoreMtimeMs = -1;
+const memoryFiles = new Map<string, { buffer: Buffer; mimeType: string }>();
 
 export function buildInitialStore(): StoreData {
   return {
@@ -39,11 +44,27 @@ export function buildInitialStore(): StoreData {
 export function readStore(): StoreData {
   try {
     if (fs.existsSync(STORE_PATH)) {
+      const stat = fs.statSync(STORE_PATH);
+      if (memoryCache && stat.mtimeMs === lastStoreMtimeMs) {
+        return memoryCache;
+      }
       const raw = fs.readFileSync(STORE_PATH, "utf8");
       const parsed = JSON.parse(raw) as StoreData;
       if (parsed && Array.isArray(parsed.services) && Array.isArray(parsed.packages)) {
+        const seedMap = new Map(SEED_PACKAGES.map((p) => [p.id, p]));
+        const syncedPackages = parsed.packages.map((p) => {
+          const seed = seedMap.get(p.id);
+          if (!seed || !seed.standaloneOrderUrl) return p;
+          return {
+            ...p,
+            standaloneOrderUrl: seed.standaloneOrderUrl,
+            standaloneOrderPending: seed.standaloneOrderPending,
+            orderCtaLabel: p.orderCtaLabel || seed.orderCtaLabel,
+          };
+        });
         const hydrated: StoreData = {
           ...parsed,
+          packages: syncedPackages,
           projectLanguages:
             Array.isArray(parsed.projectLanguages) && parsed.projectLanguages.length > 0
               ? parsed.projectLanguages
@@ -53,6 +74,7 @@ export function readStore(): StoreData {
             : [],
         };
         memoryCache = hydrated;
+        lastStoreMtimeMs = stat.mtimeMs;
         return hydrated;
       }
     }
@@ -71,6 +93,7 @@ export function readStore(): StoreData {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
     fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2), "utf8");
+    lastStoreMtimeMs = fs.statSync(STORE_PATH).mtimeMs;
   } catch {
     // Read-only filesystem (e.g., Vercel serverless): keep in memory
   }
@@ -90,10 +113,88 @@ export function writeStore(nextData: StoreData): StoreData {
     const tmpPath = `${STORE_PATH}.tmp`;
     fs.writeFileSync(tmpPath, JSON.stringify(stamped, null, 2), "utf8");
     fs.renameSync(tmpPath, STORE_PATH);
+    lastStoreMtimeMs = fs.statSync(STORE_PATH).mtimeMs;
   } catch {
     // Ignore write errors on read-only serverless filesystems; memoryCache stays fresh
   }
   return stamped;
+}
+
+export function sanitizeUploadSegment(input: string): string {
+  return input.replace(/[^a-zA-Z0-9._-]/g, "_").replace(/\.{2,}/g, "_").slice(0, 120) || "file";
+}
+
+export function saveOrderUploadedFile(
+  reference: string,
+  fileName: string,
+  buffer: Buffer,
+  mimeType: string
+): { safeFileName: string; url: string } {
+  const safeRef = sanitizeUploadSegment(reference);
+  const safeFileName = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}-${sanitizeUploadSegment(fileName)}`;
+  const key = `${safeRef}/${safeFileName}`;
+
+  let persistedOnDisk = false;
+  for (const baseDir of [UPLOADS_DIR, TMP_UPLOADS_DIR]) {
+    try {
+      const targetDir = path.join(baseDir, safeRef);
+      fs.mkdirSync(targetDir, { recursive: true });
+      fs.writeFileSync(path.join(targetDir, safeFileName), buffer);
+      persistedOnDisk = true;
+      break;
+    } catch {
+      // Try next writable directory
+    }
+  }
+
+  // Always mirror in memory so serverless warm reads succeed even if /tmp rotates
+  memoryFiles.set(key, { buffer, mimeType });
+
+  if (!persistedOnDisk && !memoryFiles.has(key)) {
+    throw new Error("Failed to persist uploaded file");
+  }
+
+  return {
+    safeFileName,
+    url: `/api/uploads/${encodeURIComponent(safeRef)}/${encodeURIComponent(safeFileName)}`,
+  };
+}
+
+export function readOrderUploadedFile(
+  reference: string,
+  fileName: string
+): { buffer: Buffer; mimeType: string } | null {
+  const safeRef = sanitizeUploadSegment(reference);
+  const safeName = sanitizeUploadSegment(fileName);
+  if (safeRef !== reference || safeName !== fileName) return null;
+
+  const key = `${safeRef}/${safeName}`;
+  const mem = memoryFiles.get(key);
+  if (mem) return mem;
+
+  const ext = path.extname(safeName).toLowerCase();
+  const mimeMap: Record<string, string> = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".svg": "image/svg+xml",
+    ".pdf": "application/pdf",
+  };
+  const mimeType = mimeMap[ext] || "application/octet-stream";
+
+  for (const baseDir of [UPLOADS_DIR, TMP_UPLOADS_DIR]) {
+    try {
+      const fullPath = path.join(baseDir, safeRef, safeName);
+      if (fs.existsSync(fullPath)) {
+        const buffer = fs.readFileSync(fullPath);
+        return { buffer, mimeType };
+      }
+    } catch {
+      // Continue
+    }
+  }
+  return null;
 }
 
 export function getPublicStoreData() {

@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
 import { Check, ArrowUpLeft, Sparkles, Clock, ExternalLink, Crown } from "lucide-react";
 import type { PackageItem } from "@/types/store";
@@ -7,7 +8,7 @@ import { useApp } from "@/components/providers/AppProvider";
 import { formatPackagePrice, cn } from "@/lib/utils";
 import { getPackageTheme } from "@/lib/package-themes";
 
-export function PackageCard({
+export const PackageCard = React.memo(function PackageCard({
   pkg,
   serviceName,
 }: {
@@ -28,7 +29,7 @@ export function PackageCard({
         boxShadow: theme.shadow,
       }}
       className={cn(
-        "group relative flex h-full flex-col rounded-3xl p-5 sm:p-6 border-2 transition-transform duration-200 hover:-translate-y-1.5 overflow-hidden",
+        "group relative flex h-full flex-col rounded-3xl p-5 sm:p-6 border-2 transition-transform duration-150 md:hover:-translate-y-1 active:scale-[0.99] overflow-hidden",
         isLux && "ring-1 ring-amber-400/50"
       )}
     >
@@ -166,13 +167,23 @@ export function PackageCard({
           <ArrowUpLeft className="h-4 w-4" />
         </Link>
         <Link
-          href={`/order?service=${pkg.serviceSlug}&package=${pkg.id}`}
+          href={
+            pkg.standaloneOrderUrl
+              ? pkg.standaloneOrderUrl
+              : pkg.standaloneOrderPending
+                ? `/packages/${pkg.slug}#package-order-vault`
+                : `/order?service=${pkg.serviceSlug}&package=${pkg.id}`
+          }
           style={{ borderColor: theme.border, color: isLux ? "#0F172A" : theme.text }}
           className="inline-flex items-center justify-center rounded-2xl bg-white/95 px-4 py-2.5 text-xs font-extrabold border hover:bg-white transition"
         >
-          {lang === "ar" ? "اطلب هذه الباقة مباشرة" : "Order Directly"}
+          {pkg.orderCtaLabel
+            ? pkg.orderCtaLabel[lang]
+            : lang === "ar"
+              ? "اطلب هذه الباقة مباشرة"
+              : "Order Directly"}
         </Link>
       </div>
     </div>
   );
-}
+});

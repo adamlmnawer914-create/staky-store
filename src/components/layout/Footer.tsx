@@ -27,9 +27,13 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <div className="inline-flex items-center rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-100">
               <img
-                src="/images/staky-logo-horizontal.jpg"
+                src="/images/staky-logo-horizontal.webp"
                 alt="STAKY — Make Ideas Move."
-                className="h-11 w-auto object-contain"
+                width={178}
+                height={100}
+                loading="lazy"
+                decoding="async"
+                className="h-11 w-[78px] object-contain"
               />
             </div>
             <p className="text-sm text-staky-slate leading-relaxed max-w-sm">

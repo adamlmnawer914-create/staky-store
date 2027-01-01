@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { Globe, Smartphone, Sparkles, Palette, Layers, TrendingUp } from "lucide-react";
 
 /**
@@ -34,18 +33,17 @@ export function Hero3DScene() {
         <span className="absolute top-1/2 -start-2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 shadow-md" />
       </div>
 
-      {/* Center Core Card with Official STAKY Logo */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.94, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-[195px] sm:w-[265px] rounded-[1.8rem] sm:rounded-[2.2rem] bg-white p-4 sm:p-6 shadow-[0_24px_56px_-18px_rgba(109,40,217,0.22)] border border-violet-100"
-      >
+      {/* Center Core Card with Official STAKY Logo — WebP + explicit aspect dimensions */}
+      <div className="relative z-10 w-[195px] sm:w-[265px] rounded-[1.8rem] sm:rounded-[2.2rem] bg-white p-4 sm:p-6 shadow-[0_24px_56px_-18px_rgba(109,40,217,0.22)] border border-violet-100">
         <div className="overflow-hidden rounded-[1.25rem] sm:rounded-[1.5rem] bg-white p-2 sm:p-3 border border-slate-100">
           <img
-            src="/images/staky-logo-stacked.jpg"
+            src="/images/staky-logo-stacked.webp"
             alt="STAKY STORE Official Logo"
-            className="mx-auto h-28 sm:h-44 w-auto object-contain"
+            width={360}
+            height={360}
+            decoding="async"
+            fetchPriority="high"
+            className="mx-auto h-28 w-28 sm:h-44 sm:w-44 object-contain"
           />
         </div>
         <div className="mt-3 flex items-center justify-between px-0.5">
@@ -61,7 +59,7 @@ export function Hero3DScene() {
             <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </span>
         </div>
-      </motion.div>
+      </div>
 
       {/* Clean floating badges — compact on phones, airy on desktop */}
       <div className="absolute top-3 start-1 sm:top-8 sm:start-2 z-20 glass-card-strong rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center gap-2">

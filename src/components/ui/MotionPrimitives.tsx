@@ -1,31 +1,22 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+/**
+ * Zero-CLS, zero-hydration-blocking container.
+ * Renders visible content immediately in SSR HTML for optimal LCP and instant first-click hit targets.
+ */
 export function Reveal({
   children,
   className,
-  delay = 0,
-  y = 22,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   y?: number;
 }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export function SectionHeader({
@@ -42,7 +33,7 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <Reveal
+    <div
       className={cn(
         "max-w-3xl mb-12",
         align === "center" ? "mx-auto text-center" : "text-start",
@@ -63,6 +54,6 @@ export function SectionHeader({
           {subtitle}
         </p>
       )}
-    </Reveal>
+    </div>
   );
 }

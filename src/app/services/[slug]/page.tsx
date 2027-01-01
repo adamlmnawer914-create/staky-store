@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { readStore } from "@/lib/db";
 import { ServiceDetailClient } from "@/components/services/ServiceDetailClient";
@@ -19,11 +20,20 @@ export async function generateMetadata({
   };
 }
 
+async function StreamedService({ slug }: { slug: string }) {
+  await new Promise((resolve) => setImmediate(resolve));
+  return <ServiceDetailClient slug={slug} />;
+}
+
 export default async function ServicePage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  return <ServiceDetailClient slug={slug} />;
+  return (
+    <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+      <StreamedService slug={slug} />
+    </Suspense>
+  );
 }

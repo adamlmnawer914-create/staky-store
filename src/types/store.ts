@@ -102,6 +102,17 @@ export interface PackageItem {
   bestFor: LocalizedText;
   demoUrl?: string;
   includedLanguages?: number;
+  availableLanguagesNote?: LocalizedText;
+  clientRequirements?: LocalizedText[];
+  deliveryWorkflow?: {
+    step: number;
+    title: LocalizedText;
+    description: LocalizedText;
+  }[];
+  deliveryNote?: LocalizedText;
+  orderCtaLabel?: LocalizedText;
+  standaloneOrderPending?: boolean;
+  standaloneOrderUrl?: string;
 }
 
 export interface PortfolioItem {
@@ -177,11 +188,57 @@ export interface SelectedLanguageEntry {
   customText?: string;
 }
 
+export interface OrderUploadedAsset {
+  id: string;
+  category: "logo" | "product" | "design_reference" | "additional";
+  name: string;
+  mimeType: string;
+  size: number;
+  url: string;
+  previewDataUrl?: string;
+}
+
+export type LandingMiniDesignStyle = "minimal" | "luxury" | "modern" | "creative";
+
+export interface LandingMiniBrief {
+  // Stage 1: Brand & Company
+  brandName: string;
+  businessType: string;
+  businessSummary: string;
+  socialLinks?: string;
+  // Stage 2: Product
+  productName: string;
+  productPrice: string;
+  productDescription: string;
+  productFeatures: string[];
+  hasPromo: boolean;
+  originalPrice?: string;
+  promoPrice?: string;
+  promoDetails?: string;
+  // Stage 3: Design & Identity
+  designStyle: LandingMiniDesignStyle;
+  paletteName?: string;
+  primaryColor: string;
+  accentColor: string;
+  designNotes?: string;
+  // Stage 4: Language & Direction
+  languageDirection: "rtl" | "ltr";
+  // Stage 5: Contact Settings
+  ordersWhatsappNumber: string;
+  ctaButtonText: string;
+  extraContactLinks?: string;
+  // Stage 6: Domain & Extra Materials
+  ownsDomain: boolean;
+  domainName?: string;
+  extraReferenceLinks?: string;
+}
+
 export interface ProjectOrder {
   id: string;
   reference: string;
   createdAt: string;
   status: OrderStatus;
+  orderSource?: "standard" | "landing-mini";
   fullName: string;
   phone: string;
   companyName?: string;
@@ -206,7 +263,9 @@ export interface ProjectOrder {
   projectDescription: string;
   budget?: string;
   referenceLinks?: string;
-  uploadedFiles: { name: string; size: number; type: string }[];
+  uploadedFiles: { name: string; size: number; type: string; url?: string }[];
+  uploadedAssets?: OrderUploadedAsset[];
+  landingMiniBrief?: LandingMiniBrief;
   notes?: string;
 }
 

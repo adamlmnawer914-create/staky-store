@@ -1,7 +1,14 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
-import { MotionConfig } from "framer-motion";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useCallback,
+  useMemo,
+  startTransition,
+} from "react";
 import type {
   Lang,
   FAQItem,
@@ -43,24 +50,11 @@ export function AppProvider({
   const [lang, setLangState] = useState<Lang>("ar");
   const [store, setStore] = useState<PublicStoreState>(initialData);
 
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("staky_lang");
-      if (saved === "en" || saved === "ar") {
-        setLangState(saved);
-      }
-    } catch {
-      // ignore
+  const applyHtmlLocale = useCallback((next: Lang) => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
     }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  }, [lang]);
-
-  const setLang = useCallback((next: Lang) => {
-    setLangState(next);
     try {
       window.localStorage.setItem("staky_lang", next);
     } catch {
@@ -68,36 +62,65 @@ export function AppProvider({
     }
   }, []);
 
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("staky_lang");
+      if ((saved === "en" || saved === "ar") && saved !== "ar") {
+        applyHtmlLocale(saved);
+        startTransition(() => {
+          setLangState(saved);
+        });
+      }
+    } catch {
+      // ignore
+    }
+  }, [applyHtmlLocale]);
+
+  const setLang = useCallback(
+    (next: Lang) => {
+      applyHtmlLocale(next);
+      startTransition(() => {
+        setLangState(next);
+      });
+    },
+    [applyHtmlLocale]
+  );
+
   const toggleLang = useCallback(() => {
-    setLang(lang === "ar" ? "en" : "ar");
-  }, [lang, setLang]);
+    const next: Lang = lang === "ar" ? "en" : "ar";
+    applyHtmlLocale(next);
+    startTransition(() => {
+      setLangState(next);
+    });
+  }, [lang, applyHtmlLocale]);
 
   const refreshStore = useCallback(async () => {
     try {
       const res = await fetch("/api/store", { cache: "no-store" });
       if (res.ok) {
         const data = (await res.json()) as PublicStoreState;
-        setStore(data);
+        startTransition(() => {
+          setStore(data);
+        });
       }
     } catch {
       // ignore
     }
   }, []);
 
-  return (
-    <AppContext.Provider
-      value={{
-        lang,
-        setLang,
-        toggleLang,
-        isRTL: lang === "ar",
-        store,
-        refreshStore,
-      }}
-    >
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
-    </AppContext.Provider>
+  const contextValue = useMemo<AppContextValue>(
+    () => ({
+      lang,
+      setLang,
+      toggleLang,
+      isRTL: lang === "ar",
+      store,
+      refreshStore,
+    }),
+    [lang, setLang, toggleLang, store, refreshStore]
   );
+
+  return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
 }
 
 export function useApp() {

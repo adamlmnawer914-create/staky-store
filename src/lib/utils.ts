@@ -114,3 +114,37 @@ export function getOrderWhatsAppMessage(
   }
   return `مرحباً STAKY STORE 👋\nلقد أرسلت طلب مشروع جديد برقم مرجعي (#${reference}).\nالاسم: ${fullName}\nالخدمة: ${serviceName}\nالباقة: ${packageName}${langLine}\nبانتظار تواصلكم لمناقشة التفاصيل.`;
 }
+
+export function getLandingMiniWhatsAppMessage(params: {
+  reference: string;
+  brandName: string;
+  productName: string;
+  languageLabel: string;
+  finalPrice: number;
+  designStyle: string;
+  lang: Lang;
+}): string {
+  const { reference, brandName, productName, languageLabel, finalPrice, designStyle, lang } = params;
+  if (lang === "en") {
+    return [
+      `Hello STAKY STORE 👋`,
+      `I have submitted my Landing Mini order (#${reference}).`,
+      `• Brand: ${brandName}`,
+      `• Product: ${productName}`,
+      `• Style: ${designStyle.toUpperCase()}`,
+      `• Language: ${languageLabel}`,
+      `• Final Price: ${formatNumber(finalPrice)} DH`,
+      `Looking forward to reviewing the preview link!`,
+    ].join("\n");
+  }
+  return [
+    `مرحباً STAKY STORE 👋`,
+    `تم تسجيل طلبي لباقة Landing Mini بنجاح برقم مرجعي (#${reference}).`,
+    `• العلامة التجارية: ${brandName}`,
+    `• المنتج: ${productName}`,
+    `• أسلوب التصميم: ${designStyle.toUpperCase()}`,
+    `• لغة الصفحة: ${languageLabel}`,
+    `• السعر النهائي: ${formatNumber(finalPrice)} DH`,
+    `بانتظار تواصلكم ومشاركة رابط المعاينة.`,
+  ].join("\n");
+}

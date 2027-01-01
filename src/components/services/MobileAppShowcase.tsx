@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   ArrowUpLeft,
   ArrowRight,
@@ -149,12 +148,7 @@ export function MobileAppShowcase({
               <div className="pointer-events-none absolute h-[220px] w-[220px] sm:h-[290px] sm:w-[290px] rounded-full bg-gradient-to-br from-blue-500/15 via-violet-500/15 to-pink-500/15" />
 
               {/* Back Secondary Phone */}
-              <motion.div
-                initial={{ opacity: 0, x: -20, rotate: -10 }}
-                animate={{ opacity: 1, x: 0, rotate: -8 }}
-                transition={{ duration: 0.6, delay: 0.15 }}
-                className="hidden sm:block absolute start-4 lg:start-6 top-10 w-[195px] rounded-[2.2rem] bg-slate-900 p-2 shadow-[0_26px_60px_-16px_rgba(37,99,235,0.45)] ring-1 ring-white/20"
-              >
+              <div className="hidden sm:block absolute start-4 lg:start-6 top-10 -rotate-[8deg] w-[195px] rounded-[2.2rem] bg-slate-900 p-2 shadow-[0_26px_60px_-16px_rgba(37,99,235,0.45)] ring-1 ring-white/20">
                 <div className="rounded-[1.7rem] bg-gradient-to-b from-slate-50 to-white p-3.5 space-y-3 h-[340px] overflow-hidden">
                   <div className="mx-auto h-1.5 w-12 rounded-full bg-slate-300" />
                   <div className="rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 p-3 text-white">
@@ -192,15 +186,10 @@ export function MobileAppShowcase({
                   </div>
                   <div className="h-9 w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 opacity-90" />
                 </div>
-              </motion.div>
+              </div>
 
               {/* Main Hero Phone */}
-              <motion.div
-                initial={{ opacity: 0, y: 24, rotate: 2 }}
-                animate={{ opacity: 1, y: 0, rotate: 4 }}
-                transition={{ duration: 0.65 }}
-                className="relative z-10 w-[235px] sm:w-[255px] rounded-[2.6rem] bg-gradient-to-b from-slate-900 via-slate-950 to-indigo-950 p-2.5 shadow-[0_32px_70px_-16px_rgba(79,70,229,0.52)] ring-2 ring-white/25"
-              >
+              <div className="relative z-10 rotate-[4deg] w-[235px] sm:w-[255px] rounded-[2.6rem] bg-gradient-to-b from-slate-900 via-slate-950 to-indigo-950 p-2.5 shadow-[0_32px_70px_-16px_rgba(79,70,229,0.52)] ring-2 ring-white/25">
                 {/* Dynamic notch */}
                 <div className="absolute top-4 left-1/2 -translate-x-1/2 h-4 w-20 rounded-full bg-slate-950 z-20" />
 
@@ -256,7 +245,7 @@ export function MobileAppShowcase({
                     {lang === "ar" ? "جاهز للنشر على المتاجر" : "App Store & Play Ready"}
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Floating Notification Pill */}
               <div className="absolute bottom-4 end-0 sm:end-4 z-20 glass-card-strong rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-xl border border-emerald-200">

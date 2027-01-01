@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
 import {
   CheckCircle2,
   Send,
@@ -344,11 +343,7 @@ export function OrderFormClient() {
 
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:py-24">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="glass-card-strong rounded-[2.25rem] p-8 sm:p-12 text-center"
-        >
+        <div className="glass-card-strong rounded-[2.25rem] p-8 sm:p-12 text-center">
           <span className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-white shadow-xl shadow-emerald-500/30">
             <CheckCircle2 className="h-10 w-10" />
           </span>
@@ -414,7 +409,7 @@ export function OrderFormClient() {
               <ArrowUpLeft className="h-4 w-4" />
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
     );
   }
@@ -445,6 +440,36 @@ export function OrderFormClient() {
           {errorMsg && (
             <div className="rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700 ring-1 ring-rose-200">
               {errorMsg}
+            </div>
+          )}
+
+          {selectedPackage?.standaloneOrderUrl && (
+            <div className="rounded-2xl border border-violet-200 bg-gradient-to-r from-violet-50 to-blue-50/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="text-xs sm:text-sm">
+                <p className="font-black text-staky-ink">
+                  {lang === "ar"
+                    ? `تتوفر استمارة احترافية مستقلة ومخصصة لباقة ${selectedPackage.name}`
+                    : `A dedicated agency brief studio is available for ${selectedPackage.name}`}
+                </p>
+                <p className="text-slate-600 font-medium mt-0.5">
+                  {lang === "ar"
+                    ? "تتضمن رفع الشعار وصور المنتج، اختيار أسلوب التصميم والألوان، واحتساب السعر تلقائياً."
+                    : "Includes logo & multi-image upload, visual style artboards, and automatic tier pricing."}
+                </p>
+              </div>
+              <Link
+                href={selectedPackage.standaloneOrderUrl}
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-xs hover:bg-violet-700 transition"
+              >
+                <span>
+                  {selectedPackage.orderCtaLabel
+                    ? selectedPackage.orderCtaLabel[lang]
+                    : lang === "ar"
+                      ? "فتح النموذج المستقل"
+                      : "Open Dedicated Form"}
+                </span>
+                <ArrowUpLeft className="h-3.5 w-3.5" />
+              </Link>
             </div>
           )}
 

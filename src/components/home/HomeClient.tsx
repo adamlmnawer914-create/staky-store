@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpLeft,
   Sparkles,
@@ -153,24 +152,14 @@ export function HomeClient() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Hero Copy */}
+            {/* Hero Copy — Instant SSR paint (zero opacity:0 LCP delay & zero CLS) */}
             <div className="lg:col-span-7 text-center lg:text-start">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 rounded-full glass-pill px-4 py-1.5 text-xs font-extrabold text-violet-700 mb-6"
-              >
+              <div className="inline-flex items-center gap-2 rounded-full glass-pill px-4 py-1.5 text-xs font-extrabold text-violet-700 mb-6">
                 <span className="h-2 w-2 rounded-full bg-gradient-to-r from-violet-500 via-pink-500 to-amber-400" />
                 <span>STAKY STORE — Make Ideas Move.</span>
-              </motion.div>
+              </div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.08 }}
-                className="text-4xl sm:text-5xl lg:text-[3.55rem] font-black leading-[1.18] tracking-tight text-staky-ink"
-              >
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.55rem] font-black leading-[1.18] tracking-tight text-staky-ink">
                 {lang === "ar" ? (
                   <>
                     نحوّل أفكارك إلى{" "}
@@ -184,36 +173,23 @@ export function HomeClient() {
                     experiences.
                   </>
                 )}
-              </motion.h1>
+              </h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.16 }}
+              <p
                 className="mt-4 text-lg sm:text-xl font-bold tracking-wide text-violet-600/90"
                 dir="ltr"
               >
                 From Ideas to Digital Excellence.
-              </motion.p>
+              </p>
 
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.22 }}
-                className="mt-4 mx-auto lg:mx-0 max-w-2xl text-base sm:text-lg text-staky-slate leading-relaxed"
-              >
+              <p className="mt-4 mx-auto lg:mx-0 max-w-2xl text-base sm:text-lg text-staky-slate leading-relaxed">
                 {lang === "ar"
                   ? `المنصة الرسمية لـ STAKY STORE لاستعراض ${services.length} خدمات رقمية و ${packages.length} باقة واضحة متاحة حالياً — من صفحات الهبوط والمتاجر الإلكترونية حتى تطبيقات الهاتف والهوية البصرية والتسويق الرقمي.`
                   : `Explore STAKY STORE's official platform featuring ${services.length} digital services and ${packages.length} transparent packages currently available—from landing pages & e-commerce to mobile apps, branding & digital marketing.`}
-              </motion.p>
+              </p>
 
               {/* CTA Buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.28 }}
-                className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5"
-              >
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
                 <a
                   href="#services"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full staky-gradient-btn px-7 py-4 text-sm sm:text-base font-extrabold text-white"
@@ -223,19 +199,14 @@ export function HomeClient() {
                 </a>
                 <Link
                   href="/packages"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm sm:text-base font-extrabold text-staky-ink shadow-glass ring-1 ring-slate-200/80 hover:bg-violet-50 hover:text-violet-700 hover:ring-violet-200 transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm sm:text-base font-extrabold text-staky-ink shadow-glass ring-1 ring-slate-200/80 hover:bg-violet-50 hover:text-violet-700 hover:ring-violet-200 active:scale-[0.985] transition"
                 >
                   <span>{lang === "ar" ? `تصفح جميع الباقات (${packages.length})` : `Browse All ${packages.length} Packages`}</span>
                 </Link>
-              </motion.div>
+              </div>
 
-              {/* Quick Trust Stats (Honest platform metrics only!) */}
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.36 }}
-                className="mt-10 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0"
-              >
+              {/* Quick Trust Stats */}
+              <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0">
                 {[
                   { val: "08", lbl: lang === "ar" ? "خدمات رقمية" : "Core Services" },
                   { val: `${packages.length}`, lbl: lang === "ar" ? "باقة واضحة" : "Total Packages" },
@@ -246,7 +217,7 @@ export function HomeClient() {
                     <p className="text-[11px] sm:text-xs font-bold text-staky-slate mt-0.5">{stat.lbl}</p>
                   </div>
                 ))}
-              </motion.div>
+              </div>
             </div>
 
             {/* Hero 3D Glassmorphism Scene */}
@@ -258,7 +229,7 @@ export function HomeClient() {
       </section>
 
       {/* ==================== 8 SERVICES SECTION ==================== */}
-      <section id="services" className="relative py-20 sm:py-24">
+      <section id="services" className="cv-section relative py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge={lang === "ar" ? "خدمات STAKY STORE" : "STAKY STORE Services"}
@@ -290,7 +261,7 @@ export function HomeClient() {
                   <Link
                     href={`/services/${srv.slug}`}
                     className={cn(
-                      "group relative flex h-full flex-col rounded-3xl p-6 glass-card transition-all duration-300 hover:-translate-y-2 hover:shadow-glass-hover overflow-hidden"
+                      "group relative flex h-full flex-col rounded-3xl p-6 glass-card transition-all duration-200 md:hover:-translate-y-1.5 md:hover:shadow-glass-hover active:scale-[0.99] overflow-hidden"
                     )}
                   >
                     {/* Soft corner gradient wash */}
@@ -348,7 +319,7 @@ export function HomeClient() {
       </section>
 
       {/* ==================== MOST POPULAR PACKAGES ==================== */}
-      <section className="relative py-20 sm:py-24 bg-gradient-to-b from-transparent via-violet-50/45 to-transparent">
+      <section className="cv-section relative py-20 sm:py-24 bg-gradient-to-b from-transparent via-violet-50/45 to-transparent">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge={lang === "ar" ? "الأكثر طلباً" : "Most Popular"}
@@ -398,7 +369,7 @@ export function HomeClient() {
       </section>
 
       {/* ==================== HOW WE WORK ==================== */}
-      <section className="relative py-20 sm:py-24">
+      <section className="cv-section relative py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge={lang === "ar" ? "كيف نعمل في STAKY STORE؟" : "Our Process at STAKY STORE"}
@@ -446,7 +417,7 @@ export function HomeClient() {
       </section>
 
       {/* ==================== PORTFOLIO SHOWCASE (Concept / Demo) ==================== */}
-      <section id="portfolio" className="relative py-20 sm:py-24 bg-gradient-to-b from-transparent via-pink-50/35 to-transparent">
+      <section id="portfolio" className="cv-section relative py-20 sm:py-24 bg-gradient-to-b from-transparent via-pink-50/35 to-transparent">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge={lang === "ar" ? "معرض النماذج الاستعراضية" : "Concept & Demo Showcase"}
@@ -525,7 +496,7 @@ export function HomeClient() {
       </section>
 
       {/* ==================== WHY CHOOSE STAKY ==================== */}
-      <section id="why-staky" className="relative py-20 sm:py-24">
+      <section id="why-staky" className="cv-section relative py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge={lang === "ar" ? "لماذا تختار STAKY STORE؟" : "Why STAKY STORE"}
@@ -565,7 +536,7 @@ export function HomeClient() {
       </section>
 
       {/* ==================== FAQ SECTION ==================== */}
-      <section id="faq" className="relative py-20 sm:py-24">
+      <section id="faq" className="cv-section relative py-20 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge={lang === "ar" ? "الأسئلة الشائعة" : "FAQ"}
@@ -597,21 +568,11 @@ export function HomeClient() {
                       )}
                     />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.22 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="px-5 sm:px-6 pb-5 text-sm text-staky-slate leading-relaxed border-t border-slate-100/80 pt-3">
-                          {item.answer[lang]}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {isOpen && (
+                    <p className="px-5 sm:px-6 pb-5 text-sm text-staky-slate leading-relaxed border-t border-slate-100/80 pt-3">
+                      {item.answer[lang]}
+                    </p>
+                  )}
                 </div>
               );
             })}
@@ -620,7 +581,7 @@ export function HomeClient() {
       </section>
 
       {/* ==================== CONTACT CTA ==================== */}
-      <section id="contact" className="relative pt-10 pb-8">
+      <section id="contact" className="cv-section relative pt-10 pb-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-white border border-violet-100 p-7 sm:p-12 lg:p-16 shadow-[0_24px_60px_-20px_rgba(109,40,217,0.16)]">

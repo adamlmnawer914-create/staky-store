@@ -629,6 +629,140 @@ export function AdminDashboardClient() {
                   <p className="text-xs sm:text-sm text-staky-slate bg-slate-50 rounded-xl p-3">
                     {ord.projectDescription}
                   </p>
+
+                  {ord.landingMiniBrief && (
+                    <div className="rounded-2xl border border-violet-200/80 bg-gradient-to-br from-violet-50/40 via-white to-blue-50/30 p-4 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-violet-100 pb-2.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-600 px-3 py-1 text-[11px] font-extrabold text-white">
+                          ملف طلب Landing Mini المستقل
+                        </span>
+                        <span className="text-[11px] font-bold text-slate-500">
+                          اتجاه الصفحة: {ord.landingMiniBrief.languageDirection.toUpperCase()} • الأسلوب:{" "}
+                          {ord.landingMiniBrief.designStyle.toUpperCase()}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div className="rounded-xl bg-white p-3 ring-1 ring-slate-200/70 space-y-1">
+                          <p className="font-black text-violet-700">1. العلامة التجارية</p>
+                          <p><strong>الاسم:</strong> {ord.landingMiniBrief.brandName}</p>
+                          <p><strong>النشاط:</strong> {ord.landingMiniBrief.businessType}</p>
+                          <p className="text-slate-600">{ord.landingMiniBrief.businessSummary}</p>
+                          {ord.landingMiniBrief.socialLinks && (
+                            <p className="text-[11px] text-blue-700 break-all" dir="ltr">
+                              {ord.landingMiniBrief.socialLinks}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="rounded-xl bg-white p-3 ring-1 ring-slate-200/70 space-y-1">
+                          <p className="font-black text-violet-700">2. المنتج والعرض</p>
+                          <p><strong>المنتج:</strong> {ord.landingMiniBrief.productName}</p>
+                          <p><strong>السعر:</strong> {ord.landingMiniBrief.productPrice}</p>
+                          {ord.landingMiniBrief.hasPromo && (
+                            <p className="rounded-lg bg-amber-50 px-2 py-1 text-amber-900 font-bold">
+                              عرض ترويجي: {ord.landingMiniBrief.promoPrice} بدلاً من{" "}
+                              {ord.landingMiniBrief.originalPrice} ({ord.landingMiniBrief.promoDetails})
+                            </p>
+                          )}
+                          <p className="text-slate-600">{ord.landingMiniBrief.productDescription}</p>
+                          {ord.landingMiniBrief.productFeatures.length > 0 && (
+                            <ul className="list-disc ps-4 text-slate-700 space-y-0.5 pt-1">
+                              {ord.landingMiniBrief.productFeatures.map((f, idx) => (
+                                <li key={idx}>{f}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+
+                        <div className="rounded-xl bg-white p-3 ring-1 ring-slate-200/70 space-y-1.5">
+                          <p className="font-black text-violet-700">3. التصميم والتواصل والدومين</p>
+                          <div className="flex items-center gap-2">
+                            <span><strong>الألوان:</strong></span>
+                            <span
+                              className="inline-block h-4 w-4 rounded-full ring-1 ring-slate-300"
+                              style={{ backgroundColor: ord.landingMiniBrief.primaryColor }}
+                              title={ord.landingMiniBrief.primaryColor}
+                            />
+                            <code className="text-[10px]" dir="ltr">{ord.landingMiniBrief.primaryColor}</code>
+                            <span
+                              className="inline-block h-4 w-4 rounded-full ring-1 ring-slate-300"
+                              style={{ backgroundColor: ord.landingMiniBrief.accentColor }}
+                              title={ord.landingMiniBrief.accentColor}
+                            />
+                            <code className="text-[10px]" dir="ltr">{ord.landingMiniBrief.accentColor}</code>
+                          </div>
+                          <p>
+                            <strong>WhatsApp الطلبات:</strong>{" "}
+                            <span dir="ltr">{ord.landingMiniBrief.ordersWhatsappNumber}</span>
+                          </p>
+                          <p><strong>نص زر الطلب:</strong> {ord.landingMiniBrief.ctaButtonText}</p>
+                          <p>
+                            <strong>الدومين:</strong>{" "}
+                            {ord.landingMiniBrief.ownsDomain && ord.landingMiniBrief.domainName
+                              ? ord.landingMiniBrief.domainName
+                              : "لا يملك دوميناً (سيشتريه العميل)"}
+                          </p>
+                          {ord.landingMiniBrief.designNotes && (
+                            <p className="text-slate-600">
+                              <strong>ملاحظات التصميم:</strong> {ord.landingMiniBrief.designNotes}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {ord.uploadedAssets && ord.uploadedAssets.length > 0 && (
+                        <div className="space-y-2 pt-1">
+                          <p className="text-xs font-extrabold text-staky-ink">
+                            الملفات والصور المرفوعة ({ord.uploadedAssets.length})
+                          </p>
+                          <div className="flex flex-wrap gap-2.5">
+                            {ord.uploadedAssets.map((asset) => {
+                              const src = asset.previewDataUrl || asset.url;
+                              const isImg = asset.mimeType.startsWith("image/");
+                              const catLbl =
+                                asset.category === "logo"
+                                  ? "الشعار"
+                                  : asset.category === "product"
+                                    ? "صورة منتج"
+                                    : asset.category === "design_reference"
+                                      ? "مرجع تصميم"
+                                      : "ملف إضافي";
+                              return (
+                                <a
+                                  key={asset.id}
+                                  href={asset.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="group flex items-center gap-2.5 rounded-xl bg-white p-2 ring-1 ring-slate-200 hover:ring-violet-400 transition"
+                                >
+                                  {isImg ? (
+                                    <img
+                                      src={src}
+                                      alt={asset.name}
+                                      className="h-12 w-12 rounded-lg object-cover bg-slate-100"
+                                    />
+                                  ) : (
+                                    <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-violet-50 text-[10px] font-black text-violet-700">
+                                      PDF
+                                    </span>
+                                  )}
+                                  <div className="max-w-[140px] text-start">
+                                    <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-700">
+                                      {catLbl}
+                                    </span>
+                                    <p className="truncate text-[11px] font-bold text-staky-ink mt-0.5">
+                                      {asset.name}
+                                    </p>
+                                  </div>
+                                </a>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

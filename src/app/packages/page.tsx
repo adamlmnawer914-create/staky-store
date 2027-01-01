@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { getPublicStoreData } from "@/lib/db";
 import { PackagesExplorerClient } from "@/components/packages/PackagesExplorerClient";
@@ -13,6 +14,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function PackagesPage() {
+async function StreamedPackages() {
+  await new Promise((resolve) => setImmediate(resolve));
   return <PackagesExplorerClient />;
+}
+
+export default function PackagesPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+      <StreamedPackages />
+    </Suspense>
+  );
 }

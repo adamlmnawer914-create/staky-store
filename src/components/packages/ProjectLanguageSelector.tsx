@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
   Globe2,
@@ -60,6 +59,8 @@ interface Props {
   compact?: boolean;
   disabledIds?: string[];
   hideHeader?: boolean;
+  allowCustomLanguage?: boolean;
+  defaultOpen?: boolean;
 }
 
 export function ProjectLanguageSelector({
@@ -74,8 +75,10 @@ export function ProjectLanguageSelector({
   compact = false,
   disabledIds = [],
   hideHeader = false,
+  allowCustomLanguage = true,
+  defaultOpen,
 }: Props) {
-  const [open, setOpen] = useState(!compact);
+  const [open, setOpen] = useState(defaultOpen ?? false);
   const [activeGroup, setActiveGroup] = useState<string>("all");
   const [search, setSearch] = useState("");
   const [customOpen, setCustomOpen] = useState(value.mode === "custom");
@@ -86,6 +89,14 @@ export function ProjectLanguageSelector({
     () => options.filter((o) => o.isActive).sort((a, b) => a.order - b.order),
     [options]
   );
+
+  const quickOptions = useMemo(() => {
+    const preferredIds = ["lang-ma-darija", "lang-ar-msa", "lang-fr", "lang-en"];
+    const matched = preferredIds
+      .map((id) => activeOptions.find((o) => o.id === id))
+      .filter((o): o is ProjectLanguageOption => Boolean(o));
+    return matched.length >= 2 ? matched : activeOptions.slice(0, 4);
+  }, [activeOptions]);
 
   const availableGroups = useMemo(() => {
     const present = new Set(activeOptions.map((o) => o.groupId));
@@ -275,147 +286,171 @@ export function ProjectLanguageSelector({
           </div>
         </div>
 
-        {compact && (
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-violet-700 transition self-start sm:self-center shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-violet-700 active:scale-95 transition self-start sm:self-center shrink-0"
           >
             <span>
               {open
                 ? lang === "ar"
-                  ? "إخفاء القائمة"
-                  : "Hide"
-                : hasSelection
-                  ? lang === "ar"
-                    ? "تغيير اللغة"
-                    : "Change"
-                  : lang === "ar"
-                    ? "اختر اللغة"
-                    : "Select"}
+                  ? "طي القائمة الكاملة"
+                  : "Collapse full list"
+                : lang === "ar"
+                  ? `عرض كل اللغات (${activeOptions.length})`
+                  : `All Languages (${activeOptions.length})`}
             </span>
-            <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
+            <ChevronDown className={cn("h-4 w-4 transition-transform duration-150", open && "rotate-180")} />
           </button>
-        )}
       </div>
       )}
 
-      {/* Selected Summary Banner */}
-      <AnimatePresence initial={false}>
-        {hasSelection && displaySelected && (
-          <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.99 }}
-            className={cn(
-              "relative mb-5 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border",
-              value.mode === "custom"
-                ? "bg-gradient-to-r from-amber-50 to-orange-50/60 border-amber-200"
-                : "bg-gradient-to-r from-violet-50 via-blue-50/70 to-fuchsia-50/50 border-violet-200/80"
-            )}
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <span
+      {/* Quick-Select Popular Approved Languages (Instant 1-click without expanding 30 cards) */}
+      {!open && quickOptions.length > 0 && (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          {quickOptions.map((opt) => {
+            const selected = value.mode === "catalog" && value.languageId === opt.id;
+            const isDisabled = !selected && disabledIds.includes(opt.id);
+            const mult = opt.tier === "tier1" ? "×1" : opt.tier === "tier2" ? "×2" : "×4";
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                disabled={isDisabled}
+                onClick={() => handleSelectOption(opt)}
                 className={cn(
-                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm",
-                  value.mode === "custom"
-                    ? "bg-gradient-to-br from-amber-500 to-orange-500"
-                    : "bg-gradient-to-br from-violet-600 to-blue-600"
+                  "inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-extrabold border transition active:scale-95",
+                  selected
+                    ? "border-transparent bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow-sm"
+                    : "border-slate-200 bg-slate-50/90 text-staky-ink hover:border-violet-300 hover:bg-violet-50/60"
                 )}
               >
-                <Check className="h-4.5 w-4.5 stroke-[3]" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold text-slate-500">
-                  {value.mode === "custom"
-                    ? lang === "ar"
-                      ? "لغة / لهجة مقترحة"
-                      : "Custom language"
-                    : lang === "ar"
-                      ? "اختيارك الحالي"
-                      : "Selected"}
-                </p>
-                <div className="flex flex-wrap items-baseline gap-2">
-                  <span className="text-sm sm:text-base font-black text-staky-ink">
-                    {displaySelected}
-                  </span>
-                  {displaySub && (
-                    <span className="text-xs font-semibold text-violet-700" dir="ltr">
-                      {displaySub}
-                    </span>
+                <span>{lang === "ar" ? opt.nameAr : opt.nameEn}</span>
+                <span
+                  dir="ltr"
+                  className={cn(
+                    "rounded-full px-1.5 py-0.5 text-[10px] font-black",
+                    selected ? "bg-white/20 text-white" : "bg-white text-violet-700 ring-1 ring-slate-200"
                   )}
-                </div>
+                >
+                  {mult}
+                </span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-3.5 py-2 text-xs font-extrabold text-violet-700 border border-violet-200 hover:bg-violet-100 active:scale-95 transition"
+          >
+            <span>
+              {lang === "ar"
+                ? `+ كل اللغات واللهجات (${activeOptions.length})`
+                : `+ Browse all (${activeOptions.length})`}
+            </span>
+            <ChevronDown className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* Selected Summary Banner */}
+      {hasSelection && displaySelected && (
+        <div
+          className={cn(
+            "relative mb-5 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border",
+            value.mode === "custom"
+              ? "bg-gradient-to-r from-amber-50 to-orange-50/60 border-amber-200"
+              : "bg-gradient-to-r from-violet-50 via-blue-50/70 to-fuchsia-50/50 border-violet-200/80"
+          )}
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <span
+              className={cn(
+                "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm",
+                value.mode === "custom"
+                  ? "bg-gradient-to-br from-amber-500 to-orange-500"
+                  : "bg-gradient-to-br from-violet-600 to-blue-600"
+              )}
+            >
+              <Check className="h-4.5 w-4.5 stroke-[3]" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold text-slate-500">
+                {value.mode === "custom"
+                  ? lang === "ar"
+                    ? "لغة / لهجة مقترحة"
+                    : "Custom language"
+                  : lang === "ar"
+                    ? "اختيارك الحالي"
+                    : "Selected"}
+              </p>
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="text-sm sm:text-base font-black text-staky-ink">
+                  {displaySelected}
+                </span>
+                {displaySub && (
+                  <span className="text-xs font-semibold text-violet-700" dir="ltr">
+                    {displaySub}
+                  </span>
+                )}
               </div>
             </div>
+          </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                onChange({ mode: "none" });
-                setCustomInput("");
-                setSuggestStatus("idle");
-              }}
-              className="self-start sm:self-center inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-slate-600 ring-1 ring-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:ring-rose-200 transition"
-            >
-              <X className="h-3.5 w-3.5" />
-              <span>{lang === "ar" ? "إزالة" : "Clear"}</span>
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <button
+            type="button"
+            onClick={() => {
+              onChange({ mode: "none" });
+              setCustomInput("");
+              setSuggestStatus("idle");
+            }}
+            className="self-start sm:self-center inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-slate-600 ring-1 ring-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:ring-rose-200 transition"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>{lang === "ar" ? "إزالة" : "Clear"}</span>
+          </button>
+        </div>
+      )}
 
       {/* Regional Variants Segmented Picker */}
-      <AnimatePresence initial={false}>
-        {value.mode === "catalog" && value.option?.variants && value.option.variants.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden mb-5"
-          >
-            <div className="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-extrabold text-staky-ink">
-                <MapPin className="h-4 w-4 text-violet-600 shrink-0" />
-                <span>
-                  {lang === "ar"
-                    ? `التنويع الإقليمي لـ ${value.option.nameAr}:`
-                    : `Regional variant for ${value.option.nameEn}:`}
-                </span>
-              </div>
-              <div className="inline-flex flex-wrap gap-1.5 rounded-full bg-white p-1 ring-1 ring-slate-200/80 shadow-sm">
-                {value.option.variants.map((variant) => {
-                  const active = value.variant === variant;
-                  return (
-                    <button
-                      key={variant}
-                      type="button"
-                      onClick={() => handleSelectVariant(variant)}
-                      className={cn(
-                        "rounded-full px-3.5 py-1.5 text-xs font-extrabold transition",
-                        active
-                          ? "bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow-sm"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-staky-ink"
-                      )}
-                    >
-                      {variant}
-                    </button>
-                  );
-                })}
-              </div>
+      {value.mode === "catalog" && value.option?.variants && value.option.variants.length > 0 && (
+        <div className="mb-5">
+          <div className="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-staky-ink">
+              <MapPin className="h-4 w-4 text-violet-600 shrink-0" />
+              <span>
+                {lang === "ar"
+                  ? `التنويع الإقليمي لـ ${value.option.nameAr}:`
+                  : `Regional variant for ${value.option.nameEn}:`}
+              </span>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div className="inline-flex flex-wrap gap-1.5 rounded-full bg-white p-1 ring-1 ring-slate-200/80 shadow-sm">
+              {value.option.variants.map((variant) => {
+                const active = value.variant === variant;
+                return (
+                  <button
+                    key={variant}
+                    type="button"
+                    onClick={() => handleSelectVariant(variant)}
+                    className={cn(
+                      "rounded-full px-3.5 py-1.5 text-xs font-extrabold transition",
+                      active
+                        ? "bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow-sm"
+                        : "text-slate-600 hover:bg-slate-100 hover:text-staky-ink"
+                    )}
+                  >
+                    {variant}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main Search + Group Tabs + Clean Cards Grid */}
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden space-y-4"
-          >
+      {open && (
+        <div className="space-y-4">
             {/* Sleek Search Bar */}
             <div className="relative">
               <Search className="absolute top-1/2 -translate-y-1/2 start-4 h-4 w-4 text-slate-400" />
@@ -593,11 +628,11 @@ export function ProjectLanguageSelector({
                 })
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
 
-      {/* Unlisted / Custom Language Footer */}
+      {/* Unlisted / Custom Language Footer (hidden when package strictly allows catalog languages only) */}
+      {allowCustomLanguage && (
       <div className="mt-5 pt-4 border-t border-slate-100">
         <button
           type="button"
@@ -622,77 +657,69 @@ export function ProjectLanguageSelector({
           </span>
         </button>
 
-        <AnimatePresence initial={false}>
-          {customOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden"
-            >
-              <div className="mt-3 rounded-2xl bg-gradient-to-br from-amber-50/90 to-orange-50/50 border border-amber-200 p-4 space-y-3">
-                <p className="text-xs text-amber-900 leading-relaxed font-semibold">
+        {customOpen && (
+          <div className="mt-3 rounded-2xl bg-gradient-to-br from-amber-50/90 to-orange-50/50 border border-amber-200 p-4 space-y-3">
+            <p className="text-xs text-amber-900 leading-relaxed font-semibold">
+              {lang === "ar"
+                ? "اكتب اسم اللغة أو اللهجة المطلوبة وسنراجعها ونحدد لك السعر المناسب قبل البدء (لا يظهر سعر تلقائي قبل موافقة الإدارة)."
+                : "Type your preferred language or dialect. It will be reviewed and pricing will be confirmed before we start."}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                value={customInput}
+                onChange={(e) => {
+                  setSuggestStatus("idle");
+                  handleUseCustom(e.target.value);
+                }}
+                placeholder={
+                  lang === "ar"
+                    ? "مثال: الصومالية، العفرية، القمرية، الهولندية..."
+                    : "e.g., Somali, Afar, Comorian, Dutch..."
+                }
+                className="flex-1 rounded-xl bg-white px-4 py-2.5 text-sm font-medium ring-1 ring-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              />
+              {!compact && (
+                <button
+                  type="button"
+                  disabled={suggestStatus === "sending" || customInput.trim().length < 2}
+                  onClick={handleSendSuggestion}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:from-amber-600 hover:to-orange-600 transition disabled:opacity-50"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  <span>
+                    {suggestStatus === "sending"
+                      ? lang === "ar"
+                        ? "جارٍ الإرسال..."
+                        : "Sending..."
+                      : lang === "ar"
+                        ? "إرسال كمقترح"
+                        : "Submit"}
+                  </span>
+                </button>
+              )}
+            </div>
+            {suggestStatus === "sent" && (
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+                <CheckCircle2 className="h-4 w-4" />
+                <span>
                   {lang === "ar"
-                    ? "اكتب اسم اللغة أو اللهجة المطلوبة وسنراجعها ونحدد لك السعر المناسب قبل البدء (لا يظهر سعر تلقائي قبل موافقة الإدارة)."
-                    : "Type your preferred language or dialect. It will be reviewed and pricing will be confirmed before we start."}
-                </p>
-                <div className="flex flex-col sm:flex-row gap-2.5">
-                  <input
-                    type="text"
-                    value={customInput}
-                    onChange={(e) => {
-                      setSuggestStatus("idle");
-                      handleUseCustom(e.target.value);
-                    }}
-                    placeholder={
-                      lang === "ar"
-                        ? "مثال: الصومالية، العفرية، القمرية، الهولندية..."
-                        : "e.g., Somali, Afar, Comorian, Dutch..."
-                    }
-                    className="flex-1 rounded-xl bg-white px-4 py-2.5 text-sm font-medium ring-1 ring-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500"
-                  />
-                  {!compact && (
-                    <button
-                      type="button"
-                      disabled={suggestStatus === "sending" || customInput.trim().length < 2}
-                      onClick={handleSendSuggestion}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:from-amber-600 hover:to-orange-600 transition disabled:opacity-50"
-                    >
-                      <Send className="h-3.5 w-3.5" />
-                      <span>
-                        {suggestStatus === "sending"
-                          ? lang === "ar"
-                            ? "جارٍ الإرسال..."
-                            : "Sending..."
-                          : lang === "ar"
-                            ? "إرسال كمقترح"
-                            : "Submit"}
-                      </span>
-                    </button>
-                  )}
-                </div>
-                {suggestStatus === "sent" && (
-                  <p className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
-                    <CheckCircle2 className="h-4 w-4" />
-                    <span>
-                      {lang === "ar"
-                        ? "تم استلام مقترحك للمراجعة! سيتم تأكيد السعر بعد موافقة الإدارة."
-                        : "Your suggestion has been received for review."}
-                    </span>
-                  </p>
-                )}
-                {suggestStatus === "error" && (
-                  <p className="text-xs font-bold text-rose-700">
-                    {lang === "ar"
-                      ? "تعذر إرسال المقترح حالياً، حاول مرة أخرى."
-                      : "Could not send suggestion right now."}
-                  </p>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                    ? "تم استلام مقترحك للمراجعة! سيتم تأكيد السعر بعد موافقة الإدارة."
+                    : "Your suggestion has been received for review."}
+                </span>
+              </p>
+            )}
+            {suggestStatus === "error" && (
+              <p className="text-xs font-bold text-rose-700">
+                {lang === "ar"
+                  ? "تعذر إرسال المقترح حالياً، حاول مرة أخرى."
+                  : "Could not send suggestion right now."}
+              </p>
+            )}
+          </div>
+        )}
       </div>
+      )}
     </div>
   );
 }

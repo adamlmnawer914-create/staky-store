@@ -1,7 +1,6 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
-import { motion } from "framer-motion";
 import { useApp } from "@/components/providers/AppProvider";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
@@ -15,22 +14,17 @@ export function FloatingWhatsApp() {
   );
 
   return (
-    <motion.a
+    <a
       href={waUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp"
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ delay: 0.8, type: "spring", stiffness: 260, damping: 20 }}
-      whileHover={{ scale: 1.06 }}
-      whileTap={{ scale: 0.95 }}
-      className="fixed bottom-4 start-4 z-40 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 p-3.5 sm:px-4 sm:py-3 text-white shadow-[0_12px_28px_-8px_rgba(16,185,129,0.55)] ring-2 ring-white"
+      className="fixed bottom-4 start-4 z-40 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 p-3.5 sm:px-4 sm:py-3 text-white shadow-[0_12px_28px_-8px_rgba(16,185,129,0.55)] ring-2 ring-white transition-transform duration-150 md:hover:scale-105 active:scale-95"
     >
-      <MessageCircle className="h-5 w-5" />
-      <span className="hidden sm:inline text-sm font-bold">
+      <MessageCircle className="h-5 w-5 pointer-events-none" />
+      <span className="hidden sm:inline text-sm font-bold pointer-events-none">
         {lang === "ar" ? "تواصل عبر WhatsApp" : "Chat on WhatsApp"}
       </span>
-    </motion.a>
+    </a>
   );
 }

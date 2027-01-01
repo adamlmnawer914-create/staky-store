@@ -9,6 +9,7 @@ interface RawPkgSpec {
   delivery: [string, string];
   revisions: [string, string];
   tagline: [string, string];
+  description?: [string, string];
   bestFor: [string, string];
   demoUrl?: string;
   includedLanguages?: number;
@@ -17,6 +18,13 @@ interface RawPkgSpec {
   limits: [string, string][];
   notIncluded: [string, string][];
   addons: { ar: string; en: string; price: number }[];
+  availableLanguagesNote?: [string, string];
+  clientRequirements?: [string, string][];
+  deliveryWorkflow?: { step: number; title: [string, string]; description: [string, string] }[];
+  deliveryNote?: [string, string];
+  orderCtaLabel?: [string, string];
+  standaloneOrderPending?: boolean;
+  standaloneOrderUrl?: string;
 }
 
 function buildPackages(
@@ -57,10 +65,12 @@ function buildPackages(
       deliveryDays: { ar: spec.delivery[0], en: spec.delivery[1] },
       revisions: { ar: spec.revisions[0], en: spec.revisions[1] },
       tagline: { ar: spec.tagline[0], en: spec.tagline[1] },
-      description: {
-        ar: `${spec.tagline[0]} صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ${serviceSlug.replace(/-/g, " ")}.`,
-        en: `${spec.tagline[1]} Thoughtfully scoped to balance quality, speed, and ROI.`,
-      },
+      description: spec.description
+        ? { ar: spec.description[0], en: spec.description[1] }
+        : {
+            ar: `${spec.tagline[0]} صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ${serviceSlug.replace(/-/g, " ")}.`,
+            en: `${spec.tagline[1]} Thoughtfully scoped to balance quality, speed, and ROI.`,
+          },
       features,
       included: features,
       scopeLimits,
@@ -69,6 +79,31 @@ function buildPackages(
       bestFor: { ar: spec.bestFor[0], en: spec.bestFor[1] },
       ...(spec.demoUrl ? { demoUrl: spec.demoUrl } : {}),
       ...(spec.includedLanguages ? { includedLanguages: spec.includedLanguages } : {}),
+      ...(spec.availableLanguagesNote
+        ? { availableLanguagesNote: { ar: spec.availableLanguagesNote[0], en: spec.availableLanguagesNote[1] } }
+        : {}),
+      ...(spec.clientRequirements
+        ? { clientRequirements: spec.clientRequirements.map(([ar, en]) => ({ ar, en })) }
+        : {}),
+      ...(spec.deliveryWorkflow
+        ? {
+            deliveryWorkflow: spec.deliveryWorkflow.map((w) => ({
+              step: w.step,
+              title: { ar: w.title[0], en: w.title[1] },
+              description: { ar: w.description[0], en: w.description[1] },
+            })),
+          }
+        : {}),
+      ...(spec.deliveryNote
+        ? { deliveryNote: { ar: spec.deliveryNote[0], en: spec.deliveryNote[1] } }
+        : {}),
+      ...(spec.orderCtaLabel
+        ? { orderCtaLabel: { ar: spec.orderCtaLabel[0], en: spec.orderCtaLabel[1] } }
+        : {}),
+      ...(spec.standaloneOrderPending !== undefined
+        ? { standaloneOrderPending: spec.standaloneOrderPending }
+        : {}),
+      ...(spec.standaloneOrderUrl ? { standaloneOrderUrl: spec.standaloneOrderUrl } : {}),
     };
   });
 }
@@ -79,22 +114,122 @@ const landingPackages = buildPackages("srv-web", "web-design-development", "grp-
     name: "Landing Mini",
     price: 350,
     demoUrl: "https://staky-landing-mini.vercel.app/",
-    delivery: ["24 - 48 ساعة", "24 - 48 hours"],
+    delivery: ["24–48 ساعة", "24–48 hours"],
     revisions: ["تعديل واحد", "1 revision"],
-    tagline: ["صفحة هبوط مصغّرة سريعة لإطلاق عرض أو منتج واحد فوراً.", "Compact, fast landing page to launch a single offer quickly."],
-    bestFor: ["العروض السريعة والتجارب الإعلانية الأولى.", "Quick promos and initial ad tests."],
+    tagline: [
+      "صفحة هبوط مصغّرة وسريعة لإطلاق عرض أو منتج واحد، بتصميم أنيق ومتجاوب، مع إمكانية التواصل وطلب المنتج عبر WhatsApp.",
+      "Compact, fast landing page to launch a single product or offer with an elegant responsive design and direct WhatsApp ordering.",
+    ],
+    description: [
+      "باقة مركّزة ومصممة للتجار وأصحاب المشاريع الصغيرة لعرض منتج واحد أو إطلاق عرض تجاري بسرعة خلال 24–48 ساعة، بتصميم نظيف ومتناسق مع ألوان العميل على الهواتف والكمبيوتر، مع توجيه الزائر مباشرةً للتواصل وطلب المنتج عبر WhatsApp.",
+      "A focused package tailored for merchants and small business owners to showcase a single product or launch a commercial offer within 24–48 hours, featuring a clean responsive layout matched to your colors and direct WhatsApp ordering.",
+    ],
+    bestFor: [
+      "التجار وأصحاب المشاريع الصغيرة الذين يريدون عرض منتج واحد أو إطلاق عرض تجاري بسرعة.",
+      "Merchants and small business owners who want to showcase a single product or launch a commercial offer quickly.",
+    ],
     features: [
-      ["صفحة واحدة متجاوبة بالكامل مع الهاتف", "Single mobile-responsive page"],
-      ["قسم Hero + عرض المنتج + زر WhatsApp", "Hero + offer block + WhatsApp CTA"],
-      ["تصميم نظيف ومتناسق مع ألوانك", "Clean brand-aligned visual layout"],
-      ["رفع جاهز للاستخدام", "Launch-ready setup"],
+      ["صفحة هبوط واحدة.", "Single landing page."],
+      ["تصميم متجاوب مع الهواتف والكمبيوتر.", "Responsive design for mobile phones and desktop."],
+      ["Hero Section.", "Hero Section."],
+      ["قسم لعرض المنتج وصوره ومعلوماته.", "Section to showcase the product, its images, and details."],
+      ["زر WhatsApp للتواصل وطلب المنتج.", "WhatsApp button for contacting and ordering the product."],
+      ["تصميم نظيف ومتناسق مع ألوان العميل.", "Clean design harmonized with the client's brand colors."],
+      ["رفع الصفحة ونشرها لتصبح جاهزة للاستخدام.", "Uploading and publishing the page so it is ready for live use."],
     ],
-    limits: [["حتى 3 أقسام رئيسية", "Up to 3 main sections"], ["لغة واحدة (عربي أو فرنسي أو إنجليزي)", "Single language"]],
-    notIncluded: [["شراء الدومين والاستضافة", "Domain & hosting fees"], ["كتابة إعلانية متقدمة أو تصوير", "Custom copywriting or photography"]],
-    addons: [
-      { ar: "إضافة نموذج طلب متكامل", en: "Custom order form integration", price: 200 },
-      { ar: "ربط Meta / TikTok Pixel", en: "Meta / TikTok Pixel setup", price: 150 },
+    limits: [
+      ["صفحة واحدة فقط.", "One page only."],
+      ["حتى 3 أقسام رئيسية.", "Up to 3 main sections."],
+      ["منتج أو عرض رئيسي واحد.", "One main product or commercial offer."],
+      ["لغة واحدة: العربية أو الفرنسية أو الإنجليزية.", "Single language: Arabic, French, or English."],
+      ["تعديل واحد.", "One revision."],
+      ["مدة التنفيذ: 24–48 ساعة.", "Delivery timeframe: 24–48 hours."],
     ],
+    availableLanguagesNote: [
+      "تُنفَّذ الصفحة بلغة واحدة (العربية أو الفرنسية أو الإنجليزية، أو إحدى اللهجات المعتمدة في STAKY Store) مع احتساب السعر تلقائياً وفق نظام الأصناف اللغوية: الصنف الأول (×1) • الصنف الثاني (×2) • الصنف الثالث (×4) انطلاقاً من السعر الأساسي 350 DH.",
+      "Executed in a single language (Arabic, French, English, or an approved STAKY Store dialect) using STAKY Store's language tier system: Tier 1 (×1) • Tier 2 (×2) • Tier 3 (×4) from the 350 DH base price.",
+    ],
+    clientRequirements: [
+      [
+        "اسم المنتج أو العرض التجاري ومعلوماته وتفاصيله وسعره المراد عرضه في الصفحة.",
+        "Product or commercial offer name, details, description, and price to display on the page.",
+      ],
+      [
+        "صور واضحة للمنتج، مع الشعار (إن وُجد) والألوان المفضلة لتنسيق التصميم.",
+        "Clear product photos, along with your logo (if available) and preferred brand colors.",
+      ],
+      [
+        "رقم WhatsApp المخصص لاستقبال تواصل وطلبات العملاء عبر زر الصفحة.",
+        "Active WhatsApp number to connect to the contact and product order button.",
+      ],
+      [
+        "تحديد اللغة المطلوبة لتنفيذ الصفحة (لغة واحدة: العربية أو الفرنسية أو الإنجليزية).",
+        "Chosen execution language (one language: Arabic, French, or English).",
+      ],
+      [
+        "توفير الدومين الخاص بالعميل (يتحمل العميل شراءه وتكلفته) لربطه عند التسليم النهائي.",
+        "Client's custom domain (purchased and paid for by the client) for connection at final handover.",
+      ],
+    ],
+    deliveryWorkflow: [
+      {
+        step: 1,
+        title: ["رفع المشروع إلى GitHub", "Push Project to GitHub"],
+        description: ["رفع ملفات المشروع وتنظيمها على مستودع GitHub.", "Uploading project files to GitHub."],
+      },
+      {
+        step: 2,
+        title: ["الربط والنشر عبر Vercel", "Connect & Deploy on Vercel"],
+        description: ["ربط المشروع بمنصة Vercel ونشر الصفحة.", "Connecting the project to Vercel and publishing the page."],
+      },
+      {
+        step: 3,
+        title: ["إرسال رابط معاينة مؤقت", "Send Temporary Preview URL"],
+        description: ["إرسال رابط معاينة مؤقت للعميل على Vercel للاطلاع المباشر.", "Sending a temporary Vercel preview link to the client."],
+      },
+      {
+        step: 4,
+        title: ["مراجعة العميل للصفحة", "Client Review"],
+        description: ["مراجعة العميل للصفحة وتفاصيل العرض والمظهر على أجهزته.", "Client reviews the page layout and product presentation."],
+      },
+      {
+        step: 5,
+        title: ["تنفيذ التعديل المشمول", "Apply Included Revision"],
+        description: ["تنفيذ التعديل الواحد المشمول في الباقة بناءً على ملاحظات المراجعة.", "Executing the single revision included in the package."],
+      },
+      {
+        step: 6,
+        title: ["شراء الدومين من طرف العميل", "Client Domain Purchase"],
+        description: ["يقوم العميل بشراء الدومين الخاص به ويتحمل تكلفته.", "Client purchases their own custom domain and covers its cost."],
+      },
+      {
+        step: 7,
+        title: ["ربط الدومين بمشروع Vercel", "Custom Domain Connection"],
+        description: ["تقوم STAKY بربط الدومين الخاص بالعميل بمشروع Vercel عند التسليم النهائي.", "STAKY connects the client's domain to the Vercel project upon final delivery."],
+      },
+      {
+        step: 8,
+        title: ["الاختبار الشامل قبل التسليم", "Final QA Before Handover"],
+        description: ["اختبار الموقع والدومين وزر WhatsApp للتأكد من الجاهزية الكاملة قبل التسليم.", "Testing the live site, custom domain, and WhatsApp button before final handover."],
+      },
+    ],
+    deliveryNote: [
+      "تنبيه مهم: تكلفة شراء الدومين غير مشمولة في سعر الباقة (350 DH)؛ يشتري العميل الدومين الخاص به ويتحمل تكلفته، وتقوم STAKY بربطه بمشروع Vercel واختباره عند التسليم النهائي.",
+      "Important note: Custom domain purchase fees are not included in the 350 DH package price; the client purchases and pays for their domain, and STAKY connects and tests it on Vercel at final delivery.",
+    ],
+    notIncluded: [
+      ["شراء الدومين وتكلفته (يشتريه العميل ويتحمل تكلفته).", "Domain registration cost (purchased and covered by the client)."],
+      ["إنشاء أكثر من صفحة واحدة أو تجاوز 3 أقسام رئيسية.", "Multiple pages or more than 3 main sections."],
+      ["عرض أكثر من منتج أو عرض تجاري رئيسي واحد.", "Showcasing multiple products or multiple separate offers."],
+      ["تعدد اللغات داخل الصفحة (تشمل الباقة لغة واحدة فقط).", "Multi-language content (only 1 language is included)."],
+      ["سلة شراء أو دفع إلكتروني أو لوحة تحكم إدارية.", "Shopping cart, online payment gateway, or admin dashboard."],
+      ["تصوير المنتجات أو إدارة الحملات الإعلانية أو كتابة محتوى خارجي.", "Product photography, ad campaign management, or external copywriting."],
+      ["أي تعديلات إضافية بعد التعديل الواحد المشمول.", "Additional revision rounds beyond the 1 included revision."],
+    ],
+    addons: [],
+    orderCtaLabel: ["اطلب Landing Mini", "Order Landing Mini"],
+    standaloneOrderPending: false,
+    standaloneOrderUrl: "/order/landing-mini",
   },
   {
     name: "Landing Basic",

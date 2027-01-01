@@ -8,17 +8,20 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 
 const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  subsets: ["arabic"],
+  weight: ["400", "600", "700", "800", "900"],
   variable: "--font-cairo",
-  display: "swap",
+  display: "optional",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "700", "800"],
   variable: "--font-jakarta",
-  display: "swap",
+  display: "optional",
+  preload: false,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -77,7 +80,7 @@ export default function RootLayout({
         <AppProvider initialData={initialData}>
           <div className="relative flex min-h-screen flex-col">
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 min-h-[calc(100vh-76px)]">{children}</main>
             <Footer />
             <FloatingWhatsApp />
           </div>

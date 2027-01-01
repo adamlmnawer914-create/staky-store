@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   ArrowUpLeft,
   ArrowRight,
@@ -160,11 +159,8 @@ export function WebDevShowcase({
                 </div>
 
                 {/* Browser Viewport */}
-                <motion.div
+                <div
                   key={heroTab}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25 }}
                   className="p-5 sm:p-6 bg-gradient-to-br from-white via-slate-50/50 to-violet-50/40"
                 >
                   {heroTab === "landing" ? (
@@ -226,7 +222,7 @@ export function WebDevShowcase({
                       </div>
                     </div>
                   )}
-                </motion.div>
+                </div>
               </div>
 
               {/* Performance floating pill */}
