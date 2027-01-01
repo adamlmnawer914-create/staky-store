@@ -44,11 +44,11 @@ export function PackagesExplorerClient() {
         title={
           lang === "ar" ? (
             <>
-              تصفح وقارن جميع <span className="staky-gradient-text">الباقات الـ {store.packages.length}</span>
+              تصفح وقارن جميع <span className="staky-gradient-text">{store.packages.filter(p => p.isVisible).length}</span> الباقات المرئية
             </>
           ) : (
             <>
-              Explore All <span className="staky-gradient-text">{store.packages.length} Packages</span>
+              Explore {store.packages.filter(p => p.isVisible).length} Visible Packages
             </>
           )
         }
@@ -109,7 +109,7 @@ export function PackagesExplorerClient() {
             {lang === "ar" ? `الكل (${store.packages.length})` : `All (${store.packages.length})`}
           </button>
           {store.services.filter((srv) => !srv.isComingSoon).map((srv) => {
-            const count = store.packages.filter((p) => p.serviceId === srv.id).length;
+            const count = store.packages.filter((p) => p.serviceId === srv.id && p.isVisible).length;
             const active = selectedService === srv.slug;
             return (
               <button
