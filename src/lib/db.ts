@@ -101,7 +101,7 @@ export function getPublicStoreData() {
   const comingSoonServiceIds = new Set(
     store.services.filter((s) => s.isComingSoon).map((s) => s.id)
   );
-  // Never expose customer orders to public endpoints; hide packages of Coming Soon services without deleting them
+  // Never expose customer orders to public endpoints; hide packages of Coming Soon services and hidden packages without deleting them
   return {
     settings: store.settings,
     services: store.services,
@@ -115,6 +115,11 @@ export function getPublicStoreData() {
       .sort((a, b) => a.order - b.order),
     updatedAt: store.updatedAt,
   };
+}
+
+export function getPublicPackageBySlug(slug: string): PackageItem | null {
+  const publicData = getPublicStoreData();
+  return publicData.packages.find((p) => p.slug === slug) ?? null;
 }
 
 export function updateServiceById(id: string, patch: Partial<Pick<Service, "isComingSoon" | "comingSoonMessage">>): Service | null {

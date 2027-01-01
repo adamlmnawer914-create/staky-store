@@ -31,7 +31,9 @@ import { buildWhatsAppUrl, cn } from "@/lib/utils";
 
 export function HomeClient() {
   const { lang, store } = useApp();
-  const { settings, services, packages, portfolio, faqs } = store;
+  const { settings, services, portfolio, faqs } = store;
+  const comingSoonIds = new Set(services.filter((s) => s.isComingSoon).map((s) => s.id));
+  const packages = store.packages.filter((p) => p.isVisible && !comingSoonIds.has(p.serviceId));
   const [openFaq, setOpenFaq] = useState<string | null>(faqs[0]?.id ?? null);
 
   const popularPackages = packages.filter((p) => p.isPopular).slice(0, 6);

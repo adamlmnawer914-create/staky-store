@@ -40,6 +40,13 @@ export function MobileAppShowcase({
     store.settings.whatsappNumber
   );
 
+  const hasEnterpriseTiers = packages.some((p) =>
+    ["app-signature", "app-enterprise", "app-ultimate", "app-supreme", "app-infinity"].includes(p.slug)
+  );
+  const visibleComparisonColumns = hasEnterpriseTiers
+    ? service.comparison.columns
+    : service.comparison.columns.slice(0, 2);
+
   const highlights = [
     { icon: Smartphone, label: lang === "ar" ? "Android & iOS" : "Android & iOS", color: "from-blue-600 to-cyan-500" },
     { icon: Bell, label: lang === "ar" ? "إشعارات فورية" : "Push Alerts", color: "from-violet-600 to-fuchsia-500" },
@@ -406,8 +413,13 @@ export function MobileAppShowcase({
           subtitle={service.comparison.subtitle[lang]}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {service.comparison.columns.map((col, i) => (
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-6",
+            visibleComparisonColumns.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+          )}
+        >
+          {visibleComparisonColumns.map((col, i) => (
             <Reveal key={i} delay={i * 0.06}>
               <div className="rounded-3xl bg-white border border-slate-200/80 overflow-hidden h-full flex flex-col shadow-md hover:shadow-xl transition hover:-translate-y-1">
                 <div className={cn("p-6 bg-gradient-to-br text-white", col.color)}>

@@ -59,7 +59,11 @@ export function MarketingShowcase({ service, packages }: { service: Service; pac
                   <span>{lang === "ar" ? "الخدمة 08 • التسويق الرقمي" : "Service 08 • Digital Marketing"}</span>
                 </span>
                 <span className="rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm">
-                  {packages.length} {lang === "ar" ? "باقات شهرية" : "Monthly Plans"}
+                  {packages.length === 1
+                    ? lang === "ar"
+                      ? "باقة شهرية متاحة"
+                      : "1 Monthly Plan"
+                    : `${packages.length} ${lang === "ar" ? "باقات شهرية" : "Monthly Plans"}`}
                 </span>
               </div>
 
@@ -81,7 +85,15 @@ export function MarketingShowcase({ service, packages }: { service: Service; pac
 
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
                 <a href="#packages" className="btn-staky-3d w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 text-sm sm:text-base font-extrabold text-white">
-                  <span className="relative z-10">{lang === "ar" ? `تصفح الباقات الشهرية (${packages.length})` : `View ${packages.length} Monthly Plans`}</span>
+                  <span className="relative z-10">
+                    {packages.length === 1
+                      ? lang === "ar"
+                        ? "تصفح الباقة الشهرية المتاحة"
+                        : "View Available Monthly Plan"
+                      : lang === "ar"
+                        ? `تصفح الباقات الشهرية (${packages.length})`
+                        : `View ${packages.length} Monthly Plans`}
+                  </span>
                   <ArrowUpLeft className="relative z-10 h-5 w-5" />
                 </a>
                 <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp-3d w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-4 text-sm sm:text-base font-extrabold text-white">
@@ -212,6 +224,7 @@ export function MarketingShowcase({ service, packages }: { service: Service; pac
       </section>
 
       {/* ==================== COMPARISON ==================== */}
+      {packages.length > 1 && (
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <SectionHeader badge={lang === "ar" ? "مقارنة الباقات الشهرية" : "Monthly Guide"} title={service.comparison.title[lang]} subtitle={service.comparison.subtitle[lang]} />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -237,13 +250,22 @@ export function MarketingShowcase({ service, packages }: { service: Service; pac
           ))}
         </div>
       </section>
+      )}
 
       {/* ==================== PACKAGES ==================== */}
       <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <SectionHeader
           badge={lang === "ar" ? "الباقات الشهرية" : "Monthly Plans"}
           title={lang === "ar" ? "حوّل الانتباه إلى مبيعات مستمرة" : "Turn Attention Into Consistent Sales"}
-          subtitle={lang === "ar" ? `${packages.length} باقات شهرية متاحة للنمو والتسويق الرقمي` : `${packages.length} monthly plans available for growth & marketing`}
+          subtitle={
+            packages.length === 1
+              ? lang === "ar"
+                ? "باقة شهرية متاحة للنمو والتسويق الرقمي"
+                : "1 monthly plan available for growth & marketing"
+              : lang === "ar"
+                ? `${packages.length} باقات شهرية متاحة للنمو والتسويق الرقمي`
+                : `${packages.length} monthly plans available for growth & marketing`
+          }
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {packages.map((pkg) => (

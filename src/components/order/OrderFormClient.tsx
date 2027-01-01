@@ -11,6 +11,7 @@ import {
   X,
   MessageCircle,
   ShieldCheck,
+  ShieldAlert,
   Sparkles,
   FileText,
   ArrowUpLeft,
@@ -53,13 +54,35 @@ export function OrderFormClient() {
   const { lang, store } = useApp();
   const searchParams = useSearchParams();
 
-  const availableServices = store.services.filter((s) => !s.isComingSoon);
-  const rawInitialService = searchParams.get("service") || "";
-  const initialServiceSlug =
-    availableServices.some((s) => s.slug === rawInitialService)
+  const comingSoonIds = new Set(store.services.filter((s) => s.isComingSoon).map((s) => s.id));
+  const allVisiblePackages = store.packages.filter(
+    (p) => p.isVisible && !comingSoonIds.has(p.serviceId)
+  );
+  const availableServices = store.services.filter(
+    (s) => !s.isComingSoon && allVisiblePackages.some((p) => p.serviceId === s.id)
+  );
+  const rawInitialService = (searchParams.get("service") || "").trim();
+  const rawInitialPackage = (searchParams.get("package") || "").trim();
+
+  const matchedInitialPkg = rawInitialPackage
+    ? allVisiblePackages.find(
+        (p) => p.id === rawInitialPackage || p.slug === rawInitialPackage
+      )
+    : undefined;
+
+  const isDirectBlocked = Boolean(
+    (rawInitialPackage &&
+      (!matchedInitialPkg ||
+        (rawInitialService && matchedInitialPkg.serviceSlug !== rawInitialService))) ||
+      (rawInitialService && !availableServices.some((s) => s.slug === rawInitialService))
+  );
+
+  const initialServiceSlug = matchedInitialPkg
+    ? matchedInitialPkg.serviceSlug
+    : availableServices.some((s) => s.slug === rawInitialService)
       ? rawInitialService
       : availableServices[0]?.slug || "";
-  const initialPackageId = searchParams.get("package") || "";
+  const initialPackageId = matchedInitialPkg ? matchedInitialPkg.id : "";
   const initialLangOptionId = searchParams.get("langOption") || "";
   const initialVariant = searchParams.get("variant") || "";
   const initialCustomLang = searchParams.get("customLang") || "";
@@ -146,7 +169,7 @@ export function OrderFormClient() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<OrderConfirmation | null>(null);
 
-  const servicePackages = store.packages.filter((p) => p.serviceSlug === serviceSlug);
+  const servicePackages = allVisiblePackages.filter((p) => p.serviceSlug === serviceSlug);
 
   useEffect(() => {
     if (!servicePackages.some((p) => p.id === packageId)) {
@@ -154,8 +177,8 @@ export function OrderFormClient() {
     }
   }, [serviceSlug, servicePackages, packageId]);
 
-  const selectedService = store.services.find((s) => s.slug === serviceSlug);
-  const selectedPackage = store.packages.find((p) => p.id === packageId);
+  const selectedService = availableServices.find((s) => s.slug === serviceSlug);
+  const selectedPackage = allVisiblePackages.find((p) => p.id === packageId);
   const requiredLangCount =
     selectedPackage?.includedLanguages && selectedPackage.includedLanguages > 1
       ? selectedPackage.includedLanguages
@@ -257,6 +280,43 @@ export function OrderFormClient() {
       setSubmitting(false);
     }
   };
+
+  if (isDirectBlocked) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-16 sm:py-24">
+        <div className="glass-card-strong rounded-[2.25rem] p-8 sm:p-12 text-center border border-rose-200/80 shadow-lg">
+          <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 ring-1 ring-rose-200">
+            <ShieldAlert className="h-8 w-8" />
+          </span>
+          <h1 className="text-2xl sm:text-3xl font-black text-staky-ink">
+            {lang === "ar"
+              ? "هذه الباقة غير متاحة للطلب حالياً"
+              : "This Package Is Not Available for Ordering"}
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-staky-slate leading-relaxed max-w-lg mx-auto">
+            {lang === "ar"
+              ? "الباقة أو الخدمة المحددة في الرابط غير متاحة للطلب حالياً. يمكنك استعراض الباقات المتاحة واختيار الباقة المناسبة لمشروعك."
+              : "The package or service specified in this link is not currently available for ordering. Please browse our available packages and choose an active option."}
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              href="/packages"
+              className="inline-flex items-center justify-center gap-2 rounded-full staky-gradient-btn px-7 py-3.5 text-sm font-extrabold text-white"
+            >
+              <span>{lang === "ar" ? "تصفح الباقات المتاحة" : "Browse Available Packages"}</span>
+              <ArrowUpLeft className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/order"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-100 px-7 py-3.5 text-sm font-bold text-staky-ink hover:bg-slate-200 transition"
+            >
+              <span>{lang === "ar" ? "اختيار باقة متاحة أخرى" : "Select Another Available Package"}</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (confirmation) {
     const confLangLabel = confirmation.projectLanguageName

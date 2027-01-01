@@ -358,10 +358,16 @@ export function WebDevShowcase({
         <SectionHeader
           badge={lang === "ar" ? "الباقات والأسعار" : "Packages & Pricing"}
           title={lang === "ar" ? "واجهة رقمية تبيع عنك" : "Digital Storefronts Built to Sell"}
-          subtitle={lang === "ar" ? "22 باقة متاحة عبر صفحات الهبوط والمتاجر الإلكترونية" : "22 packages across Landing Pages & E-commerce Stores"}
+          subtitle={
+            lang === "ar"
+              ? `${packages.length} باقة متاحة عبر صفحات الهبوط والمتاجر الإلكترونية`
+              : `${packages.length} packages across Landing Pages & E-commerce Stores`
+          }
         />
         <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
           {service.groups.map((grp) => {
+            const grpCount = packages.filter((p) => p.groupId === grp.id).length;
+            if (grpCount === 0) return null;
             const active = grp.id === activeGroup?.id;
             return (
               <button
@@ -373,7 +379,9 @@ export function WebDevShowcase({
                   active ? "btn-staky-3d text-white" : "bg-white text-slate-700 border border-slate-200 hover:border-violet-300"
                 )}
               >
-                <span className="relative z-10">{grp.label[lang]} {grp.badge ? `(${grp.badge[lang]})` : ""}</span>
+                <span className="relative z-10">
+                  {grp.label[lang]} ({grpCount} {lang === "ar" ? "باقات" : "Packages"})
+                </span>
               </button>
             );
           })}

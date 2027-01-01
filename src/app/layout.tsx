@@ -21,41 +21,46 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "STAKY STORE — نحوّل أفكارك إلى تجارب رقمية استثنائية",
-    template: "%s | STAKY STORE",
-  },
-  description:
-    "المنصة الرسمية لمتجر STAKY STORE (Make Ideas Move.) — استكشف 8 خدمات رقمية و 37 باقة متاحة حالياً للمواقع والمتاجر وتطبيقات الهاتف والهوية البصرية والتسويق الرقمي.",
-  keywords: [
-    "STAKY",
-    "STAKY STORE",
-    "وكالة رقمية",
-    "تطوير مواقع",
-    "متاجر إلكترونية",
-    "تطبيقات الهاتف",
-    "الذكاء الاصطناعي",
-    "الهوية البصرية",
-    "UI/UX",
-    "موشن جرافيك",
-    "التسويق الرقمي",
-  ],
-  icons: {
-    icon: [
-      { url: "/images/staky-logo-stacked.jpg", type: "image/jpeg" },
+export async function generateMetadata(): Promise<Metadata> {
+  const { packages, services } = getPublicStoreData();
+  const pkgCount = packages.length;
+  const srvCount = services.length;
+
+  return {
+    title: {
+      default: "STAKY STORE — نحوّل أفكارك إلى تجارب رقمية استثنائية",
+      template: "%s | STAKY STORE",
+    },
+    description: `المنصة الرسمية لمتجر STAKY STORE (Make Ideas Move.) — استكشف ${srvCount} خدمات رقمية و ${pkgCount} باقة متاحة حالياً للمواقع والمتاجر وتطبيقات الهاتف والهوية البصرية والتسويق الرقمي.`,
+    keywords: [
+      "STAKY",
+      "STAKY STORE",
+      "وكالة رقمية",
+      "تطوير مواقع",
+      "متاجر إلكترونية",
+      "تطبيقات الهاتف",
+      "الذكاء الاصطناعي",
+      "الهوية البصرية",
+      "UI/UX",
+      "موشن جرافيك",
+      "التسويق الرقمي",
     ],
-    shortcut: "/images/staky-logo-stacked.jpg",
-    apple: "/images/staky-logo-stacked.jpg",
-  },
-  openGraph: {
-    title: "STAKY STORE — Make Ideas Move.",
-    description: "نحوّل أفكارك إلى تجارب رقمية استثنائية. استعرض 8 خدمات و 37 باقة رقمية متاحة حالياً.",
-    type: "website",
-    locale: "ar_MA",
-    images: ["/images/staky-logo-horizontal.jpg"],
-  },
-};
+    icons: {
+      icon: [
+        { url: "/images/staky-logo-stacked.jpg", type: "image/jpeg" },
+      ],
+      shortcut: "/images/staky-logo-stacked.jpg",
+      apple: "/images/staky-logo-stacked.jpg",
+    },
+    openGraph: {
+      title: "STAKY STORE — Make Ideas Move.",
+      description: `نحوّل أفكارك إلى تجارب رقمية استثنائية. استعرض ${srvCount} خدمات و ${pkgCount} باقة رقمية متاحة حالياً.`,
+      type: "website",
+      locale: "ar_MA",
+      images: ["/images/staky-logo-horizontal.jpg"],
+    },
+  };
+}
 
 export const dynamic = "force-dynamic";
 

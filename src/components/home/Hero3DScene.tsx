@@ -13,7 +13,10 @@ import { useApp } from "@/components/providers/AppProvider";
 export function Hero3DScene() {
   const { store } = useApp();
   const serviceCount = store.services.length;
-  const packageCount = store.packages.length;
+  const packageCount = store.packages.filter((p) => p.isVisible).length;
+  const webPackageCount = store.packages.filter(
+    (p) => p.isVisible && p.serviceSlug === "web-design-development"
+  ).length;
   return (
     <div className="relative mx-auto flex h-[320px] sm:h-[440px] lg:h-[500px] w-full max-w-[520px] items-center justify-center select-none overflow-visible">
       {/* Ambient glows — desktop only to eliminate mobile GPU lag */}
@@ -67,7 +70,7 @@ export function Hero3DScene() {
         </span>
         <div>
           <p className="text-[10px] sm:text-xs font-extrabold text-staky-ink leading-tight">Web & Stores</p>
-          <p className="text-[9px] sm:text-[10px] font-medium text-slate-500">22 Packages</p>
+          <p className="text-[9px] sm:text-[10px] font-medium text-slate-500">{webPackageCount} Packages</p>
         </div>
       </div>
 

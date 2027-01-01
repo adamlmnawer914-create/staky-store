@@ -16,11 +16,21 @@ export function PackagesExplorerClient() {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<"order" | "price_asc" | "price_desc">("order");
 
-  const activeService = store.services.find((s) => s.slug === selectedService);
+  const comingSoonIds = useMemo(
+    () => new Set(store.services.filter((s) => s.isComingSoon).map((s) => s.id)),
+    [store.services]
+  );
+
+  const visiblePackages = useMemo(
+    () => store.packages.filter((p) => p.isVisible && !comingSoonIds.has(p.serviceId)),
+    [store.packages, comingSoonIds]
+  );
+
+  const activeService = store.services.find((s) => s.slug === selectedService && !s.isComingSoon);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const list = store.packages.filter((p) => {
+    const list = visiblePackages.filter((p) => {
       if (selectedService !== "all" && p.serviceSlug !== selectedService) return false;
       if (selectedGroup !== "all" && p.groupId !== selectedGroup) return false;
       if (q) {
@@ -33,7 +43,7 @@ export function PackagesExplorerClient() {
     if (sortBy === "price_asc") return [...list].sort((a, b) => a.price - b.price);
     if (sortBy === "price_desc") return [...list].sort((a, b) => b.price - a.price);
     return list;
-  }, [store.packages, selectedService, selectedGroup, search, sortBy]);
+  }, [visiblePackages, selectedService, selectedGroup, search, sortBy]);
 
   const shouldGroupByService = selectedService === "all" && sortBy === "order";
 
@@ -44,11 +54,11 @@ export function PackagesExplorerClient() {
         title={
           lang === "ar" ? (
             <>
-              تصفح وقارن جميع <span className="staky-gradient-text">{store.packages.filter(p => p.isVisible).length}</span> الباقات المرئية
+              تصفح وقارن جميع <span className="staky-gradient-text">{visiblePackages.length}</span> باقة متاحة
             </>
           ) : (
             <>
-              Explore {store.packages.filter(p => p.isVisible).length} Visible Packages
+              Explore All <span className="staky-gradient-text">{visiblePackages.length}</span> Available Packages
             </>
           )
         }
@@ -106,10 +116,11 @@ export function PackagesExplorerClient() {
                 : "bg-slate-100 text-slate-700 hover:bg-violet-50 hover:text-violet-700"
             )}
           >
-            {lang === "ar" ? `الكل (${store.packages.length})` : `All (${store.packages.length})`}
+            {lang === "ar" ? `الكل (${visiblePackages.length})` : `All (${visiblePackages.length})`}
           </button>
           {store.services.filter((srv) => !srv.isComingSoon).map((srv) => {
-            const count = store.packages.filter((p) => p.serviceId === srv.id && p.isVisible).length;
+            const count = visiblePackages.filter((p) => p.serviceId === srv.id).length;
+            if (count === 0) return null;
             const active = selectedService === srv.slug;
             return (
               <button
@@ -147,21 +158,25 @@ export function PackagesExplorerClient() {
             >
               {lang === "ar" ? "كل المجموعات" : "All Groups"}
             </button>
-            {activeService.groups.map((grp) => (
-              <button
-                key={grp.id}
-                type="button"
-                onClick={() => setSelectedGroup(grp.id)}
-                className={cn(
-                  "rounded-full px-3.5 py-1.5 text-xs font-bold transition",
-                  selectedGroup === grp.id
-                    ? "bg-violet-600 text-white"
-                    : "bg-white text-slate-600 ring-1 ring-slate-200"
-                )}
-              >
-                {grp.label[lang]}
-              </button>
-            ))}
+            {activeService.groups.map((grp) => {
+              const grpCount = visiblePackages.filter((p) => p.groupId === grp.id).length;
+              if (grpCount === 0) return null;
+              return (
+                <button
+                  key={grp.id}
+                  type="button"
+                  onClick={() => setSelectedGroup(grp.id)}
+                  className={cn(
+                    "rounded-full px-3.5 py-1.5 text-xs font-bold transition",
+                    selectedGroup === grp.id
+                      ? "bg-violet-600 text-white"
+                      : "bg-white text-slate-600 ring-1 ring-slate-200"
+                  )}
+                >
+                  {grp.label[lang]} ({grpCount})
+                </button>
+              );
+            })}
           </div>
         )}
       </div>

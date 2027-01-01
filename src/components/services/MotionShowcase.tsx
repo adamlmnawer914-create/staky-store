@@ -172,6 +172,9 @@ export function MotionShowcase({ service, packages }: { service: Service; packag
         </div>
       </section>
 
+      {/* ==================== COMING SOON NOTICE ==================== */}
+      {isComingSoon && <ComingSoonNotice service={service} />}
+
       {/* ==================== BENTO ==================== */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -232,49 +235,48 @@ export function MotionShowcase({ service, packages }: { service: Service; packag
         </div>
       </section>
 
-      {/* ==================== COMPARISON ==================== */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <SectionHeader badge={lang === "ar" ? "مقارنة المستويات" : "Tier Guide"} title={service.comparison.title[lang]} subtitle={service.comparison.subtitle[lang]} />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {service.comparison.columns.map((col, i) => (
-            <Reveal key={i} delay={i * 0.06}>
-              <div className="rounded-3xl bg-white border border-slate-200/80 overflow-hidden h-full shadow-md">
-                <div className={cn("p-6 bg-gradient-to-br text-white", col.color)}>
-                  <span className="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-extrabold mb-3">{col.badge[lang]}</span>
-                  <h3 className="text-xl font-black">{col.label[lang]}</h3>
-                </div>
-                <div className="p-6">
-                  <ul className="space-y-3">
-                    {col.points.map((pt, j) => (
-                      <li key={j} className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
-                        <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500 mt-0.5" />
-                        <span>{pt[lang]}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      {/* ==================== COMPARISON & PACKAGES (WHEN ACTIVE) ==================== */}
+      {!isComingSoon && (
+        <>
+          <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+            <SectionHeader badge={lang === "ar" ? "مقارنة المستويات" : "Tier Guide"} title={service.comparison.title[lang]} subtitle={service.comparison.subtitle[lang]} />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {service.comparison.columns.map((col, i) => (
+                <Reveal key={i} delay={i * 0.06}>
+                  <div className="rounded-3xl bg-white border border-slate-200/80 overflow-hidden h-full shadow-md">
+                    <div className={cn("p-6 bg-gradient-to-br text-white", col.color)}>
+                      <span className="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-extrabold mb-3">{col.badge[lang]}</span>
+                      <h3 className="text-xl font-black">{col.label[lang]}</h3>
+                    </div>
+                    <div className="p-6">
+                      <ul className="space-y-3">
+                        {col.points.map((pt, j) => (
+                          <li key={j} className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
+                            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500 mt-0.5" />
+                            <span>{pt[lang]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
 
-      {/* ==================== COMING SOON OR PACKAGES ==================== */}
-      {isComingSoon ? (
-        <ComingSoonNotice service={service} />
-      ) : (
-        <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-          <SectionHeader
-            badge={lang === "ar" ? "باقات الموشن والفيديو" : "Motion Packages"}
-            title={lang === "ar" ? "اجعل علامتك تتحرك وتخطف الأنظار" : "Make Your Brand Move & Command Attention"}
-            subtitle={lang === "ar" ? `${packages.length} باقات متاحة للموشن جرافيك وإنتاج الفيديو` : `${packages.length} packages available for motion & video`}
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {packages.map((pkg) => (
-              <PackageCard key={pkg.id} pkg={pkg} serviceName="Motion & Video" />
-            ))}
-          </div>
-        </section>
+          <section id="packages" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+            <SectionHeader
+              badge={lang === "ar" ? "باقات الموشن والفيديو" : "Motion Packages"}
+              title={lang === "ar" ? "اجعل علامتك تتحرك وتخطف الأنظار" : "Make Your Brand Move & Command Attention"}
+              subtitle={lang === "ar" ? `${packages.length} باقات متاحة للموشن جرافيك وإنتاج الفيديو` : `${packages.length} packages available for motion & video`}
+            />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {packages.map((pkg) => (
+                <PackageCard key={pkg.id} pkg={pkg} serviceName="Motion & Video" />
+              ))}
+            </div>
+          </section>
+        </>
       )}
     </div>
   );

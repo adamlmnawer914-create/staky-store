@@ -1,0 +1,4383 @@
+{
+  "meta": {
+    "storeName": "STAKY STORE",
+    "slogan": "Make Ideas Move.",
+    "baseUrl": "https://staky-store.vercel.app",
+    "whatsapp": "+212 658-230-526",
+    "generatedAt": "2027-01-01T19:01:57.255Z",
+    "dataSource": "src/data/seed-services.ts, src/data/seed-packages.ts, src/data/seed-content.ts",
+    "totalServices": 8,
+    "availableServices": 4,
+    "comingSoonServices": 4,
+    "totalPackageGroups": 9,
+    "totalPackages": 69,
+    "visiblePackages": 22,
+    "hiddenPackages": 47
+  },
+  "services": [
+    {
+      "id": "srv-web",
+      "number": "01",
+      "slug": "web-design-development",
+      "url": "https://staky-store.vercel.app/services/web-design-development",
+      "nameAr": "تصميم وتطوير المواقع والمتاجر الإلكترونية",
+      "nameEn": "Web Design & Development",
+      "shortTitleAr": "المواقع والمتاجر",
+      "descriptionAr": "موقعك الإلكتروني هو واجهة علامتك التجارية الأولى ومدير مبيعاتك الذي يعمل 24/7. في STAKY نصمم ونطور صفحات هبوط مركزة على التحويل ومتاجر إلكترونية سريعة تمنح عملاءك تجربة شراء سلسة على الهاتف والحاسوب.",
+      "taglineAr": "من صفحات الهبوط عالية التحويل إلى المتاجر الإلكترونية المتكاملة القابلة للتوسع.",
+      "status": "متاحة",
+      "isComingSoon": false,
+      "isMonthly": false,
+      "totalPackages": 22,
+      "visiblePackages": 12,
+      "hiddenPackages": 10,
+      "groups": [
+        {
+          "id": "grp-landing",
+          "labelAr": "تطوير صفحات الهبوط",
+          "labelEn": "Landing Page Development"
+        },
+        {
+          "id": "grp-ecommerce",
+          "labelAr": "تطوير المتاجر الإلكترونية",
+          "labelEn": "E-commerce Development"
+        }
+      ],
+      "toolsAndTech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Shopify / Custom API",
+        "PostgreSQL / Supabase",
+        "Vercel"
+      ],
+      "processSteps": [
+        {
+          "step": 1,
+          "titleAr": "تحديد الهدف والمنتجات والتصنيفات",
+          "durationAr": "1 - 3 أيام",
+          "descriptionAr": "نحلل نوع نشاطك، نحدد هل الأنسب Landing Page أم متجر إلكتروني، ونرتب الأقسام والمنتجات والرسالة التسويقية."
+        },
+        {
+          "step": 2,
+          "titleAr": "تصميم الواجهة وتجربة الشراء",
+          "durationAr": "2 - 6 أيام",
+          "descriptionAr": "نصمم واجهة بصرية متناسقة مع هويتك، مع تركيز خاص على سهولة التصفح ووضوح أزرار الطلب وسلة الشراء."
+        },
+        {
+          "step": 3,
+          "titleAr": "التطوير، السلة، ونظام الطلبات",
+          "durationAr": "3 - 14 يوماً",
+          "descriptionAr": "نحوّل التصميم إلى موقع سريع ومتجاوب، مع بناء سلة الشراء، صفحات المنتجات، ونماذج الطلب أو بوابات الدفع والتوصيل."
+        },
+        {
+          "step": 4,
+          "titleAr": "الاختبار، SEO، والتحقق من السرعة",
+          "durationAr": "1 - 3 أيام",
+          "descriptionAr": "نجري اختبارات شاملة على الهاتف والحاسوب، نختبر دورة الطلب كاملة، ونضبط السرعة وبيانات SEO وربط الـ Pixel."
+        },
+        {
+          "step": 5,
+          "titleAr": "الإطلاق والتسليم والتدريب",
+          "durationAr": "1 يوم",
+          "descriptionAr": "ننشر موقعك على الدومين الرسمي ونشرح لك كيفية إضافة المنتجات وإدارة الطلبات بكل سهولة مع دعم ما بعد الإطلاق."
+        }
+      ],
+      "faqs": [
+        {
+          "questionAr": "هل الموقع يشمل التوافق مع الهواتف؟",
+          "answerAr": "نعم بالتأكيد. جميع صفحات الهبوط والمتاجر تُصمَّم وفق منهجية Mobile-First لضمان سرعة وتجربة ممتازة على الهاتف أولاً."
+        },
+        {
+          "questionAr": "هل أستطيع تعديل المنتجات والأسعار بنفسي بعد التسليم؟",
+          "answerAr": "في المتاجر الإلكترونية والباقات المتقدمة من صفحات الهبوط تحصل على لوحة إدارة سهلة أو شرح واضح للتعديل في دقائق."
+        },
+        {
+          "questionAr": "هل الاستضافة والدومين مشمولان في السعر؟",
+          "answerAr": "نساعدك في اختيار وربط الدومين والاستضافة الأنسب، وتوضح كل باقة بدقة ما هو مشمول وما يُدفع كمصاريف خارجية."
+        }
+      ],
+      "packages": [
+        {
+          "id": "pkg-landing-mini",
+          "slug": "landing-mini",
+          "url": "https://staky-store.vercel.app/packages/landing-mini",
+          "name": "Landing Mini",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 1,
+          "priceDH": 350,
+          "priceFormatted": "350 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "صفحة هبوط مصغّرة سريعة لإطلاق عرض أو منتج واحد فوراً.",
+          "descriptionAr": "صفحة هبوط مصغّرة سريعة لإطلاق عرض أو منتج واحد فوراً. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "صفحة واحدة متجاوبة بالكامل مع الهاتف",
+            "قسم Hero + عرض المنتج + زر WhatsApp",
+            "تصميم نظيف ومتناسق مع ألوانك",
+            "رفع جاهز للاستخدام"
+          ],
+          "scopeLimits": [
+            "حتى 3 أقسام رئيسية",
+            "لغة واحدة (عربي أو فرنسي أو إنجليزي)"
+          ],
+          "deliveryTime": "24 - 48 ساعة",
+          "revisions": "تعديل واحد",
+          "bestFor": "العروض السريعة والتجارب الإعلانية الأولى.",
+          "included": [
+            "صفحة واحدة متجاوبة بالكامل مع الهاتف",
+            "قسم Hero + عرض المنتج + زر WhatsApp",
+            "تصميم نظيف ومتناسق مع ألوانك",
+            "رفع جاهز للاستخدام"
+          ],
+          "notIncluded": [
+            "شراء الدومين والاستضافة",
+            "كتابة إعلانية متقدمة أو تصوير"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة نموذج طلب متكامل",
+              "priceDH": 200
+            },
+            {
+              "name": "ربط Meta / TikTok Pixel",
+              "priceDH": 150
+            }
+          ],
+          "externalFeesOrHosting": "شراء الدومين والاستضافة",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "يوجد نموذج حي (Live Demo): https://staky-landing-mini.vercel.app/",
+          "demoUrl": "https://staky-landing-mini.vercel.app/"
+        },
+        {
+          "id": "pkg-landing-basic",
+          "slug": "landing-basic",
+          "url": "https://staky-store.vercel.app/packages/landing-basic",
+          "name": "Landing Basic",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 2,
+          "priceDH": 600,
+          "priceFormatted": "600 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "صفحة هبوط أساسية منظمة مع نموذج طلب مباشر ومظهر عصري.",
+          "descriptionAr": "صفحة هبوط أساسية منظمة مع نموذج طلب مباشر ومظهر عصري. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "حتى 5 أقسام تسويقية متكاملة",
+            "نموذج طلب مباشر مرتبط بـ WhatsApp أو البريد",
+            "تحسين سرعة التحميل على الهاتف",
+            "زر WhatsApp عائم"
+          ],
+          "scopeLimits": [
+            "حتى 5 أقسام",
+            "لغة واحدة"
+          ],
+          "deliveryTime": "2 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "الخدمات المحلية ومنتجات الدفع عند الاستلام.",
+          "included": [
+            "حتى 5 أقسام تسويقية متكاملة",
+            "نموذج طلب مباشر مرتبط بـ WhatsApp أو البريد",
+            "تحسين سرعة التحميل على الهاتف",
+            "زر WhatsApp عائم"
+          ],
+          "notIncluded": [
+            "تعدد اللغات",
+            "لوحة إدارة"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة لغة ثانية",
+              "priceDH": 300
+            },
+            {
+              "name": "تجهيز SEO أساسي",
+              "priceDH": 200
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "لا توجد ملاحظات خاصة"
+        },
+        {
+          "id": "pkg-landing-starter",
+          "slug": "landing-starter",
+          "url": "https://staky-store.vercel.app/packages/landing-starter",
+          "name": "Landing Starter",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 3,
+          "priceDH": 900,
+          "priceFormatted": "900 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "صفحة هبوط مهيأة للحملات الإعلانية مع ربط الـ Pixel والأسئلة الشائعة.",
+          "descriptionAr": "صفحة هبوط مهيأة للحملات الإعلانية مع ربط الـ Pixel والأسئلة الشائعة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "حتى 7 أقسام تسويقية احترافية",
+            "ربط Meta Pixel و Google Analytics",
+            "قسم أسئلة شائعة تفاعلي + آراء/معلومات",
+            "أنيميشن خفيفة وسلسة عند التمرير"
+          ],
+          "scopeLimits": [
+            "صفحة رئيسية واحدة",
+            "تكامل خارجي واحد (Google Sheets/WhatsApp)"
+          ],
+          "deliveryTime": "3 أيام",
+          "revisions": "جولتا تعديل",
+          "bestFor": "حملات Meta و TikTok الإعلانية الموجهة للمبيعات.",
+          "included": [
+            "حتى 7 أقسام تسويقية احترافية",
+            "ربط Meta Pixel و Google Analytics",
+            "قسم أسئلة شائعة تفاعلي + آراء/معلومات",
+            "أنيميشن خفيفة وسلسة عند التمرير"
+          ],
+          "notIncluded": [
+            "الدومين والاستضافة",
+            "إدارة الحملات الإعلانية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "نسخة A/B إضافية للـ Hero",
+              "priceDH": 350
+            },
+            {
+              "name": "ربط Google Sheets التلقائي",
+              "priceDH": 250
+            }
+          ],
+          "externalFeesOrHosting": "الدومين والاستضافة",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "لا توجد ملاحظات خاصة"
+        },
+        {
+          "id": "pkg-landing-business",
+          "slug": "landing-business",
+          "url": "https://staky-store.vercel.app/packages/landing-business",
+          "name": "Landing Business",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 4,
+          "priceDH": 1500,
+          "priceFormatted": "1,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": true,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "صفحة هبوط بمستوى وكالات عالمية مصممة لرفع معدل التحويل بوضوح.",
+          "descriptionAr": "صفحة هبوط بمستوى وكالات عالمية مصممة لرفع معدل التحويل بوضوح. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "تصميم مخصص بالكامل من الصفر",
+            "حتى 9 أقسام مع UX مدروس للتحويل",
+            "نموذج طلب ذكي + ربط WhatsApp + Google Sheets",
+            "تهيئة SEO تقني وأداء عالٍ (Core Web Vitals)",
+            "أنيميشن حديثة ومتناسقة مع الهوية"
+          ],
+          "scopeLimits": [
+            "لغة واحدة (مع خيار الإضافة)",
+            "صفحة واحدة متكاملة"
+          ],
+          "deliveryTime": "4 - 5 أيام",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "الشركات النامية، العيادات، والمنتجات ذات القيمة المتوسطة والعالية.",
+          "included": [
+            "تصميم مخصص بالكامل من الصفر",
+            "حتى 9 أقسام مع UX مدروس للتحويل",
+            "نموذج طلب ذكي + ربط WhatsApp + Google Sheets",
+            "تهيئة SEO تقني وأداء عالٍ (Core Web Vitals)",
+            "أنيميشن حديثة ومتناسقة مع الهوية"
+          ],
+          "notIncluded": [
+            "كتابة محتوى طويل بلغات متعددة",
+            "متجر متعدد المنتجات"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة لغة ثانية كاملة",
+              "priceDH": 500
+            },
+            {
+              "name": "حجز مواعيد تلقائي (Calendar)",
+              "priceDH": 450
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "موسومة كباقة «الأكثر طلباً» (isPopular: true)."
+        },
+        {
+          "id": "pkg-landing-pro",
+          "slug": "landing-pro",
+          "url": "https://staky-store.vercel.app/packages/landing-pro",
+          "name": "Landing Pro",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 5,
+          "priceDH": 3000,
+          "priceFormatted": "3,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "صفحة هبوط تفاعلية بلمسة Glassmorphism و 3D وحركة متقدمة.",
+          "descriptionAr": "صفحة هبوط تفاعلية بلمسة Glassmorphism و 3D وحركة متقدمة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "تصميم UI/UX فاخر + مجسمات/عناصر 3D",
+            "دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "أنيميشن Framer Motion متقدمة وخفيفة",
+            "تكامل CRM أو البريد الإلكتروني الآلي",
+            "أعلى معايير الأداء والـ SEO"
+          ],
+          "scopeLimits": [
+            "حتى 3 صفحات فرعية (رئيسية + شكر + سياسة)"
+          ],
+          "deliveryTime": "6 - 8 أيام",
+          "revisions": "4 جولات تعديل",
+          "bestFor": "المنتجات التقنية، SaaS، والعلامات الطموحة.",
+          "included": [
+            "تصميم UI/UX فاخر + مجسمات/عناصر 3D",
+            "دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "أنيميشن Framer Motion متقدمة وخفيفة",
+            "تكامل CRM أو البريد الإلكتروني الآلي",
+            "أعلى معايير الأداء والـ SEO"
+          ],
+          "notIncluded": [
+            "نظام متجر كامل",
+            "إنتاج فيديو 3D منفصل"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "لغة ثالثة إضافية",
+              "priceDH": 700
+            },
+            {
+              "name": "لوحة تحكم خفيفة لتعديل النصوص",
+              "priceDH": 900
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "تشمل اختيار 2 لغات/لهجات مع تسعير تلقائي حسب الصنف الأعلى."
+        },
+        {
+          "id": "pkg-landing-signature",
+          "slug": "landing-signature",
+          "url": "https://staky-store.vercel.app/packages/landing-signature",
+          "name": "Landing Signature",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 6,
+          "priceDH": 5000,
+          "priceFormatted": "5,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "تجربة رقمية مميزة بهوية بصرية حصرية وتجربة تفاعلية لا تُنسى.",
+          "descriptionAr": "تجربة رقمية مميزة بهوية بصرية حصرية وتجربة تفاعلية لا تُنسى. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "تصميم واجهة بصرية حصرية وتنفيذها مباشرة ضمن مرحلة التطوير",
+            "صفحة رئيسية + حتى 4 صفحات مساندة",
+            "دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "أنيميشن مخصصة وتجربة Scroll Storytelling",
+            "ربط كامل لأدوات التحليل والـ CRM"
+          ],
+          "scopeLimits": [
+            "حتى 5 صفحات إجمالاً"
+          ],
+          "deliveryTime": "8 - 10 أيام",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "إطلاق العلامات الجديدة والخدمات الفاخرة.",
+          "included": [
+            "تصميم واجهة بصرية حصرية وتنفيذها مباشرة ضمن مرحلة التطوير",
+            "صفحة رئيسية + حتى 4 صفحات مساندة",
+            "دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "أنيميشن مخصصة وتجربة Scroll Storytelling",
+            "ربط كامل لأدوات التحليل والـ CRM"
+          ],
+          "notIncluded": [
+            "تصميم شعار من الصفر"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تطوير نسخة PWA",
+              "priceDH": 1200
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "تشمل اختيار 2 لغات/لهجات مع تسعير تلقائي حسب الصنف الأعلى."
+        },
+        {
+          "id": "pkg-landing-premium",
+          "slug": "landing-premium",
+          "url": "https://staky-store.vercel.app/packages/landing-premium",
+          "name": "Landing Premium",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 7,
+          "priceDH": 7500,
+          "priceFormatted": "7,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "موقع هبوط متقدم مع لوحة تحكم لتعديل المحتوى والعروض في أي وقت.",
+          "descriptionAr": "موقع هبوط متقدم مع لوحة تحكم لتعديل المحتوى والعروض في أي وقت. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "كل مميزات Signature",
+            "لوحة تحكم (CMS) لتعديل النصوص والصور والأسعار",
+            "حاسبة أو نموذج تفاعلي متعدد الخطوات",
+            "دعم حتى 3 لغات يختارها العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "ضمان ودعم تقني لمدة 60 يوماً"
+          ],
+          "scopeLimits": [
+            "حتى 7 صفحات"
+          ],
+          "deliveryTime": "10 - 14 يوماً",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "الشركات التي تطلق حملات متكررة وتحتاج مرونة عالية.",
+          "included": [
+            "كل مميزات Signature",
+            "لوحة تحكم (CMS) لتعديل النصوص والصور والأسعار",
+            "حاسبة أو نموذج تفاعلي متعدد الخطوات",
+            "دعم حتى 3 لغات يختارها العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "ضمان ودعم تقني لمدة 60 يوماً"
+          ],
+          "notIncluded": [
+            "نظام دفع متعدد التجار"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "ربط WhatsApp Cloud API الآلي",
+              "priceDH": 1500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "تشمل اختيار 3 لغات/لهجات مع تسعير تلقائي حسب الصنف الأعلى. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-landing-elite",
+          "slug": "landing-elite",
+          "url": "https://staky-store.vercel.app/packages/landing-elite",
+          "name": "Landing Elite",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 8,
+          "priceDH": 12000,
+          "priceFormatted": "12,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منصة تسويقية فائقة مع صفحات هبوط متعددة وبنية تقنية للمنافسة العالمية.",
+          "descriptionAr": "منصة تسويقية فائقة مع صفحات هبوط متعددة وبنية تقنية للمنافسة العالمية. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "بناء نظام صفحات هبوط متعدد الحملات",
+            "لوحة إدارة متكاملة لإدارة الطلبات والمحتوى",
+            "تكامل APIs مخصص مع CRM وإدارة المتابعات",
+            "أداء فائق وحماية متقدمة للنماذج",
+            "دعم فني لمدة 90 يوماً"
+          ],
+          "scopeLimits": [
+            "حتى 10 صفحات مخصصة"
+          ],
+          "deliveryTime": "2 - 3 أسابيع",
+          "revisions": "شامل طوال المشروع",
+          "bestFor": "الوكالات، المطورين العقاريين، وشركات SaaS المتنامية.",
+          "included": [
+            "بناء نظام صفحات هبوط متعدد الحملات",
+            "لوحة إدارة متكاملة لإدارة الطلبات والمحتوى",
+            "تكامل APIs مخصص مع CRM وإدارة المتابعات",
+            "أداء فائق وحماية متقدمة للنماذج",
+            "دعم فني لمدة 90 يوماً"
+          ],
+          "notIncluded": [
+            "بناء تطبيق جوال"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تكامل نماذج تواصل ومسارات تحويل متقدمة",
+              "priceDH": 2500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-landing-enterprise",
+          "slug": "landing-enterprise",
+          "url": "https://staky-store.vercel.app/packages/landing-enterprise",
+          "name": "Landing Enterprise",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 9,
+          "priceDH": 20000,
+          "priceFormatted": "20,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منصة هبوط وموقع تعريفي مؤسساتي متعدد الأسواق واللغات.",
+          "descriptionAr": "منصة هبوط وموقع تعريفي مؤسساتي متعدد الأسواق واللغات. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "هندسة Next.js مؤسساتية عالية الاعتمادية",
+            "لوحة إدارة متقدمة بصلاحيات فرق",
+            "تكاملات خارجية مخصصة (ERP / CRM / Webhooks)",
+            "استراتيجية UX و SEO كاملة",
+            "مرافقة وتدريب الفريق بعد الإطلاق"
+          ],
+          "scopeLimits": [
+            "حتى 15 صفحة وقوالب حملات"
+          ],
+          "deliveryTime": "3 - 4 أسابيع",
+          "revisions": "مراجعات كاملة",
+          "bestFor": "المؤسسات الكبرى والشركات متعددة الفروع.",
+          "included": [
+            "هندسة Next.js مؤسساتية عالية الاعتمادية",
+            "لوحة إدارة متقدمة بصلاحيات فرق",
+            "تكاملات خارجية مخصصة (ERP / CRM / Webhooks)",
+            "استراتيجية UX و SEO كاملة",
+            "مرافقة وتدريب الفريق بعد الإطلاق"
+          ],
+          "notIncluded": [
+            "بوابات دفع معقدة متعددة العملات إلا بالاتفاق"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "عقد صيانة ودعم سنوي",
+              "priceDH": 4500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-landing-ultimate",
+          "slug": "landing-ultimate",
+          "url": "https://staky-store.vercel.app/packages/landing-ultimate",
+          "name": "Landing Ultimate",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 10,
+          "priceDH": 35000,
+          "priceFormatted": "35,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منظومة رقمية متقدمة تجمع التصميم السينمائي 3D والموشن جرافيك والتكاملات التقنية المتقدمة",
+          "descriptionAr": "منظومة رقمية متقدمة تجمع التصميم السينمائي 3D والموشن جرافيك والتكاملات التقنية المتقدمة صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "تجربة 3D وموشن جرافيك مدمج بالويب",
+            "صفحات هبوط وحملات ديناميكية غير محدودة عبر CMS",
+            "تجربة تفاعلية متقدمة مع نماذج طلب ومسارات تحويل مخصصة",
+            "اختبارات أداء وأمان وSEO شاملة"
+          ],
+          "scopeLimits": [
+            "النطاق يُضبط ضمن وثيقة عمل معتمدة"
+          ],
+          "deliveryTime": "4 - 6 أسابيع",
+          "revisions": "مراجعات كاملة",
+          "bestFor": "العلامات الرائدة والمشاريع ذات الاستثمار الكبير.",
+          "included": [
+            "تجربة 3D وموشن جرافيك مدمج بالويب",
+            "صفحات هبوط وحملات ديناميكية غير محدودة عبر CMS",
+            "تجربة تفاعلية متقدمة مع نماذج طلب ومسارات تحويل مخصصة",
+            "اختبارات أداء وأمان وSEO شاملة"
+          ],
+          "notIncluded": [
+            "تكاليف السيرفرات الخارجية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "نسخة تطبيق ويب متقدمة",
+              "priceDH": 8000
+            }
+          ],
+          "externalFeesOrHosting": "تكاليف السيرفرات الخارجية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-landing-infinity",
+          "slug": "landing-infinity",
+          "url": "https://staky-store.vercel.app/packages/landing-infinity",
+          "name": "Landing Infinity",
+          "group": "تطوير صفحات الهبوط",
+          "tierOrder": 11,
+          "priceDH": 50000,
+          "priceFormatted": "ابتداءً من 50,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "حل مخصص بالكامل بلا سقف — نصممه ونبنيه حول رؤيتك وطموحك العالمي.",
+          "descriptionAr": "حل مخصص بالكامل بلا سقف — نصممه ونبنيه حول رؤيتك وطموحك العالمي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "معمارية وتجربة حصرية مصممة من الصفر",
+            "تنفيذ متكامل يشمل التصميم والتطوير والموشن جرافيك والتكاملات التقنية المخصصة",
+            "تكامل كامل مع جميع أنظمة الشركة",
+            "دعم ومرافقة استراتيجية طويلة المدى"
+          ],
+          "scopeLimits": [
+            "يعتمد على نطاق المشروع النهائي"
+          ],
+          "deliveryTime": "يُحدد حسب النطاق",
+          "revisions": "غير محدود خلال التنفيذ",
+          "bestFor": "الشركات العالمية، الإطلاقات الكبرى، والمنصات المبتكرة.",
+          "included": [
+            "معمارية وتجربة حصرية مصممة من الصفر",
+            "تنفيذ متكامل يشمل التصميم والتطوير والموشن جرافيك والتكاملات التقنية المخصصة",
+            "تكامل كامل مع جميع أنظمة الشركة",
+            "دعم ومرافقة استراتيجية طويلة المدى"
+          ],
+          "notIncluded": [
+            "المصاريف السحابية والتراخيص الخارجية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "دعم وتطوير شهري مستمر",
+              "priceDH": 15000
+            }
+          ],
+          "externalFeesOrHosting": "المصاريف السحابية والتراخيص الخارجية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-store-mini",
+          "slug": "store-mini",
+          "url": "https://staky-store.vercel.app/packages/store-mini",
+          "name": "Store Mini",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 1,
+          "priceDH": 1200,
+          "priceFormatted": "1,200 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "متجر إلكتروني انطلاقي أنيق لبدء البيع أونلاين بسرعة.",
+          "descriptionAr": "متجر إلكتروني انطلاقي أنيق لبدء البيع أونلاين بسرعة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "تصميم متجاوب مع الهاتف والحاسوب",
+            "سلة شراء + نموذج طلب دفع عند الاستلام (COD)",
+            "صفحات تصنيفات ومنتجات واضحة",
+            "ربط WhatsApp لتأكيد الطلبات"
+          ],
+          "scopeLimits": [
+            "إدخال حتى 20 منتجاً أولياً",
+            "لغة واحدة"
+          ],
+          "deliveryTime": "3 - 4 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "المشاريع الجديدة بكتالوج صغير (حتى 20 منتجاً).",
+          "included": [
+            "تصميم متجاوب مع الهاتف والحاسوب",
+            "سلة شراء + نموذج طلب دفع عند الاستلام (COD)",
+            "صفحات تصنيفات ومنتجات واضحة",
+            "ربط WhatsApp لتأكيد الطلبات"
+          ],
+          "notIncluded": [
+            "الدومين والاستضافة",
+            "بوابة دفع إلكتروني متقدمة"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إدخال 50 منتجاً إضافياً",
+              "priceDH": 400
+            },
+            {
+              "name": "ربط Meta & TikTok Pixel",
+              "priceDH": 250
+            }
+          ],
+          "externalFeesOrHosting": "الدومين والاستضافة",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "يوجد نموذج حي (Live Demo): https://staky-store-mini.vercel.app/",
+          "demoUrl": "https://staky-store-mini.vercel.app/"
+        },
+        {
+          "id": "pkg-store-basic",
+          "slug": "store-basic",
+          "url": "https://staky-store.vercel.app/packages/store-basic",
+          "name": "Store Basic",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 2,
+          "priceDH": 1800,
+          "priceFormatted": "1,800 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "متجر إلكتروني أساسي مرتب مع لوحة إدارة لإضافة المنتجات والطلبات.",
+          "descriptionAr": "متجر إلكتروني أساسي مرتب مع لوحة إدارة لإضافة المنتجات والطلبات. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "لوحة تحكم لإدارة المنتجات والطلبات",
+            "خيارات المقاسات والألوان للمنتجات",
+            "بحث وتصنيفات منظمة + زر WhatsApp",
+            "تحسين السرعة وتجربة الشراء بالهاتف"
+          ],
+          "scopeLimits": [
+            "حتى 40 منتجاً أولياً",
+            "لغة واحدة"
+          ],
+          "deliveryTime": "4 - 5 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "المتاجر المحلية والعلامات التجارية الصغيرة.",
+          "included": [
+            "لوحة تحكم لإدارة المنتجات والطلبات",
+            "خيارات المقاسات والألوان للمنتجات",
+            "بحث وتصنيفات منظمة + زر WhatsApp",
+            "تحسين السرعة وتجربة الشراء بالهاتف"
+          ],
+          "notIncluded": [
+            "تعدد اللغات",
+            "ربط شركات الشحن API"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "ربط Google Sheets للطلبات",
+              "priceDH": 300
+            },
+            {
+              "name": "إضافة كوبونات خصم",
+              "priceDH": 350
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "لا توجد ملاحظات خاصة"
+        },
+        {
+          "id": "pkg-store-starter",
+          "slug": "store-starter",
+          "url": "https://staky-store.vercel.app/packages/store-starter",
+          "name": "Store Starter",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 3,
+          "priceDH": 2500,
+          "priceFormatted": "2,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "متجر احترافي جاهز للإعلانات مع تتبع التحويلات وكوبونات الخصم.",
+          "descriptionAr": "متجر احترافي جاهز للإعلانات مع تتبع التحويلات وكوبونات الخصم. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "كل مميزات Store Basic",
+            "ربط Meta Pixel + TikTok Pixel + GA4",
+            "نظام كوبونات خصم وعروض Bundle",
+            "صفحات سياسة الاسترجاع والخصوصية"
+          ],
+          "scopeLimits": [
+            "حتى 80 منتجاً أولياً",
+            "لغة واحدة"
+          ],
+          "deliveryTime": "5 - 7 أيام",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "علامات التجارة الإلكترونية الجاهزة للتوسع بالإعلانات.",
+          "included": [
+            "كل مميزات Store Basic",
+            "ربط Meta Pixel + TikTok Pixel + GA4",
+            "نظام كوبونات خصم وعروض Bundle",
+            "صفحات سياسة الاسترجاع والخصوصية"
+          ],
+          "notIncluded": [
+            "تطوير تطبيق جوال مرافق"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة لغة ثانية (فرنسي/إنجليزي)",
+              "priceDH": 650
+            },
+            {
+              "name": "ربط بوابة دفع إلكتروني",
+              "priceDH": 900
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "لا توجد ملاحظات خاصة"
+        },
+        {
+          "id": "pkg-store-business",
+          "slug": "store-business",
+          "url": "https://staky-store.vercel.app/packages/store-business",
+          "name": "Store Business",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 4,
+          "priceDH": 3500,
+          "priceFormatted": "3,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": true,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "متجر إلكتروني متكامل بتصميم مخصص وهوية متناسقة لرفع المبيعات.",
+          "descriptionAr": "متجر إلكتروني متكامل بتصميم مخصص وهوية متناسقة لرفع المبيعات. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "تصميم مخصص متناسق مع هوية علامتك",
+            "إدارة المخزون، الحالات، والطلبات بسهولة",
+            "فلاتر ذكية للبحث والتصنيف",
+            "تهيئة SEO تقني لصفحات المنتجات",
+            "دعم إضافة الدفع الإلكتروني والشحن"
+          ],
+          "scopeLimits": [
+            "حتى 150 منتجاً أولياً"
+          ],
+          "deliveryTime": "7 - 10 أيام",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "العلامات التجارية النشطة في الأزياء، التجميل، والإلكترونيات.",
+          "included": [
+            "تصميم مخصص متناسق مع هوية علامتك",
+            "إدارة المخزون، الحالات، والطلبات بسهولة",
+            "فلاتر ذكية للبحث والتصنيف",
+            "تهيئة SEO تقني لصفحات المنتجات",
+            "دعم إضافة الدفع الإلكتروني والشحن"
+          ],
+          "notIncluded": [
+            "اشتراك بوابات الدفع الشهرية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "ربط شركة توصيل عبر API",
+              "priceDH": 850
+            },
+            {
+              "name": "دعم لغتين كاملتين",
+              "priceDH": 950
+            }
+          ],
+          "externalFeesOrHosting": "اشتراك بوابات الدفع الشهرية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "موسومة كباقة «الأكثر طلباً» (isPopular: true)."
+        },
+        {
+          "id": "pkg-store-pro",
+          "slug": "store-pro",
+          "url": "https://staky-store.vercel.app/packages/store-pro",
+          "name": "Store Pro",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 5,
+          "priceDH": 7000,
+          "priceFormatted": "7,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "متجر احترافي ثنائي اللغة مع الدفع الإلكتروني وربط الشحن الآلي.",
+          "descriptionAr": "متجر احترافي ثنائي اللغة مع الدفع الإلكتروني وربط الشحن الآلي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "ربط بوابة دفع إلكتروني (Stripe / CMI / PayPal)",
+            "ربط شركات التوصيل والتتبع التلقائي",
+            "أنيميشن تفاعلية سلسة لبطاقات المنتجات",
+            "إشعارات الطلبات وتقارير المبيعات"
+          ],
+          "scopeLimits": [
+            "حتى 500 منتج"
+          ],
+          "deliveryTime": "10 - 14 يوماً",
+          "revisions": "4 جولات تعديل",
+          "bestFor": "العلامات المتنامية التي تبيع في عدة مدن أو دول.",
+          "included": [
+            "دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "ربط بوابة دفع إلكتروني (Stripe / CMI / PayPal)",
+            "ربط شركات التوصيل والتتبع التلقائي",
+            "أنيميشن تفاعلية سلسة لبطاقات المنتجات",
+            "إشعارات الطلبات وتقارير المبيعات"
+          ],
+          "notIncluded": [
+            "تصميم تطبيق Android/iOS منفصل"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "نظام نقاط ولاء للعملاء",
+              "priceDH": 1500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "تشمل اختيار 2 لغات/لهجات مع تسعير تلقائي حسب الصنف الأعلى."
+        },
+        {
+          "id": "pkg-store-signature",
+          "slug": "store-signature",
+          "url": "https://staky-store.vercel.app/packages/store-signature",
+          "name": "Store Signature",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 6,
+          "priceDH": 12000,
+          "priceFormatted": "12,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "تجربة تسوق فاخرة بتصميم حصري وأداء تقني عالٍ.",
+          "descriptionAr": "تجربة تسوق فاخرة بتصميم حصري وأداء تقني عالٍ. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "تصميم واجهة UI/UX حصرية وتنفيذها مباشرة ضمن مرحلة التطوير",
+            "بنية Headless سريعة جداً (Next.js)",
+            "دعم تعدد اللغات والعملات",
+            "توصيات منتجات ذكية و Upsell داخل السلة",
+            "ضمان ودعم تقني لمدة 60 يوماً"
+          ],
+          "scopeLimits": [
+            "عدد منتجات غير محدود برمجياً"
+          ],
+          "deliveryTime": "2 - 3 أسابيع",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "العلامات الفاخرة ومتاجر الـ DTC الطموحة.",
+          "included": [
+            "تصميم واجهة UI/UX حصرية وتنفيذها مباشرة ضمن مرحلة التطوير",
+            "بنية Headless سريعة جداً (Next.js)",
+            "دعم تعدد اللغات والعملات",
+            "توصيات منتجات ذكية و Upsell داخل السلة",
+            "ضمان ودعم تقني لمدة 60 يوماً"
+          ],
+          "notIncluded": [
+            "إنتاج جلسات تصوير المنتجات"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تطوير فلاتر وتصفية متقدمة للمنتجات",
+              "priceDH": 2800
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "لا توجد ملاحظات خاصة"
+        },
+        {
+          "id": "pkg-store-premium",
+          "slug": "store-premium",
+          "url": "https://staky-store.vercel.app/packages/store-premium",
+          "name": "Store Premium",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 7,
+          "priceDH": 18000,
+          "priceFormatted": "18,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منصة تجارة إلكترونية متقدمة لإدارة الطلبات ولوحات تحكم مالية.",
+          "descriptionAr": "منصة تجارة إلكترونية متقدمة لإدارة الطلبات ولوحات تحكم مالية. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "كل مميزات Store Signature",
+            "لوحة تحكم شاملة للمبيعات والأرباح والمخزون",
+            "إشعارات وروابط تأكيد الطلبات عبر WhatsApp والبريد الإلكتروني",
+            "نظام عملاء وحسابات مستخدمين متكامل",
+            "تهيئة SEO شاملة لآلاف الصفحات"
+          ],
+          "scopeLimits": [
+            "حسب نطاق التكاملات المتفق عليه"
+          ],
+          "deliveryTime": "3 - 4 أسابيع",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "الشركات ذات حجم الطلبات اليومي المرتفع.",
+          "included": [
+            "كل مميزات Store Signature",
+            "لوحة تحكم شاملة للمبيعات والأرباح والمخزون",
+            "إشعارات وروابط تأكيد الطلبات عبر WhatsApp والبريد الإلكتروني",
+            "نظام عملاء وحسابات مستخدمين متكامل",
+            "تهيئة SEO شاملة لآلاف الصفحات"
+          ],
+          "notIncluded": [
+            "تطبيق سائقين منفصل"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تكامل نظام ERP / محاسبة",
+              "priceDH": 3500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-store-enterprise",
+          "slug": "store-enterprise",
+          "url": "https://staky-store.vercel.app/packages/store-enterprise",
+          "name": "Store Enterprise",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 8,
+          "priceDH": 25000,
+          "priceFormatted": "25,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منظومة تجارة إلكترونية مؤسساتية تدعم الجملة والتجزئة والفروع.",
+          "descriptionAr": "منظومة تجارة إلكترونية مؤسساتية تدعم الجملة والتجزئة والفروع. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "بيع بالتجزئة والجملة (B2B/B2C) بأسعار مخصصة",
+            "تعدد المخازن وصلاحيات فريق العمل",
+            "تكامل APIs مع أنظمة ERP و CRM والمحاسبة",
+            "اختبارات أمان وحمل وأداء عالية",
+            "تدريب الفريق ودعم 90 يوماً"
+          ],
+          "scopeLimits": [
+            "يُحدد في وثيقة المتطلبات"
+          ],
+          "deliveryTime": "4 - 6 أسابيع",
+          "revisions": "مراجعات كاملة",
+          "bestFor": "الموزعين الكبار والشركات متعددة الفروع والمخازن.",
+          "included": [
+            "بيع بالتجزئة والجملة (B2B/B2C) بأسعار مخصصة",
+            "تعدد المخازن وصلاحيات فريق العمل",
+            "تكامل APIs مع أنظمة ERP و CRM والمحاسبة",
+            "اختبارات أمان وحمل وأداء عالية",
+            "تدريب الفريق ودعم 90 يوماً"
+          ],
+          "notIncluded": [
+            "مصاريف السيرفرات السحابية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "وحدة نقاط البيع (POS)",
+              "priceDH": 6500
+            }
+          ],
+          "externalFeesOrHosting": "مصاريف السيرفرات السحابية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-store-ultimate",
+          "slug": "store-ultimate",
+          "url": "https://staky-store.vercel.app/packages/store-ultimate",
+          "name": "Store Ultimate",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 9,
+          "priceDH": 40000,
+          "priceFormatted": "40,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "متجر/منصة متكاملة بقدرات Marketplace وتكاملات تقنية متقدمة.",
+          "descriptionAr": "متجر/منصة متكاملة بقدرات Marketplace وتكاملات تقنية متقدمة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "بنية قابلة لتعدد البائعين (Marketplace Ready)",
+            "لوحات تحكم مستقلة للإدارة والتجار",
+            "بحث فائق السرعة وتصفية متقدمة للمنتجات",
+            "تكامل كامل مع بوابات الدفع والشحن الإقليمية"
+          ],
+          "scopeLimits": [
+            "نطاق متكامل وفق عقد المشروع"
+          ],
+          "deliveryTime": "6 - 8 أسابيع",
+          "revisions": "مراجعات كاملة",
+          "bestFor": "منصات البيع الكبيرة والأسواق الإلكترونية.",
+          "included": [
+            "بنية قابلة لتعدد البائعين (Marketplace Ready)",
+            "لوحات تحكم مستقلة للإدارة والتجار",
+            "بحث فائق السرعة وتصفية متقدمة للمنتجات",
+            "تكامل كامل مع بوابات الدفع والشحن الإقليمية"
+          ],
+          "notIncluded": [
+            "التطبيقات الأصلية المستقلة إلا إذا أُضيفت"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تطبيق Android & iOS مرافق للمتجر",
+              "priceDH": 18000
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-store-infinity",
+          "slug": "store-infinity",
+          "url": "https://staky-store.vercel.app/packages/store-infinity",
+          "name": "Store Infinity",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 10,
+          "priceDH": 60000,
+          "priceFormatted": "ابتداءً من 60,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منظومة تجارة إلكترونية لا محدودة مصممة للأسواق الإقليمية والدولية.",
+          "descriptionAr": "منظومة تجارة إلكترونية لا محدودة مصممة للأسواق الإقليمية والدولية. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "تصميم ومعمارية موزعة عالية التوافر",
+            "تعدد الدول، اللغات، العملات، والضرائب",
+            "تكاملات ERP/WMS/CRM عميقة وتدفقات عمل مخصصة",
+            "تنفيذ مخصص وشامل للتصميم والهندسة البرمجية للمشروع"
+          ],
+          "scopeLimits": [
+            "حسب نطاق المشروع النهائي"
+          ],
+          "deliveryTime": "يُحدد حسب النطاق",
+          "revisions": "غير محدود خلال التنفيذ",
+          "bestFor": "المجموعات التجارية والمنصات الممولة.",
+          "included": [
+            "تصميم ومعمارية موزعة عالية التوافر",
+            "تعدد الدول، اللغات، العملات، والضرائب",
+            "تكاملات ERP/WMS/CRM عميقة وتدفقات عمل مخصصة",
+            "تنفيذ مخصص وشامل للتصميم والهندسة البرمجية للمشروع"
+          ],
+          "notIncluded": [
+            "تكاليف البنية التحتية والتراخيص الخارجية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "دعم وتطوير تقني شهري",
+              "priceDH": 18000
+            }
+          ],
+          "externalFeesOrHosting": "تكاليف البنية التحتية والتراخيص الخارجية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-store-custom",
+          "slug": "store-custom",
+          "url": "https://staky-store.vercel.app/packages/store-custom",
+          "name": "Store Custom",
+          "group": "تطوير المتاجر الإلكترونية",
+          "tierOrder": 11,
+          "priceDH": 100000,
+          "priceFormatted": "ابتداءً من 100,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": false,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "بناء منصة تجارة إلكترونية فريدة بالكامل على مقاس نموذج عملك الخاص.",
+          "descriptionAr": "بناء منصة تجارة إلكترونية فريدة بالكامل على مقاس نموذج عملك الخاص. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة web design development.",
+          "features": [
+            "استشارة وتحليل أعمال وتصميم هندسي شامل",
+            "بناء Backend و Frontend وتطبيقات متكاملة",
+            "معايير أمان مؤسساتية ومراجعة أداء",
+            "إدارة مشروع مخصصة واتفاقية مستوى خدمة SLA"
+          ],
+          "scopeLimits": [
+            "مفتوح ومفصل بالكامل حسب العقد"
+          ],
+          "deliveryTime": "يُحدد بعقد المشروع",
+          "revisions": "مخصص بالكامل",
+          "bestFor": "الشركات الكبرى، البنوك، وسلاسل التوزيع الوطنية.",
+          "included": [
+            "استشارة وتحليل أعمال وتصميم هندسي شامل",
+            "بناء Backend و Frontend وتطبيقات متكاملة",
+            "معايير أمان مؤسساتية ومراجعة أداء",
+            "إدارة مشروع مخصصة واتفاقية مستوى خدمة SLA"
+          ],
+          "notIncluded": [
+            "التكاليف السحابية والطرف الثالث"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تطوير تقارير ولوحات متابعة متقدمة للمخزون",
+              "priceDH": 25000
+            }
+          ],
+          "externalFeesOrHosting": "التكاليف السحابية والطرف الثالث",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        }
+      ]
+    },
+    {
+      "id": "srv-mobile",
+      "number": "02",
+      "slug": "mobile-app-development",
+      "url": "https://staky-store.vercel.app/services/mobile-app-development",
+      "nameAr": "تطوير تطبيقات الهاتف",
+      "nameEn": "Mobile App Development",
+      "shortTitleAr": "تطبيقات الهاتف",
+      "descriptionAr": "نحوّل فكرتك إلى تطبيق جوال حقيقي يعيش في جيوب عملائك على Android و iOS. نركز على الأداء السلس، التصميم العصري، والبنية البرمجية القابلة للنمو مع آلاف المستخدمين.",
+      "taglineAr": "تطبيقات Android و iOS سريعة وأنيقة من التطبيقات البسيطة حتى المنظومات المؤسساتية.",
+      "status": "متاحة",
+      "isComingSoon": false,
+      "isMonthly": false,
+      "totalPackages": 11,
+      "visiblePackages": 6,
+      "hiddenPackages": 5,
+      "groups": [
+        {
+          "id": "grp-mobile",
+          "labelAr": "باقات تطوير التطبيقات",
+          "labelEn": "Mobile App Packages"
+        }
+      ],
+      "toolsAndTech": [
+        "Flutter",
+        "React Native",
+        "Swift / Kotlin",
+        "Firebase",
+        "Supabase / Node.js",
+        "REST / GraphQL",
+        "App Store & Play Console"
+      ],
+      "processSteps": [
+        {
+          "step": 1,
+          "titleAr": "تحديد الوظائف ومسار المستخدم",
+          "durationAr": "3 - 7 أيام",
+          "descriptionAr": "نحصر الشاشات، الأدوار (مستخدم/إدارة/مندوب)، والوظائف الأساسية لكل إصدار لبناء خارطة طريق واضحة."
+        },
+        {
+          "step": 2,
+          "titleAr": "تصميم الشاشات والنماذج التفاعلية",
+          "durationAr": "5 - 14 يوماً",
+          "descriptionAr": "نخطط واجهات التطبيق وتجربة التنقل بوضوح لتنسجم مع أهداف المشروع وهويتك البصرية قبل البدء في البرمجة."
+        },
+        {
+          "step": 3,
+          "titleAr": "تطوير التطبيق والربط بالخادم والأنظمة",
+          "durationAr": "2 - 12 أسبوعاً",
+          "descriptionAr": "نطوّر واجهات التطبيق ونربطها بقاعدة البيانات، الإشعارات، الخرائط، الدفع، ولوحة الإدارة."
+        },
+        {
+          "step": 4,
+          "titleAr": "الاختبار على الأجهزة الحقيقية والأداء",
+          "durationAr": "4 - 10 أيام",
+          "descriptionAr": "نختبر التطبيق على أجهزة Android و iOS متعددة للتحقق من السرعة، الاستقرار، والأمان وتجربة الاستخدام."
+        },
+        {
+          "step": 5,
+          "titleAr": "النشر على المتاجر والدعم المستمر",
+          "durationAr": "2 - 5 أيام",
+          "descriptionAr": "نجهز ملفات النشر لـ Google Play و App Store ونساعدك في الإطلاق الأول والتحديثات المستقبلية."
+        }
+      ],
+      "faqs": [
+        {
+          "questionAr": "هل يعمل التطبيق على Android و iOS معاً؟",
+          "answerAr": "نعم، نستخدم تقنيات حديثة مثل Flutter و React Native لتقديم تطبيق عالي الأداء على النظامين بتكلفة ووقت أقل."
+        },
+        {
+          "questionAr": "هل أسعار باقات التطبيقات نهائية؟",
+          "answerAr": "الباقات المتوسطة فما فوق تحمل علامة «ابتداءً من» لأن السعر الدقيق يعتمد على عدد الشاشات والربط البرمجي المطلوب."
+        }
+      ],
+      "packages": [
+        {
+          "id": "pkg-app-nano",
+          "slug": "app-nano",
+          "url": "https://staky-store.vercel.app/packages/app-nano",
+          "name": "App Nano",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 1,
+          "priceDH": 2900,
+          "priceFormatted": "2,900 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "تطبيق مصغّر لعرض خدماتك أو متجرك البسيط على الهاتف.",
+          "descriptionAr": "تطبيق مصغّر لعرض خدماتك أو متجرك البسيط على الهاتف. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "واجهة أنيقة لـ Android (أو WebView محسّن)",
+            "عرض الخدمات أو المنتجات + زر تواصل/WhatsApp",
+            "إشعارات أساسية"
+          ],
+          "scopeLimits": [
+            "حتى 6 شاشات أساسية"
+          ],
+          "deliveryTime": "1 - 2 أسبوع",
+          "revisions": "تعديلان",
+          "bestFor": "أصحاب المتاجر أو الخدمات الذين يريدون أول حضور على الهاتف.",
+          "included": [
+            "واجهة أنيقة لـ Android (أو WebView محسّن)",
+            "عرض الخدمات أو المنتجات + زر تواصل/WhatsApp",
+            "إشعارات أساسية"
+          ],
+          "notIncluded": [
+            "رسوم حسابات Google Play / App Store"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة نسخة iOS",
+              "priceDH": 1500
+            }
+          ],
+          "externalFeesOrHosting": "رسوم حسابات Google Play / App Store",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي."
+        },
+        {
+          "id": "pkg-app-mini",
+          "slug": "app-mini",
+          "url": "https://staky-store.vercel.app/packages/app-mini",
+          "name": "App Mini",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 2,
+          "priceDH": 4500,
+          "priceFormatted": "4,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "تطبيق خفيف متوافق مع Android و iOS بوظائف واضحة وسريعة.",
+          "descriptionAr": "تطبيق خفيف متوافق مع Android و iOS بوظائف واضحة وسريعة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "تطبيق Flutter / React Native يعمل على Android و iOS",
+            "حتى 8 شاشات بتصميم حديث",
+            "نماذج طلب أو حجز مباشرة"
+          ],
+          "scopeLimits": [
+            "دور مستخدم واحد"
+          ],
+          "deliveryTime": "2 أسابيع",
+          "revisions": "تعديلان",
+          "bestFor": "المشاريع الصغيرة، الحجوزات البسيطة، أو المحتوى التعريفي.",
+          "included": [
+            "تطبيق Flutter / React Native يعمل على Android و iOS",
+            "حتى 8 شاشات بتصميم حديث",
+            "نماذج طلب أو حجز مباشرة"
+          ],
+          "notIncluded": [
+            "بوابات الدفع الإلكتروني"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "لوحة تحكم ويب لتعديل المحتوى",
+              "priceDH": 1800
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي."
+        },
+        {
+          "id": "pkg-app-basic",
+          "slug": "app-basic",
+          "url": "https://staky-store.vercel.app/packages/app-basic",
+          "name": "App Basic",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 3,
+          "priceDH": 7500,
+          "priceFormatted": "7,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "تطبيق متكامل مع حسابات مستخدمين ولوحة تحكم بسيطة.",
+          "descriptionAr": "تطبيق متكامل مع حسابات مستخدمين ولوحة تحكم بسيطة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "تسجيل دخول المستخدمين وحساباتهم",
+            "لوحة تحكم إدارية لإدارة البيانات",
+            "إشعارات Push Notifications",
+            "دعم لغة واحدة مع جاهزية للتوسع"
+          ],
+          "scopeLimits": [
+            "حتى 14 شاشة"
+          ],
+          "deliveryTime": "3 أسابيع",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "إطلاق MVP أولي واختباره مع مستخدمين حقيقيين.",
+          "included": [
+            "تسجيل دخول المستخدمين وحساباتهم",
+            "لوحة تحكم إدارية لإدارة البيانات",
+            "إشعارات Push Notifications",
+            "دعم لغة واحدة مع جاهزية للتوسع"
+          ],
+          "notIncluded": [
+            "رسوم متاجر التطبيقات"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة لغة ثانية",
+              "priceDH": 1500
+            }
+          ],
+          "externalFeesOrHosting": "رسوم متاجر التطبيقات",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي."
+        },
+        {
+          "id": "pkg-app-starter",
+          "slug": "app-starter",
+          "url": "https://staky-store.vercel.app/packages/app-starter",
+          "name": "App Starter",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 4,
+          "priceDH": 12000,
+          "priceFormatted": "12,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "تطبيق تجاري احترافي لحجوزات أو متجر إلكتروني مع ربط APIs.",
+          "descriptionAr": "تطبيق تجاري احترافي لحجوزات أو متجر إلكتروني مع ربط APIs. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "تصميم واجهة UI/UX مخصصة وتنفيذها مباشرة ضمن التطوير",
+            "سلة شراء أو نظام حجز مواعيد متكامل",
+            "لوحة إدارة متكاملة لمتابعة الطلبات",
+            "ربط خرائط أو إشعارات أو WhatsApp"
+          ],
+          "scopeLimits": [
+            "حتى 20 شاشة وتطبيق واحد للعملاء"
+          ],
+          "deliveryTime": "4 - 5 أسابيع",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "المتاجر الإلكترونية، العيادات، ومراكز التدريب.",
+          "included": [
+            "تصميم واجهة UI/UX مخصصة وتنفيذها مباشرة ضمن التطوير",
+            "سلة شراء أو نظام حجز مواعيد متكامل",
+            "لوحة إدارة متكاملة لمتابعة الطلبات",
+            "ربط خرائط أو إشعارات أو WhatsApp"
+          ],
+          "notIncluded": [
+            "تطبيق منفصل للسائقين"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "ربط دفع إلكتروني",
+              "priceDH": 2500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي."
+        },
+        {
+          "id": "pkg-app-business",
+          "slug": "app-business",
+          "url": "https://staky-store.vercel.app/packages/app-business",
+          "name": "App Business",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 5,
+          "priceDH": 18000,
+          "priceFormatted": "18,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": true,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "تطبيق أعمال متقدم ثنائي اللغة مع الدفع الإلكتروني وتكامل الأنظمة.",
+          "descriptionAr": "تطبيق أعمال متقدم ثنائي اللغة مع الدفع الإلكتروني وتكامل الأنظمة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "Android & iOS بأداء عالٍ وتصميم مخصص",
+            "دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "دفع إلكتروني + كوبونات + إشعارات متقدمة",
+            "لوحة تحكم شاملة مع تقارير وتحليلات",
+            "دعم النشر على Google Play و App Store"
+          ],
+          "scopeLimits": [
+            "تطبيق عملاء + لوحة إدارة"
+          ],
+          "deliveryTime": "5 - 7 أسابيع",
+          "revisions": "4 جولات تعديل",
+          "bestFor": "الشركات الناشئة الممولة والعلامات التجارية النامية.",
+          "included": [
+            "Android & iOS بأداء عالٍ وتصميم مخصص",
+            "دعم لغتين يختارهما العميل من قائمة اللغات واللهجات المعتمدة لدى STAKY، مع دعم اتجاه الكتابة المناسب لكل لغة RTL أو LTR",
+            "دفع إلكتروني + كوبونات + إشعارات متقدمة",
+            "لوحة تحكم شاملة مع تقارير وتحليلات",
+            "دعم النشر على Google Play و App Store"
+          ],
+          "notIncluded": [
+            "تكاليف السيرفر الخارجي"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تطبيق مندوب/سائق بسيط",
+              "priceDH": 8500
+            }
+          ],
+          "externalFeesOrHosting": "تكاليف السيرفر الخارجي",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "تشمل اختيار 2 لغات/لهجات مع تسعير تلقائي حسب الصنف الأعلى. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | موسومة كباقة «الأكثر طلباً» (isPopular: true)."
+        },
+        {
+          "id": "pkg-app-pro",
+          "slug": "app-pro",
+          "url": "https://staky-store.vercel.app/packages/app-pro",
+          "name": "App Pro",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 6,
+          "priceDH": 28000,
+          "priceFormatted": "28,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "منصة تطبيقات متقدمة بعدة أدوار وتكامل مباشر مع موقعك أو CRM.",
+          "descriptionAr": "منصة تطبيقات متقدمة بعدة أدوار وتكامل مباشر مع موقعك أو CRM. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "تطبيق متكامل + صلاحيات متعددة (عميل / مزود)",
+            "تتبع مباشر على الخرائط أو محادثات داخل التطبيق",
+            "بنية سحابية قابلة للتوسع + APIs موثقة",
+            "اختبارات جودة شاملة على أجهزة حقيقية"
+          ],
+          "scopeLimits": [
+            "نطاق متكامل وفق وثيقة التحليل"
+          ],
+          "deliveryTime": "7 - 10 أسابيع",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "خدمات التوصيل، العقارات، التعليم، والمنصات التفاعلية.",
+          "included": [
+            "تطبيق متكامل + صلاحيات متعددة (عميل / مزود)",
+            "تتبع مباشر على الخرائط أو محادثات داخل التطبيق",
+            "بنية سحابية قابلة للتوسع + APIs موثقة",
+            "اختبارات جودة شاملة على أجهزة حقيقية"
+          ],
+          "notIncluded": [
+            "حملات التسويق وتحميلات التطبيق"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "وحدة ذكاء اصطناعي داخل التطبيق",
+              "priceDH": 5500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي."
+        },
+        {
+          "id": "pkg-app-signature",
+          "slug": "app-signature",
+          "url": "https://staky-store.vercel.app/packages/app-signature",
+          "name": "App Signature",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 7,
+          "priceDH": 45000,
+          "priceFormatted": "45,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منظومة تطبيقات فاخرة تجمع تجربة UI/UX مذهلة بأداء مؤسساتي.",
+          "descriptionAr": "منظومة تطبيقات فاخرة تجمع تجربة UI/UX مذهلة بأداء مؤسساتي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "تصميم Design System حصري + Prototype كامل",
+            "تطبيق عملاء + تطبيق شريك/سائق + لوحة إدارة",
+            "تكامل دفع، خرائط، إشعارات، وتحليلات عميقة",
+            "ضمان إصلاح الأخطاء البرمجية ودعم فني لمدة 10 أيام بعد التسليم النهائي"
+          ],
+          "scopeLimits": [
+            "يُضبط في خارطة الطريق",
+            "يشمل الضمان إصلاح الأخطاء البرمجية والأعطال المتعلقة بالوظائف المتفق عليها في المشروع فقط"
+          ],
+          "deliveryTime": "10 - 12 أسبوعاً",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "الشركات الطموحة التي تبني منتجها الرئيسي على الهاتف.",
+          "included": [
+            "تصميم Design System حصري + Prototype كامل",
+            "تطبيق عملاء + تطبيق شريك/سائق + لوحة إدارة",
+            "تكامل دفع، خرائط، إشعارات، وتحليلات عميقة",
+            "ضمان إصلاح الأخطاء البرمجية ودعم فني لمدة 10 أيام بعد التسليم النهائي"
+          ],
+          "notIncluded": [
+            "مصاريف السيرفرات السحابية ورسوم الخدمات الخارجية",
+            "إضافة ميزات جديدة أو إعادة التصميم أو التعديلات التطويرية الإضافية بعد التسليم"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "فيديو Explainer ترويجي للتطبيق",
+              "priceDH": 4500
+            }
+          ],
+          "externalFeesOrHosting": "مصاريف السيرفرات السحابية ورسوم الخدمات الخارجية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-app-enterprise",
+          "slug": "app-enterprise",
+          "url": "https://staky-store.vercel.app/packages/app-enterprise",
+          "name": "App Enterprise",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 8,
+          "priceDH": 65000,
+          "priceFormatted": "ابتداءً من 65,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منظومة تطبيقات مؤسساتية مربوطة بأنظمة ERP و CRM والأمان العالي.",
+          "descriptionAr": "منظومة تطبيقات مؤسساتية مربوطة بأنظمة ERP و CRM والأمان العالي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "هندسة سحابية عالية التوافر والأمان",
+            "تكامل مع ERP / CRM وقواعد بيانات قائمة",
+            "تقارير تنفيذية وصلاحيات متقدمة (RBAC)",
+            "دعم ومرافقة فريقك التقني"
+          ],
+          "scopeLimits": [
+            "ابتداءً من — يعتمد على عدد التطبيقات والربط"
+          ],
+          "deliveryTime": "12 - 16 أسبوعاً",
+          "revisions": "كامل طوال التنفيذ",
+          "bestFor": "المؤسسات الكبرى والشركات متعددة الفروع.",
+          "included": [
+            "هندسة سحابية عالية التوافر والأمان",
+            "تكامل مع ERP / CRM وقواعد بيانات قائمة",
+            "تقارير تنفيذية وصلاحيات متقدمة (RBAC)",
+            "دعم ومرافقة فريقك التقني"
+          ],
+          "notIncluded": [
+            "التراخيص السحابية الخارجية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "عقد صيانة SLA سنوي",
+              "priceDH": 12000
+            }
+          ],
+          "externalFeesOrHosting": "التراخيص السحابية الخارجية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-app-ultimate",
+          "slug": "app-ultimate",
+          "url": "https://staky-store.vercel.app/packages/app-ultimate",
+          "name": "App Ultimate",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 9,
+          "priceDH": 95000,
+          "priceFormatted": "ابتداءً من 95,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منصة Super-App متعددة الخدمات بأداء فائق وقدرة توسع كبيرة.",
+          "descriptionAr": "منصة Super-App متعددة الخدمات بأداء فائق وقدرة توسع كبيرة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "تطبيقات متعددة الأدوار (3+ أطراف)",
+            "لوحات إدارة وتحكم متقدمة للمشرفين والمالية",
+            "دعم عدة أسواق دولية، مع إدارة الدول والعملات واللغات وإعدادات كل سوق من لوحة تحكم موحدة",
+            "اختبارات ضغط وأمان عالية المستوى"
+          ],
+          "scopeLimits": [
+            "حتى 3 دول/أسواق رئيسية في النسخة الأساسية (مع بنية قابلة لإضافة دول أخرى)",
+            "حتى 3 عملات مع تحديد عملة افتراضية وأسعار مستقلة لكل سوق",
+            "حتى 3 لغات داخل التطبيق مع دعم RTL/LTR وإدارة الترجمات",
+            "ابتداءً من — وفق العقد النهائي وعدد الأسواق والتكاملات"
+          ],
+          "deliveryTime": "4 - 5 أشهر",
+          "revisions": "مخصص بالكامل",
+          "bestFor": "المنصات الإقليمية والشركات الممولة.",
+          "included": [
+            "تطبيقات متعددة الأدوار (3+ أطراف)",
+            "لوحات إدارة وتحكم متقدمة للمشرفين والمالية",
+            "دعم عدة أسواق دولية، مع إدارة الدول والعملات واللغات وإعدادات كل سوق من لوحة تحكم موحدة",
+            "اختبارات ضغط وأمان عالية المستوى"
+          ],
+          "notIncluded": [
+            "مصاريف السحابة، الاستضافة، ورسوم متاجر التطبيقات",
+            "رسوم مزودي أسعار الصرف (FX APIs)، بوابات الدفع المحلية/الدولية، وخدمات الترجمة الاحترافية",
+            "إضافة أسواق أو عملات أو لغات إضافية فوق النطاق الأساسي (تُحسب كإضافة منفصلة)"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة سوق/دولة إضافية مع إعداد العملة واللغة",
+              "priceDH": 12000
+            }
+          ],
+          "externalFeesOrHosting": "مصاريف السحابة، الاستضافة، ورسوم متاجر التطبيقات | رسوم مزودي أسعار الصرف (FX APIs)، بوابات الدفع المحلية/الدولية، وخدمات الترجمة الاحترافية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-app-supreme",
+          "slug": "app-supreme",
+          "url": "https://staky-store.vercel.app/packages/app-supreme",
+          "name": "App Supreme",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 10,
+          "priceDH": 120000,
+          "priceFormatted": "ابتداءً من 120,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "حل مؤسساتي متكامل بمعمارية Microservices وتجربة Native فائقة.",
+          "descriptionAr": "حل مؤسساتي متكامل بمعمارية Microservices وتجربة Native فائقة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "معمارية Microservices موزعة",
+            "تطبيقات Native أو هجينة محسّنة بأقصى أداء",
+            "أنظمة مراقبة فورية (Observability) وتنبيهات",
+            "مراجعة تقنية واختبارات شاملة للجودة والأداء قبل التسليم"
+          ],
+          "scopeLimits": [
+            "ابتداءً من — يعتمد على النطاق"
+          ],
+          "deliveryTime": "5 - 6 أشهر",
+          "revisions": "مخصص بالكامل",
+          "bestFor": "الشركات الرائدة والمنصات المالية أو اللوجستية الكبرى.",
+          "included": [
+            "معمارية Microservices موزعة",
+            "تطبيقات Native أو هجينة محسّنة بأقصى أداء",
+            "أنظمة مراقبة فورية (Observability) وتنبيهات",
+            "مراجعة تقنية واختبارات شاملة للجودة والأداء قبل التسليم"
+          ],
+          "notIncluded": [
+            "البنية التحتية الخارجية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "صيانة وتطوير شهري مستمر",
+              "priceDH": 25000
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-app-infinity",
+          "slug": "app-infinity",
+          "url": "https://staky-store.vercel.app/packages/app-infinity",
+          "name": "App Infinity",
+          "group": "باقات تطوير التطبيقات",
+          "tierOrder": 11,
+          "priceDH": 150000,
+          "priceFormatted": "ابتداءً من 150,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منظومة تطبيقات وطنية أو دولية بلا حدود تقنية مع شراكة استراتيجية.",
+          "descriptionAr": "منظومة تطبيقات وطنية أو دولية بلا حدود تقنية مع شراكة استراتيجية. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة mobile app development.",
+          "features": [
+            "دراسة جدوى تقنية وتصميم منظومة شاملة",
+            "إصدارات Android, iOS, Web و Admin مترابطة",
+            "أعلى معايير الأمان، التشفير، والأداء",
+            "اتفاقية مستوى خدمة طويلة المدى"
+          ],
+          "scopeLimits": [
+            "ابتداءً من — يُضبط بالاتفاق"
+          ],
+          "deliveryTime": "يُحدد بعقد المشروع",
+          "revisions": "غير محدود خلال العقد",
+          "bestFor": "المجموعات الكبرى والمنصات الطموحة ذات الرؤية العالمية.",
+          "included": [
+            "دراسة جدوى تقنية وتصميم منظومة شاملة",
+            "إصدارات Android, iOS, Web و Admin مترابطة",
+            "أعلى معايير الأمان، التشفير، والأداء",
+            "اتفاقية مستوى خدمة طويلة المدى"
+          ],
+          "notIncluded": [
+            "التراخيص السحابية الخارجية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "مركز عمليات AI وأتمتة",
+              "priceDH": 30000
+            }
+          ],
+          "externalFeesOrHosting": "التراخيص السحابية الخارجية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        }
+      ]
+    },
+    {
+      "id": "srv-software",
+      "number": "03",
+      "slug": "software-systems",
+      "url": "https://staky-store.vercel.app/services/software-systems",
+      "nameAr": "تطوير البرمجيات والأنظمة",
+      "nameEn": "Software & Systems",
+      "shortTitleAr": "البرمجيات والأنظمة",
+      "descriptionAr": "عندما تتجاوز شركتك ملفات Excel المتناثرة، حان وقت نظام مخصص يوحّد البيانات، يقلل الأخطاء البشرية، ويمنحك رؤية فورية لكل قسم من أقسام عملك.",
+      "taglineAr": "أنظمة CRM و ERP ولوحات تحكم مخصصة لإدارة شركتك بكفاءة ووضوح كامل.",
+      "status": "Coming Soon (مؤجلة حالياً)",
+      "isComingSoon": true,
+      "isMonthly": false,
+      "totalPackages": 6,
+      "visiblePackages": 0,
+      "hiddenPackages": 6,
+      "groups": [
+        {
+          "id": "grp-software",
+          "labelAr": "باقات البرمجيات والأنظمة",
+          "labelEn": "Software & Systems Packages"
+        }
+      ],
+      "toolsAndTech": [
+        "Next.js",
+        "Node.js / Python",
+        "PostgreSQL",
+        "Prisma",
+        "Redis",
+        "Docker",
+        "RBAC Auth",
+        "REST APIs"
+      ],
+      "processSteps": [
+        {
+          "step": 1,
+          "titleAr": "تحليل العمليات وبنية البيانات",
+          "durationAr": "4 - 10 أيام",
+          "descriptionAr": "نجلس مع فريقك لفهم دورة العمل الحالية، نقاط الاختناق، والصلاحيات المطلوبة لكل موظف."
+        },
+        {
+          "step": 2,
+          "titleAr": "تصميم قاعدة البيانات والوحدات",
+          "durationAr": "5 - 10 أيام",
+          "descriptionAr": "نرسم مخطط النظام، قواعد البيانات، والواجهات الداخلية لضمان سهولة الاستخدام وسرعة الإدخال."
+        },
+        {
+          "step": 3,
+          "titleAr": "التطوير التدريجي (Agile Sprints)",
+          "durationAr": "3 - 12 أسبوعاً",
+          "descriptionAr": "نبني الوحدات خطوة بخطوة (المستخدمون، العملاء، المخزون، التقارير) مع عروض دورية لتجربتها مبكراً."
+        },
+        {
+          "step": 4,
+          "titleAr": "الأمان، النسخ الاحتياطي، وترحيل البيانات",
+          "durationAr": "3 - 7 أيام",
+          "descriptionAr": "نؤمّن الصلاحيات والنسخ الاحتياطي التلقائي ونستورد بياناتك القديمة من Excel أو أنظمة أخرى بأمان."
+        },
+        {
+          "step": 5,
+          "titleAr": "التدريب والتشغيل والمرافقة",
+          "durationAr": "مستمر",
+          "descriptionAr": "ندرب فريقك على استخدام النظام ونوفر فترة ضمان ودعم فني بعد التشغيل الفعلي."
+        }
+      ],
+      "faqs": [
+        {
+          "questionAr": "هل يمكن استيراد بياناتي الحالية من Excel؟",
+          "answerAr": "نعم، ننظف البيانات وننقلها إلى قاعدة البيانات الجديدة بسلاسة دون فقدان سجلاتك."
+        },
+        {
+          "questionAr": "هل أسعار هذه الخدمة قابلة للتعديل؟",
+          "answerAr": "نعم، هذه الأسعار هي أسعار أولية مقترحة ويمكن لإدارة STAKY تعديلها وتحديثها مباشرة من لوحة الإدارة."
+        }
+      ],
+      "packages": [
+        {
+          "id": "pkg-system-mini",
+          "slug": "system-mini",
+          "url": "https://staky-store.vercel.app/packages/system-mini",
+          "name": "System Mini",
+          "group": "باقات البرمجيات والأنظمة",
+          "tierOrder": 1,
+          "priceDH": 3500,
+          "priceFormatted": "3,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "نظام ويب مصغر لإدارة مهمة محددة مثل الطلبات أو العملاء.",
+          "descriptionAr": "نظام ويب مصغر لإدارة مهمة محددة مثل الطلبات أو العملاء. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة software systems.",
+          "features": [
+            "لوحة تحكم نظيفة وسريعة",
+            "وحدة إدارة واحدة (عملاء أو طلبات أو مخزون)",
+            "بحث، فلاتر، وتصدير Excel/PDF"
+          ],
+          "scopeLimits": [
+            "دور مستخدم واحد أو اثنان"
+          ],
+          "deliveryTime": "1 - 2 أسبوع",
+          "revisions": "تعديلان",
+          "bestFor": "الفرق الصغيرة التي تريد التخلص من ملفات Excel.",
+          "included": [
+            "لوحة تحكم نظيفة وسريعة",
+            "وحدة إدارة واحدة (عملاء أو طلبات أو مخزون)",
+            "بحث، فلاتر، وتصدير Excel/PDF"
+          ],
+          "notIncluded": [
+            "استضافة السيرفر السنوية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "وحدة فواتير PDF مخصصة",
+              "priceDH": 1200
+            }
+          ],
+          "externalFeesOrHosting": "استضافة السيرفر السنوية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-system-basic",
+          "slug": "system-basic",
+          "url": "https://staky-store.vercel.app/packages/system-basic",
+          "name": "System Basic",
+          "group": "باقات البرمجيات والأنظمة",
+          "tierOrder": 2,
+          "priceDH": 7500,
+          "priceFormatted": "7,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "نظام إدارة أساسي يجمع وحدتين مترابطتين مع صلاحيات مستخدمين.",
+          "descriptionAr": "نظام إدارة أساسي يجمع وحدتين مترابطتين مع صلاحيات مستخدمين. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة software systems.",
+          "features": [
+            "وحدتان مترابطتان (مثل CRM + فواتير أو مخزون + مبيعات)",
+            "نظام صلاحيات (مدير / موظف)",
+            "تقارير إحصائية ورسوم بيانية"
+          ],
+          "scopeLimits": [
+            "فرع واحد"
+          ],
+          "deliveryTime": "2 - 3 أسابيع",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "المتاجر والوكالات ومكاتب الخدمات.",
+          "included": [
+            "وحدتان مترابطتان (مثل CRM + فواتير أو مخزون + مبيعات)",
+            "نظام صلاحيات (مدير / موظف)",
+            "تقارير إحصائية ورسوم بيانية"
+          ],
+          "notIncluded": [
+            "تطبيق هاتف مرافق"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "ترحيل البيانات من Excel",
+              "priceDH": 1000
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-system-starter",
+          "slug": "system-starter",
+          "url": "https://staky-store.vercel.app/packages/system-starter",
+          "name": "System Starter",
+          "group": "باقات البرمجيات والأنظمة",
+          "tierOrder": 3,
+          "priceDH": 12000,
+          "priceFormatted": "12,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "نظام CRM أو إدارة مخزون متكامل يوحّد عمليات فريقك اليومية.",
+          "descriptionAr": "نظام CRM أو إدارة مخزون متكامل يوحّد عمليات فريقك اليومية. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة software systems.",
+          "features": [
+            "حتى 4 وحدات عمل متكاملة",
+            "إشعارات وتنبيهات تلقائية (مخزون/مواعيد)",
+            "سجل عمليات (Audit Log) وأمان متقدم",
+            "تصميم RTL/LTR عصري"
+          ],
+          "scopeLimits": [
+            "حتى فرعين"
+          ],
+          "deliveryTime": "3 - 5 أسابيع",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "الشركات الصغيرة والمتوسطة النشطة.",
+          "included": [
+            "حتى 4 وحدات عمل متكاملة",
+            "إشعارات وتنبيهات تلقائية (مخزون/مواعيد)",
+            "سجل عمليات (Audit Log) وأمان متقدم",
+            "تصميم RTL/LTR عصري"
+          ],
+          "notIncluded": [
+            "تكامل ERP خارجي معقد"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "ربط API مع متجرك الإلكتروني",
+              "priceDH": 2000
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-system-business",
+          "slug": "system-business",
+          "url": "https://staky-store.vercel.app/packages/system-business",
+          "name": "System Business",
+          "group": "باقات البرمجيات والأنظمة",
+          "tierOrder": 4,
+          "priceDH": 25000,
+          "priceFormatted": "25,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": true,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "نظام ERP/إدارة شركات مخصص يشمل المخزون والمبيعات والفواتير والتقارير.",
+          "descriptionAr": "نظام ERP/إدارة شركات مخصص يشمل المخزون والمبيعات والفواتير والتقارير. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة software systems.",
+          "features": [
+            "وحدات شاملة (عملاء، مبيعات، مخزون، موردون، فواتير)",
+            "تعدد الفروع والصلاحيات الدقيقة (RBAC)",
+            "لوحات تحكم تنفيذية وتقارير مالية",
+            "نسخ احتياطي تلقائي وتدريب الفريق"
+          ],
+          "scopeLimits": [
+            "حتى 5 فروع"
+          ],
+          "deliveryTime": "5 - 8 أسابيع",
+          "revisions": "4 جولات تعديل",
+          "bestFor": "الشركات المتوسطة، الموزعين، ومقدمي الخدمات متعددة الأقسام.",
+          "included": [
+            "وحدات شاملة (عملاء، مبيعات، مخزون، موردون، فواتير)",
+            "تعدد الفروع والصلاحيات الدقيقة (RBAC)",
+            "لوحات تحكم تنفيذية وتقارير مالية",
+            "نسخ احتياطي تلقائي وتدريب الفريق"
+          ],
+          "notIncluded": [
+            "مصاريف السيرفر السحابي"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "وحدة الموارد البشرية والحضور",
+              "priceDH": 5500
+            }
+          ],
+          "externalFeesOrHosting": "مصاريف السيرفر السحابي",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | موسومة كباقة «الأكثر طلباً» (isPopular: true). | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-system-pro",
+          "slug": "system-pro",
+          "url": "https://staky-store.vercel.app/packages/system-pro",
+          "name": "System Pro",
+          "group": "باقات البرمجيات والأنظمة",
+          "tierOrder": 5,
+          "priceDH": 50000,
+          "priceFormatted": "50,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "منظومة برمجيات متقدمة مع APIs مخصصة وأتمتة متكاملة للأقسام.",
+          "descriptionAr": "منظومة برمجيات متقدمة مع APIs مخصصة وأتمتة متكاملة للأقسام. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة software systems.",
+          "features": [
+            "تصميم معماري مخصص وقابل للتوسع",
+            "تكامل مع أنظمة الدفع، الشحن، والبريد",
+            "تقارير متقدمة وتصدير مخصص",
+            "دعم وضمان تقني 90 يوماً"
+          ],
+          "scopeLimits": [
+            "حسب وثيقة التحليل الفني"
+          ],
+          "deliveryTime": "8 - 12 أسبوعاً",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "المؤسسات ذات العمليات المعقدة وحجم البيانات الكبير.",
+          "included": [
+            "تصميم معماري مخصص وقابل للتوسع",
+            "تكامل مع أنظمة الدفع، الشحن، والبريد",
+            "تقارير متقدمة وتصدير مخصص",
+            "دعم وضمان تقني 90 يوماً"
+          ],
+          "notIncluded": [
+            "الأجهزة والمعدات الميدانية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "بوابة عملاء أو موردين خارجية",
+              "priceDH": 9000
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-system-enterprise",
+          "slug": "system-enterprise",
+          "url": "https://staky-store.vercel.app/packages/system-enterprise",
+          "name": "System Enterprise",
+          "group": "باقات البرمجيات والأنظمة",
+          "tierOrder": 6,
+          "priceDH": 80000,
+          "priceFormatted": "ابتداءً من 80,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "نظام ERP مؤسساتي مخصص بالكامل يربط كل فروعك ومنصاتك.",
+          "descriptionAr": "نظام ERP مؤسساتي مخصص بالكامل يربط كل فروعك ومنصاتك. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة software systems.",
+          "features": [
+            "هندسة موزعة فائقة الأمان والأداء",
+            "تعدد فروع، عملات، ضرائب، وصلاحيات كاملة",
+            "تكامل عميق مع الأنظمة المحاسبية والمواقع",
+            "مرافقة مستمرة واتفاقية SLA"
+          ],
+          "scopeLimits": [
+            "ابتداءً من — يعتمد على الوحدات والربط"
+          ],
+          "deliveryTime": "يُحدد حسب النطاق",
+          "revisions": "كامل طوال التنفيذ",
+          "bestFor": "المجموعات الكبرى، المصانع، وسلاسل التوزيع الوطنية.",
+          "included": [
+            "هندسة موزعة فائقة الأمان والأداء",
+            "تعدد فروع، عملات، ضرائب، وصلاحيات كاملة",
+            "تكامل عميق مع الأنظمة المحاسبية والمواقع",
+            "مرافقة مستمرة واتفاقية SLA"
+          ],
+          "notIncluded": [
+            "تكاليف السيرفرات الخارجية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تحليلات تنبؤية بالذكاء الاصطناعي",
+              "priceDH": 15000
+            }
+          ],
+          "externalFeesOrHosting": "تكاليف السيرفرات الخارجية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        }
+      ]
+    },
+    {
+      "id": "srv-ai",
+      "number": "04",
+      "slug": "ai-automation",
+      "url": "https://staky-store.vercel.app/services/ai-automation",
+      "nameAr": "الذكاء الاصطناعي وأتمتة الأعمال",
+      "nameEn": "AI & Automation",
+      "shortTitleAr": "الذكاء الاصطناعي",
+      "descriptionAr": "نجعل الذكاء الاصطناعي يعمل فعلياً داخل شركتك: من الرد الفوري على عملاء WhatsApp والموقع، إلى أتمتة إدخال البيانات وربط أدواتك المختلفة لتعمل بتناغم تلقائي.",
+      "taglineAr": "مساعدون أذكياء وروبوتات محادثة وأتمتة عمليات توفر عشرات الساعات أسبوعياً.",
+      "status": "Coming Soon (مؤجلة حالياً)",
+      "isComingSoon": true,
+      "isMonthly": false,
+      "totalPackages": 6,
+      "visiblePackages": 0,
+      "hiddenPackages": 6,
+      "groups": [
+        {
+          "id": "grp-ai",
+          "labelAr": "باقات الذكاء الاصطناعي والأتمتة",
+          "labelEn": "AI & Automation Packages"
+        }
+      ],
+      "toolsAndTech": [
+        "OpenAI / Gemini APIs",
+        "n8n",
+        "Make",
+        "LangChain / RAG",
+        "WhatsApp Cloud API",
+        "Python / Node.js",
+        "Vector DBs",
+        "Webhooks"
+      ],
+      "processSteps": [
+        {
+          "step": 1,
+          "titleAr": "اكتشاف المهام القابلة للأتمتة",
+          "durationAr": "1 - 3 أيام",
+          "descriptionAr": "نرسم خريطة المهام اليومية المتكررة ونحسب أسرع الفرص التي توفر الوقت وتزيد المبيعات."
+        },
+        {
+          "step": 2,
+          "titleAr": "تصميم منطق الأتمتة وقاعدة المعرفة",
+          "durationAr": "2 - 5 أيام",
+          "descriptionAr": "نجهز سيناريوهات المحادثة، البيانات المعتمدة، وقواعد القرار التي سيتبعها المساعد الذكي."
+        },
+        {
+          "step": 3,
+          "titleAr": "البناء والربط مع أدواتك وقنواتك",
+          "durationAr": "3 - 14 يوماً",
+          "descriptionAr": "نبني الـ AI Agent أو مسار الأتمتة ونربطه بـ WhatsApp أو الموقع أو الـ CRM أو قواعد بياناتك."
+        },
+        {
+          "step": 4,
+          "titleAr": "اختبار الدقة ومنع الهلوسة",
+          "durationAr": "2 - 4 أيام",
+          "descriptionAr": "نختبر عشرات الأسئلة والسيناريوهات الواقعية للتأكد من دقة الإجابات وتحويل الحالات الحساسة لفريقك."
+        },
+        {
+          "step": 5,
+          "titleAr": "التشغيل والمراقبة والتحسين",
+          "durationAr": "مستمر",
+          "descriptionAr": "نراقب الأداء الفعلي بعد الإطلاق ونحدّث الردود وسيناريوهات العمل مع نمو نشاطك."
+        }
+      ],
+      "faqs": [
+        {
+          "questionAr": "هل يفهم المساعد الذكي الدارجة المغربية والعربية والفرنسية؟",
+          "answerAr": "نعم، نضبط النماذج والتعليمات لفهم اللهجة المغربية والعربية والفرنسية والإنجليزية والرد بلغة العميل تلقائياً."
+        }
+      ],
+      "packages": [
+        {
+          "id": "pkg-ai-mini",
+          "slug": "ai-mini",
+          "url": "https://staky-store.vercel.app/packages/ai-mini",
+          "name": "AI Mini",
+          "group": "باقات الذكاء الاصطناعي والأتمتة",
+          "tierOrder": 1,
+          "priceDH": 1500,
+          "priceFormatted": "1,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "مساعد ذكي بسيط أو أتمتة لمهمة متكررة توفر وقتك يومياً.",
+          "descriptionAr": "مساعد ذكي بسيط أو أتمتة لمهمة متكررة توفر وقتك يومياً. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ai automation.",
+          "features": [
+            "إعداد روبوت أسئلة شائعة أو مسار أتمتة واحد",
+            "ربط أداة أو أداتين (مثل Form → Sheets/WhatsApp)",
+            "شرح طريقة التشغيل والتعديل"
+          ],
+          "scopeLimits": [
+            "مسار أتمتة واحد"
+          ],
+          "deliveryTime": "2 - 4 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "أصحاب المشاريع الراغبين في أول تجربة عملية للذكاء الاصطناعي.",
+          "included": [
+            "إعداد روبوت أسئلة شائعة أو مسار أتمتة واحد",
+            "ربط أداة أو أداتين (مثل Form → Sheets/WhatsApp)",
+            "شرح طريقة التشغيل والتعديل"
+          ],
+          "notIncluded": [
+            "تكاليف استهلاك API الشهرية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "مسار أتمتة إضافي",
+              "priceDH": 700
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ai-basic",
+          "slug": "ai-basic",
+          "url": "https://staky-store.vercel.app/packages/ai-basic",
+          "name": "AI Basic",
+          "group": "باقات الذكاء الاصطناعي والأتمتة",
+          "tierOrder": 2,
+          "priceDH": 3500,
+          "priceFormatted": "3,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "AI Chatbot مدرب على معلومات خدماتك ومنتجاتك لخدمة العملاء 24/7.",
+          "descriptionAr": "AI Chatbot مدرب على معلومات خدماتك ومنتجاتك لخدمة العملاء 24/7. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ai automation.",
+          "features": [
+            "مساعد ذكي يفهم العربية والدارجة والفرنسية والإنجليزية",
+            "تدريب على ملف الأسعار والأسئلة الشائعة",
+            "دمج بالموقع أو قناة تواصل واحدة",
+            "تحويل تلقائي للفريق عند الحالات المعقدة"
+          ],
+          "scopeLimits": [
+            "قناة واحدة وقاعدة معرفة أساسية"
+          ],
+          "deliveryTime": "4 - 6 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "المتاجر الإلكترونية والعيادات ومقدمي الخدمات.",
+          "included": [
+            "مساعد ذكي يفهم العربية والدارجة والفرنسية والإنجليزية",
+            "تدريب على ملف الأسعار والأسئلة الشائعة",
+            "دمج بالموقع أو قناة تواصل واحدة",
+            "تحويل تلقائي للفريق عند الحالات المعقدة"
+          ],
+          "notIncluded": [
+            "رسوم Meta WhatsApp Cloud إن وُجدت"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة قناة WhatsApp إضافية",
+              "priceDH": 1200
+            }
+          ],
+          "externalFeesOrHosting": "رسوم Meta WhatsApp Cloud إن وُجدت",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ai-starter",
+          "slug": "ai-starter",
+          "url": "https://staky-store.vercel.app/packages/ai-starter",
+          "name": "AI Starter",
+          "group": "باقات الذكاء الاصطناعي والأتمتة",
+          "tierOrder": 3,
+          "priceDH": 7500,
+          "priceFormatted": "7,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "أتمتة مترابطة تربط المبيعات والطلبات والردود الذكية تلقائياً.",
+          "descriptionAr": "أتمتة مترابطة تربط المبيعات والطلبات والردود الذكية تلقائياً. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ai automation.",
+          "features": [
+            "حتى 5 مسارات أتمتة (n8n / Make)",
+            "AI Assistant لتأهيل العملاء وتسجيل الطلبات",
+            "ربط WhatsApp / الموقع مع CRM أو Google Sheets",
+            "اختبارات دقة ومنع الهلوسة"
+          ],
+          "scopeLimits": [
+            "حتى 5 سيناريوهات رئيسية"
+          ],
+          "deliveryTime": "1 - 2 أسبوع",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "الفرق التسويقية والمتاجر التي تستقبل عشرات الطلبات يومياً.",
+          "included": [
+            "حتى 5 مسارات أتمتة (n8n / Make)",
+            "AI Assistant لتأهيل العملاء وتسجيل الطلبات",
+            "ربط WhatsApp / الموقع مع CRM أو Google Sheets",
+            "اختبارات دقة ومنع الهلوسة"
+          ],
+          "notIncluded": [
+            "تطوير نظام ERP جديد"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "ربط البريد الإلكتروني الآلي",
+              "priceDH": 1500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ai-business",
+          "slug": "ai-business",
+          "url": "https://staky-store.vercel.app/packages/ai-business",
+          "name": "AI Business",
+          "group": "باقات الذكاء الاصطناعي والأتمتة",
+          "tierOrder": 4,
+          "priceDH": 15000,
+          "priceFormatted": "15,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": true,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "نظام ذكاء اصطناعي وأتمتة شامل للمبيعات والدعم والعمليات الداخلية.",
+          "descriptionAr": "نظام ذكاء اصطناعي وأتمتة شامل للمبيعات والدعم والعمليات الداخلية. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ai automation.",
+          "features": [
+            "عدة قنوات (WhatsApp + Instagram/Web + Email)",
+            "قاعدة معرفة RAG متقدمة لتحديث الملفات تلقائياً",
+            "أتمتة الفواتير، المتابعات، وتقارير الإدارة",
+            "لوحة متابعة أو إشعارات فورية للفريق"
+          ],
+          "scopeLimits": [
+            "حتى 10 مسارات أتمتة متكاملة"
+          ],
+          "deliveryTime": "2 - 3 أسابيع",
+          "revisions": "4 جولات تعديل",
+          "bestFor": "الشركات النامية التي تريد رفع الإنتاجية دون مضاعفة التكاليف.",
+          "included": [
+            "عدة قنوات (WhatsApp + Instagram/Web + Email)",
+            "قاعدة معرفة RAG متقدمة لتحديث الملفات تلقائياً",
+            "أتمتة الفواتير، المتابعات، وتقارير الإدارة",
+            "لوحة متابعة أو إشعارات فورية للفريق"
+          ],
+          "notIncluded": [
+            "تكاليف API السحابية الشهرية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "محلل مستندات وفواتير بالذكاء الاصطناعي",
+              "priceDH": 3500
+            }
+          ],
+          "externalFeesOrHosting": "تكاليف API السحابية الشهرية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | موسومة كباقة «الأكثر طلباً» (isPopular: true). | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ai-pro",
+          "slug": "ai-pro",
+          "url": "https://staky-store.vercel.app/packages/ai-pro",
+          "name": "AI Pro",
+          "group": "باقات الذكاء الاصطناعي والأتمتة",
+          "tierOrder": 5,
+          "priceDH": 30000,
+          "priceFormatted": "30,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تطوير أدوات AI مخصصة ووكلاء أذكياء (AI Agents) لعدة أقسام.",
+          "descriptionAr": "تطوير أدوات AI مخصصة ووكلاء أذكياء (AI Agents) لعدة أقسام. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ai automation.",
+          "features": [
+            "بناء AI Agents متخصصة (مبيعات، دعم، تحليل بيانات)",
+            "تكامل عميق مع قواعد البيانات وواجهات API",
+            "واجهة استخدام خاصة لفريق العمل",
+            "مراقبة أداء وتحسين مستمر لمدة 60 يوماً"
+          ],
+          "scopeLimits": [
+            "وفق وثيقة النطاق المعتمدة"
+          ],
+          "deliveryTime": "3 - 5 أسابيع",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "الشركات التقنية والوكالات والمؤسسات المتوسطة.",
+          "included": [
+            "بناء AI Agents متخصصة (مبيعات، دعم، تحليل بيانات)",
+            "تكامل عميق مع قواعد البيانات وواجهات API",
+            "واجهة استخدام خاصة لفريق العمل",
+            "مراقبة أداء وتحسين مستمر لمدة 60 يوماً"
+          ],
+          "notIncluded": [
+            "تراخيص LLM أو السحابة الخاصة"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تدريب الفريق على استخدام الأداة",
+              "priceDH": 3000
+            }
+          ],
+          "externalFeesOrHosting": "تراخيص LLM أو السحابة الخاصة",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ai-enterprise",
+          "slug": "ai-enterprise",
+          "url": "https://staky-store.vercel.app/packages/ai-enterprise",
+          "name": "AI Enterprise",
+          "group": "باقات الذكاء الاصطناعي والأتمتة",
+          "tierOrder": 6,
+          "priceDH": 60000,
+          "priceFormatted": "ابتداءً من 60,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تحول كامل بالذكاء الاصطناعي مع أعلى درجات الخصوصية والأمان المؤسساتي.",
+          "descriptionAr": "تحول كامل بالذكاء الاصطناعي مع أعلى درجات الخصوصية والأمان المؤسساتي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ai automation.",
+          "features": [
+            "هندسة AI خاصة ومؤمّنة بالكامل",
+            "ربط شامل مع ERP / CRM / أنظمة البيانات",
+            "تحليلات وتنبؤات ذكية لدعم القرار",
+            "مرافقة استراتيجية واتفاقية دعم SLA"
+          ],
+          "scopeLimits": [
+            "ابتداءً من — يعتمد على حجم البيانات والربط"
+          ],
+          "deliveryTime": "يُحدد حسب النطاق",
+          "revisions": "مخصص بالكامل",
+          "bestFor": "المؤسسات الكبرى التي تتطلب خصوصية عالية وتكاملاً شاملاً.",
+          "included": [
+            "هندسة AI خاصة ومؤمّنة بالكامل",
+            "ربط شامل مع ERP / CRM / أنظمة البيانات",
+            "تحليلات وتنبؤات ذكية لدعم القرار",
+            "مرافقة استراتيجية واتفاقية دعم SLA"
+          ],
+          "notIncluded": [
+            "مصاريف السيرفرات السحابية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "صيانة وتطوير AI شهري",
+              "priceDH": 12000
+            }
+          ],
+          "externalFeesOrHosting": "مصاريف السيرفرات السحابية",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        }
+      ]
+    },
+    {
+      "id": "srv-branding",
+      "number": "05",
+      "slug": "branding-visual-identity",
+      "url": "https://staky-store.vercel.app/services/branding-visual-identity",
+      "nameAr": "الهوية البصرية والعلامات التجارية",
+      "nameEn": "Branding & Visual Identity",
+      "shortTitleAr": "الهوية البصرية",
+      "descriptionAr": "الهوية البصرية ليست مجرد شعار؛ إنها الشخصية الكاملة لعلامتك التجارية عبر الموقع، التطبيق، التغليف، ومنصات التواصل. نبني هويات جريئة، متناسقة، وقابلة للاستخدام في كل مكان.",
+      "taglineAr": "شعارات وأنظمة بصرية متكاملة تصنع علامة تجارية تُميَّز وتُتذكَّر من النظرة الأولى.",
+      "status": "متاحة",
+      "isComingSoon": false,
+      "isMonthly": false,
+      "totalPackages": 6,
+      "visiblePackages": 3,
+      "hiddenPackages": 3,
+      "groups": [
+        {
+          "id": "grp-branding",
+          "labelAr": "باقات الهوية البصرية",
+          "labelEn": "Branding Packages"
+        }
+      ],
+      "toolsAndTech": [
+        "Adobe Illustrator",
+        "Photoshop",
+        "After Effects",
+        "Brand Book Systems",
+        "Print-Ready CMYK",
+        "Digital RGB"
+      ],
+      "processSteps": [
+        {
+          "step": 1,
+          "titleAr": "اكتشاف العلامة ودراسة المنافسين",
+          "durationAr": "2 - 3 أيام",
+          "descriptionAr": "نفهم رؤيتك، جمهورك المستهدف، نبرة علامتك، وكيف تتميز عن المنافسين في السوق."
+        },
+        {
+          "step": 2,
+          "titleAr": "الاتجاه الإبداعي ولوحات الإلهام",
+          "durationAr": "2 - 4 أيام",
+          "descriptionAr": "نقدم اتجاهات بصرية (أمزجة ألوان، خطوط، أساليب) لاختيار المسار الأقرب لشخصية مشروعك."
+        },
+        {
+          "step": 3,
+          "titleAr": "تصميم الشعار والمفاهيم الأولية",
+          "durationAr": "4 - 10 أيام",
+          "descriptionAr": "نبتكر مفاهيم شعار أصلية ونستعرضها على نماذج واقعية (Mockups) ثم نطوّر الخيار المعتمد بدقة."
+        },
+        {
+          "step": 4,
+          "titleAr": "توسيع الهوية والتطبيقات",
+          "durationAr": "4 - 10 أيام",
+          "descriptionAr": "نبني منظومة الألوان، الخطوط، الأنماط، البطاقات، التغليف، وقوالب التواصل الاجتماعي."
+        },
+        {
+          "step": 5,
+          "titleAr": "دليل العلامة وتسليم الملفات المصدرية",
+          "durationAr": "1 - 2 يوم",
+          "descriptionAr": "نسلمك جميع الملفات بدقة عالية (SVG, PDF, PNG, ملفات المصدر) مع دليل استخدام واضح."
+        }
+      ],
+      "faqs": [
+        {
+          "questionAr": "هل أحصل على الملفات المصدرية المفتوحة للشعار؟",
+          "answerAr": "نعم، جميع الباقات تتضمن صيغاً عالية الجودة ونسخاً متجهية (SVG/PDF/PNG) حسب مستوى الباقة."
+        }
+      ],
+      "packages": [
+        {
+          "id": "pkg-brand-mini",
+          "slug": "brand-mini",
+          "url": "https://staky-store.vercel.app/packages/brand-mini",
+          "name": "Brand Mini",
+          "group": "باقات الهوية البصرية",
+          "tierOrder": 1,
+          "priceDH": 700,
+          "priceFormatted": "700 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "شعار نظيف وأنيق مع ألوان مقترحة لانطلاقة سريعة.",
+          "descriptionAr": "شعار نظيف وأنيق مع ألوان مقترحة لانطلاقة سريعة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة branding visual identity.",
+          "features": [
+            "مفهومان أوليان للشعار",
+            "لوحة ألوان أساسية",
+            "ملفات PNG بخلفية شفافة ونسخة SVG"
+          ],
+          "scopeLimits": [
+            "شعار فقط بدون مطبوعات"
+          ],
+          "deliveryTime": "2 - 3 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "المشاريع الصغيرة والصفحات الجديدة.",
+          "included": [
+            "مفهومان أوليان للشعار",
+            "لوحة ألوان أساسية",
+            "ملفات PNG بخلفية شفافة ونسخة SVG"
+          ],
+          "notIncluded": [
+            "دليل علامة تجارية شامل"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تصميم بطاقة عمل (Business Card)",
+              "priceDH": 250
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي."
+        },
+        {
+          "id": "pkg-brand-basic",
+          "slug": "brand-basic",
+          "url": "https://staky-store.vercel.app/packages/brand-basic",
+          "name": "Brand Basic",
+          "group": "باقات الهوية البصرية",
+          "tierOrder": 2,
+          "priceDH": 1500,
+          "priceFormatted": "1,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "شعار احترافي متكامل مع نسخ متعددة ولوحة ألوان وخطوط.",
+          "descriptionAr": "شعار احترافي متكامل مع نسخ متعددة ولوحة ألوان وخطوط. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة branding visual identity.",
+          "features": [
+            "3 مفاهيم أصلية للشعار",
+            "نسخة أفقية، عمودية، وأيقونة للسوشيال",
+            "اختيار خطوط عربية ولاتينية متناسقة",
+            "ملفات جاهزة للويب والطباعة (SVG/PDF/PNG)"
+          ],
+          "scopeLimits": [
+            "بدون تصميم تغليف"
+          ],
+          "deliveryTime": "4 - 5 أيام",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "المتاجر الإلكترونية ومقدمي الخدمات الجدد.",
+          "included": [
+            "3 مفاهيم أصلية للشعار",
+            "نسخة أفقية، عمودية، وأيقونة للسوشيال",
+            "اختيار خطوط عربية ولاتينية متناسقة",
+            "ملفات جاهزة للويب والطباعة (SVG/PDF/PNG)"
+          ],
+          "notIncluded": [
+            "تصميم موقع أو فيديوهات"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "قوالب صور بروفايل وأغلفة للسوشيال",
+              "priceDH": 450
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي."
+        },
+        {
+          "id": "pkg-brand-starter",
+          "slug": "brand-starter",
+          "url": "https://staky-store.vercel.app/packages/brand-starter",
+          "name": "Brand Starter",
+          "group": "باقات الهوية البصرية",
+          "tierOrder": 3,
+          "priceDH": 3000,
+          "priceFormatted": "3,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "هوية بصرية كاملة مع دليل استخدام مختصر ونماذج عرض واقعية.",
+          "descriptionAr": "هوية بصرية كاملة مع دليل استخدام مختصر ونماذج عرض واقعية. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة branding visual identity.",
+          "features": [
+            "تصميم شعار متكامل + عناصر جرافيك وأنماط",
+            "Mini Brand Guidelines (PDF)",
+            "نماذج Mockups واقعية لعرض الهوية",
+            "تصميم مطبوعات أساسية (بطاقة، ورق رسمي)"
+          ],
+          "scopeLimits": [
+            "حتى عنصري مطبوعات"
+          ],
+          "deliveryTime": "6 - 8 أيام",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "الشركات الناشئة والعلامات الطموحة.",
+          "included": [
+            "تصميم شعار متكامل + عناصر جرافيك وأنماط",
+            "Mini Brand Guidelines (PDF)",
+            "نماذج Mockups واقعية لعرض الهوية",
+            "تصميم مطبوعات أساسية (بطاقة، ورق رسمي)"
+          ],
+          "notIncluded": [
+            "تصميم تغليف كامل للمنتجات"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تصميم علبة أو ملصق منتج",
+              "priceDH": 750
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي."
+        },
+        {
+          "id": "pkg-brand-business",
+          "slug": "brand-business",
+          "url": "https://staky-store.vercel.app/packages/brand-business",
+          "name": "Brand Business",
+          "group": "باقات الهوية البصرية",
+          "tierOrder": 4,
+          "priceDH": 5500,
+          "priceFormatted": "5,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": true,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "هوية بصرية متكاملة جاهزة للويب والتغليف ومنصات التواصل.",
+          "descriptionAr": "هوية بصرية متكاملة جاهزة للويب والتغليف ومنصات التواصل. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة branding visual identity.",
+          "features": [
+            "بحث منافسين + اتجاه إبداعي متكامل",
+            "منظومة شعار كاملة وأيقونات مخصصة",
+            "دليل علامة تجارية شامل (Brand Book)",
+            "حزمة قوالب سوشيال ميديا + مطبوعات أعمال"
+          ],
+          "scopeLimits": [
+            "تصميم تغليف عنصر واحد مشمول أو كإضافة"
+          ],
+          "deliveryTime": "10 - 12 يوماً",
+          "revisions": "4 جولات تعديل",
+          "bestFor": "العلامات التجارية المتنامية أو التي تعيد بناء هويتها.",
+          "included": [
+            "بحث منافسين + اتجاه إبداعي متكامل",
+            "منظومة شعار كاملة وأيقونات مخصصة",
+            "دليل علامة تجارية شامل (Brand Book)",
+            "حزمة قوالب سوشيال ميديا + مطبوعات أعمال"
+          ],
+          "notIncluded": [
+            "إنتاج مطبوعات فعلية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تحريك الشعار (Logo Animation)",
+              "priceDH": 850
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | موسومة كباقة «الأكثر طلباً» (isPopular: true). | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-brand-signature",
+          "slug": "brand-signature",
+          "url": "https://staky-store.vercel.app/packages/brand-signature",
+          "name": "Brand Signature",
+          "group": "باقات الهوية البصرية",
+          "tierOrder": 5,
+          "priceDH": 9500,
+          "priceFormatted": "9,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تجربة علامة تجارية فاخرة تشمل التغليف والعرض التقديمي.",
+          "descriptionAr": "تجربة علامة تجارية فاخرة تشمل التغليف والعرض التقديمي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة branding visual identity.",
+          "features": [
+            "كل مميزات Brand Business",
+            "تصميم تغليف حتى 3 منتجات أو علب",
+            "تصميم عرض تعريفي للشركة (Company Profile)",
+            "مكتبة أيقونات وعناصر بصرية حصرية"
+          ],
+          "scopeLimits": [
+            "حتى 3 منتجات تغليف"
+          ],
+          "deliveryTime": "2 - 3 أسابيع",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "العلامات الفاخرة، التجميل، الأغذية، والوكالات.",
+          "included": [
+            "كل مميزات Brand Business",
+            "تصميم تغليف حتى 3 منتجات أو علب",
+            "تصميم عرض تعريفي للشركة (Company Profile)",
+            "مكتبة أيقونات وعناصر بصرية حصرية"
+          ],
+          "notIncluded": [
+            "تصوير المنتجات"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "دليل نبرة الصوت والكتابة الإعلانية",
+              "priceDH": 1500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-brand-enterprise",
+          "slug": "brand-enterprise",
+          "url": "https://staky-store.vercel.app/packages/brand-enterprise",
+          "name": "Brand Enterprise",
+          "group": "باقات الهوية البصرية",
+          "tierOrder": 6,
+          "priceDH": 18000,
+          "priceFormatted": "ابتداءً من 18,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "بناء عالم علامة تجارية متكامل للمؤسسات والمنتجات متعددة الخطوط.",
+          "descriptionAr": "بناء عالم علامة تجارية متكامل للمؤسسات والمنتجات متعددة الخطوط. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة branding visual identity.",
+          "features": [
+            "استراتيجية علامة تجارية كاملة ومعمارية بصرية",
+            "Brand Book مؤسساتي مفصل (أونلاين + PDF)",
+            "تغليف، مواد تسويقية، ولافتات أو معارض",
+            "تسليم دليل وتنسيقات الهوية البصرية الجاهزة للاستخدام الرقمي"
+          ],
+          "scopeLimits": [
+            "ابتداءً من — يعتمد على حجم المواد"
+          ],
+          "deliveryTime": "3 - 5 أسابيع",
+          "revisions": "مراجعات كاملة",
+          "bestFor": "الشركات الكبرى، السلاسل التجارية، والعلامات متعددة الفروع.",
+          "included": [
+            "استراتيجية علامة تجارية كاملة ومعمارية بصرية",
+            "Brand Book مؤسساتي مفصل (أونلاين + PDF)",
+            "تغليف، مواد تسويقية، ولافتات أو معارض",
+            "تسليم دليل وتنسيقات الهوية البصرية الجاهزة للاستخدام الرقمي"
+          ],
+          "notIncluded": [
+            "تنفيذ الطباعة والتركيب"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "فيديو كشف الهوية البصرية 3D",
+              "priceDH": 5000
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        }
+      ]
+    },
+    {
+      "id": "srv-uiux",
+      "number": "06",
+      "slug": "ui-ux-product-design",
+      "url": "https://staky-store.vercel.app/services/ui-ux-product-design",
+      "nameAr": "تصميم واجهات وتجربة المستخدم",
+      "nameEn": "UI/UX & Product Design",
+      "shortTitleAr": "UI/UX Design",
+      "descriptionAr": "نجمع بين جماليات التصميم الحديث وعلم تجربة المستخدم لنبني Wireframes، Prototypes تفاعلية، و Design Systems كاملة تجعل فريق التطوير يعمل بسرعة وتناسق فائق.",
+      "taglineAr": "واجهات رقمية جميلة وسهلة الاستخدام ومدروسة لرفع التفاعل وتقليل تعقيد المنتج.",
+      "status": "Coming Soon (مؤجلة حالياً)",
+      "isComingSoon": true,
+      "isMonthly": false,
+      "totalPackages": 6,
+      "visiblePackages": 0,
+      "hiddenPackages": 6,
+      "groups": [
+        {
+          "id": "grp-uiux",
+          "labelAr": "باقات تصميم UI/UX",
+          "labelEn": "UI/UX Packages"
+        }
+      ],
+      "toolsAndTech": [
+        "Auto Layout",
+        "Variables & Tokens",
+        "Interactive Prototypes",
+        "UX Audits",
+        "RTL/LTR Design"
+      ],
+      "processSteps": [
+        {
+          "step": 1,
+          "titleAr": "البحث وفهم المستخدمين والأهداف",
+          "durationAr": "2 - 4 أيام",
+          "descriptionAr": "نحلل جمهورك، المهام الرئيسية، وأهم نقاط الاحتكاك لتحديد أولويات التجربة."
+        },
+        {
+          "step": 2,
+          "titleAr": "رسم التدفقات والـ Wireframes",
+          "durationAr": "3 - 7 أيام",
+          "descriptionAr": "نبني الهيكل الوظيفي لكل شاشة ونختبر ترتيب المعلومات قبل الدخول في الألوان والتفاصيل."
+        },
+        {
+          "step": 3,
+          "titleAr": "التصميم البصري ونظام المكونات",
+          "durationAr": "5 - 14 يوماً",
+          "descriptionAr": "نصمم الشاشات بدقة عالية مع الألوان، الخطوط، الحالات المختلفة، والمكونات القابلة لإعادة الاستخدام."
+        },
+        {
+          "step": 4,
+          "titleAr": "الـ Prototype التفاعلي والاختبار",
+          "durationAr": "2 - 4 أيام",
+          "descriptionAr": "نربط الشاشات لتجربة المنتج وكأنه يعمل فعلياً وجمع الملاحظات وتحسينه."
+        },
+        {
+          "step": 5,
+          "titleAr": "التسليم للمطورين (Dev Handoff)",
+          "durationAr": "1 - 2 يوم",
+          "descriptionAr": "نرتب عناصر التصميم بمقاسات واضحة وأيقونات وTokens جاهزة للبرمجة مباشرة بدون تخمين."
+        }
+      ],
+      "faqs": [
+        {
+          "questionAr": "هل تشمل الخدمة البرمجة أم التصميم فقط؟",
+          "answerAr": "الخدمة تشمل تصميم واجهات المستخدم وتجربة الاستخدام فقط، ولا تشمل البرمجة أو التطوير."
+        }
+      ],
+      "packages": [
+        {
+          "id": "pkg-ui-mini",
+          "slug": "ui-mini",
+          "url": "https://staky-store.vercel.app/packages/ui-mini",
+          "name": "UI Mini",
+          "group": "باقات تصميم UI/UX",
+          "tierOrder": 1,
+          "priceDH": 900,
+          "priceFormatted": "900 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تصميم صفحة هبوط أو حتى 3 شاشات تطبيق بجودة عالية.",
+          "descriptionAr": "تصميم صفحة هبوط أو حتى 3 شاشات تطبيق بجودة عالية. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ui ux product design.",
+          "features": [
+            "تصميم عالي الدقة (High-Fidelity)",
+            "نسخة متجاوبة للهاتف أو الحاسوب",
+            "ملفات تصميم مرتبة وجاهزة للتطوير"
+          ],
+          "scopeLimits": [
+            "حتى 3 شاشات"
+          ],
+          "deliveryTime": "2 - 3 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "اختبار مظهر فكرة أو تحسين صفحة واحدة.",
+          "included": [
+            "تصميم عالي الدقة (High-Fidelity)",
+            "نسخة متجاوبة للهاتف أو الحاسوب",
+            "ملفات تصميم مرتبة وجاهزة للتطوير"
+          ],
+          "notIncluded": [
+            "البرمجة والتطوير"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "شاشة إضافية",
+              "priceDH": 250
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ui-basic",
+          "slug": "ui-basic",
+          "url": "https://staky-store.vercel.app/packages/ui-basic",
+          "name": "UI Basic",
+          "group": "باقات تصميم UI/UX",
+          "tierOrder": 2,
+          "priceDH": 1800,
+          "priceFormatted": "1,800 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تصميم واجهات أساسية حتى 7 شاشات مع تدفق واضح.",
+          "descriptionAr": "تصميم واجهات أساسية حتى 7 شاشات مع تدفق واضح. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ui ux product design.",
+          "features": [
+            "حتى 7 شاشات مترابطة",
+            "Wireframe أولي للهيكل",
+            "تصدير الأيقونات والألوان للمطور"
+          ],
+          "scopeLimits": [
+            "حتى 7 شاشات"
+          ],
+          "deliveryTime": "4 - 5 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "نماذج MVP السريعة والمواقع التعريفية الصغيرة.",
+          "included": [
+            "حتى 7 شاشات مترابطة",
+            "Wireframe أولي للهيكل",
+            "تصدير الأيقونات والألوان للمطور"
+          ],
+          "notIncluded": [
+            "نظام Design System ضخم"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "ربط Prototype تفاعلي",
+              "priceDH": 500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ui-starter",
+          "slug": "ui-starter",
+          "url": "https://staky-store.vercel.app/packages/ui-starter",
+          "name": "UI Starter",
+          "group": "باقات تصميم UI/UX",
+          "tierOrder": 3,
+          "priceDH": 3500,
+          "priceFormatted": "3,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تصميم موقع أو تطبيق متكامل حتى 14 شاشة مع Prototype تفاعلي.",
+          "descriptionAr": "تصميم موقع أو تطبيق متكامل حتى 14 شاشة مع Prototype تفاعلي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ui ux product design.",
+          "features": [
+            "Wireframes + High-Fidelity UI",
+            "نموذج تفاعلي لتجربة الاستخدام",
+            "مكونات أساسية قابلة لإعادة الاستخدام",
+            "دعم RTL/LTR عند الطلب"
+          ],
+          "scopeLimits": [
+            "حتى 14 شاشة"
+          ],
+          "deliveryTime": "1 - 2 أسبوع",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "الشركات الناشئة التي تجهز منتجها للتطوير أو المستثمرين.",
+          "included": [
+            "Wireframes + High-Fidelity UI",
+            "نموذج تفاعلي لتجربة الاستخدام",
+            "مكونات أساسية قابلة لإعادة الاستخدام",
+            "دعم RTL/LTR عند الطلب"
+          ],
+          "notIncluded": [
+            "الكتابة البرمجية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "حزمة حالات فارغة وأخطاء (Edge States)",
+              "priceDH": 650
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ui-business",
+          "slug": "ui-business",
+          "url": "https://staky-store.vercel.app/packages/ui-business",
+          "name": "UI Business",
+          "group": "باقات تصميم UI/UX",
+          "tierOrder": 4,
+          "priceDH": 7500,
+          "priceFormatted": "7,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": true,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تصميم منتج رقمي متكامل حتى 28 شاشة مع مكتبة مكونات منظمة.",
+          "descriptionAr": "تصميم منتج رقمي متكامل حتى 28 شاشة مع مكتبة مكونات منظمة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ui ux product design.",
+          "features": [
+            "رحلة مستخدم كاملة (User Flows)",
+            "تصميم حتى 28 شاشة (Desktop + Mobile)",
+            "Prototype تفاعلي كامل للاختبار",
+            "مكتبة مكونات (Components & Variants)"
+          ],
+          "scopeLimits": [
+            "حتى 28 شاشة"
+          ],
+          "deliveryTime": "2 - 3 أسابيع",
+          "revisions": "4 جولات تعديل",
+          "bestFor": "منصات SaaS، المتاجر المتقدمة، وتطبيقات الأعمال.",
+          "included": [
+            "رحلة مستخدم كاملة (User Flows)",
+            "تصميم حتى 28 شاشة (Desktop + Mobile)",
+            "Prototype تفاعلي كامل للاختبار",
+            "مكتبة مكونات (Components & Variants)"
+          ],
+          "notIncluded": [
+            "كود البرمجة"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة لغة ثانية لجميع الشاشات",
+              "priceDH": 1800
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | موسومة كباقة «الأكثر طلباً» (isPopular: true). | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ui-pro",
+          "slug": "ui-pro",
+          "url": "https://staky-store.vercel.app/packages/ui-pro",
+          "name": "UI Pro",
+          "group": "باقات تصميم UI/UX",
+          "tierOrder": 5,
+          "priceDH": 12000,
+          "priceFormatted": "12,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تجربة UX/UI احترافية مع Design System كامل وتوثيق للمطورين.",
+          "descriptionAr": "تجربة UX/UI احترافية مع Design System كامل وتوثيق للمطورين. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ui ux product design.",
+          "features": [
+            "UX Audit + بحث مستخدمين + Wireframes",
+            "تصميم حتى 45 شاشة وحالات مختلفة",
+            "Design System كامل بمتغيرات منظمة",
+            "مرافقة فريق التطوير أثناء التنفيذ"
+          ],
+          "scopeLimits": [
+            "حتى 45 شاشة"
+          ],
+          "deliveryTime": "3 - 4 أسابيع",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "المنتجات الرقمية الجادة وفرق التطوير النشطة.",
+          "included": [
+            "UX Audit + بحث مستخدمين + Wireframes",
+            "تصميم حتى 45 شاشة وحالات مختلفة",
+            "Design System كامل بمتغيرات منظمة",
+            "مرافقة فريق التطوير أثناء التنفيذ"
+          ],
+          "notIncluded": [
+            "البرمجة"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "حركات Micro-interactions تفاعلية",
+              "priceDH": 2500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-ui-enterprise",
+          "slug": "ui-enterprise",
+          "url": "https://staky-store.vercel.app/packages/ui-enterprise",
+          "name": "UI Enterprise",
+          "group": "باقات تصميم UI/UX",
+          "tierOrder": 6,
+          "priceDH": 25000,
+          "priceFormatted": "ابتداءً من 25,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تصميم منظومة منتجات متعددة المنصات مع Design System مؤسساتي.",
+          "descriptionAr": "تصميم منظومة منتجات متعددة المنصات مع Design System مؤسساتي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة ui ux product design.",
+          "features": [
+            "تصميم الويب + التطبيق + لوحة الإدارة",
+            "Design System متكامل وموثق (Light/Dark)",
+            "اختبارات قابلية الاستخدام (Usability Testing)",
+            "شراكة تصميم ومراجعة مع فريق الهندسة"
+          ],
+          "scopeLimits": [
+            "ابتداءً من — يعتمد على حجم المنتج"
+          ],
+          "deliveryTime": "يُحدد حسب النطاق",
+          "revisions": "مخصص بالكامل",
+          "bestFor": "الشركات الكبرى، البنوك، والمنصات متعددة التطبيقات.",
+          "included": [
+            "تصميم الويب + التطبيق + لوحة الإدارة",
+            "Design System متكامل وموثق (Light/Dark)",
+            "اختبارات قابلية الاستخدام (Usability Testing)",
+            "شراكة تصميم ومراجعة مع فريق الهندسة"
+          ],
+          "notIncluded": [
+            "التنفيذ البرمجي"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إدارة تصميم مستمرة شهرياً",
+              "priceDH": 8000
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        }
+      ]
+    },
+    {
+      "id": "srv-motion",
+      "number": "07",
+      "slug": "motion-graphics-video",
+      "url": "https://staky-store.vercel.app/services/motion-graphics-video",
+      "nameAr": "إنتاج الفيديو والموشن جرافيك",
+      "nameEn": "Motion Graphics & Video Production",
+      "shortTitleAr": "الموشن والفيديو",
+      "descriptionAr": "الفيديو المتحرك هو أقوى أداة لشرح الخدمات المعقدة وتحويل المشاهدين إلى عملاء. ننتج فيديوهات إعلانية، شروحات 2D/3D، وتحريك شعارات بمستوى بصري عصري وجذاب.",
+      "taglineAr": "فيديوهات 2D و 3D و Explainer Videos تشرح فكرتك وتخطف الانتباه من أول 3 ثوانٍ.",
+      "status": "Coming Soon (مؤجلة حالياً)",
+      "isComingSoon": true,
+      "isMonthly": false,
+      "totalPackages": 6,
+      "visiblePackages": 0,
+      "hiddenPackages": 6,
+      "groups": [
+        {
+          "id": "grp-motion",
+          "labelAr": "باقات الموشن جرافيك والفيديو",
+          "labelEn": "Motion & Video Packages"
+        }
+      ],
+      "toolsAndTech": [
+        "After Effects",
+        "Cinema 4D / Blender",
+        "Illustrator",
+        "Premiere Pro",
+        "Sound Design",
+        "4K H.264 / ProRes"
+      ],
+      "processSteps": [
+        {
+          "step": 1,
+          "titleAr": "كتابة الفكرة والسيناريو (Script)",
+          "durationAr": "1 - 3 أيام",
+          "descriptionAr": "نصوغ رسالة واضحة وخطافاً جذاباً في أول 3 ثوانٍ متوافقاً مع هدف الفيديو وجمهوره."
+        },
+        {
+          "step": 2,
+          "titleAr": "لوحة المشاهد والتصميم (Storyboard)",
+          "durationAr": "2 - 5 أيام",
+          "descriptionAr": "نرسم المشاهد الأساسية والألوان والشخصيات أو العناصر لتعطي موافقتك قبل التحريك."
+        },
+        {
+          "step": 3,
+          "titleAr": "التحريك (2D / 3D Animation)",
+          "durationAr": "3 - 14 يوماً",
+          "descriptionAr": "نحرك المشاهد بانسيابية عالية وتوقيت مدروس مع إضافة انتقالات عصرية متناغمة مع الهوية."
+        },
+        {
+          "step": 4,
+          "titleAr": "التعليق الصوتي والمؤثرات الصوتية",
+          "durationAr": "1 - 3 أيام",
+          "descriptionAr": "نضيف الموسيقى المناسبة، المؤثرات الصوتية الدقيقة، والتعليق الصوتي الاحترافي عند الطلب."
+        },
+        {
+          "step": 5,
+          "titleAr": "التصدير والمقاسات المتعددة",
+          "durationAr": "1 يوم",
+          "descriptionAr": "نسلمك الفيديو بجودة عالية Full HD / 4K وبالأبعاد المناسبة للنشر والإعلانات."
+        }
+      ],
+      "faqs": [
+        {
+          "questionAr": "هل يمكن استلام الفيديو بمقاس عمودي لـ TikTok و Reels؟",
+          "answerAr": "نعم، نجهز المقاسات المطلوبة (16:9، 9:16، 1:1) حسب الباقة المختارة لتكون جاهزة للإعلانات فوراً."
+        }
+      ],
+      "packages": [
+        {
+          "id": "pkg-motion-mini",
+          "slug": "motion-mini",
+          "url": "https://staky-store.vercel.app/packages/motion-mini",
+          "name": "Motion Mini",
+          "group": "باقات الموشن جرافيك والفيديو",
+          "tierOrder": 1,
+          "priceDH": 900,
+          "priceFormatted": "900 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "تحريك شعار احترافي أو مقطع قصير خاطف للأنظار (حتى 10 ثوانٍ).",
+          "descriptionAr": "تحريك شعار احترافي أو مقطع قصير خاطف للأنظار (حتى 10 ثوانٍ). صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة motion graphics video.",
+          "features": [
+            "تحريك شعار أو عنصر بصري (5 - 10 ثوانٍ)",
+            "مؤثرات صوتية متناسقة",
+            "تصدير Full HD بخلفية أو شفافة"
+          ],
+          "scopeLimits": [
+            "حتى 10 ثوانٍ"
+          ],
+          "deliveryTime": "2 - 3 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "افتتاحية الفيديوهات والمنشورات السريعة.",
+          "included": [
+            "تحريك شعار أو عنصر بصري (5 - 10 ثوانٍ)",
+            "مؤثرات صوتية متناسقة",
+            "تصدير Full HD بخلفية أو شفافة"
+          ],
+          "notIncluded": [
+            "كتابة سيناريو أو تعليق صوتي"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "مقاس عمودي Reels/TikTok إضافي",
+              "priceDH": 250
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-motion-basic",
+          "slug": "motion-basic",
+          "url": "https://staky-store.vercel.app/packages/motion-basic",
+          "name": "Motion Basic",
+          "group": "باقات الموشن جرافيك والفيديو",
+          "tierOrder": 2,
+          "priceDH": 1800,
+          "priceFormatted": "1,800 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "إعلان فيديو موشن قصير (حتى 20 ثانية) مصمم للسوشيال ميديا.",
+          "descriptionAr": "إعلان فيديو موشن قصير (حتى 20 ثانية) مصمم للسوشيال ميديا. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة motion graphics video.",
+          "features": [
+            "تحريك نصوص وعناصر 2D جذابة",
+            "موسيقى مرخصة ومؤثرات صوتية",
+            "مقاس واحد (16:9 أو 9:16)"
+          ],
+          "scopeLimits": [
+            "حتى 20 ثانية"
+          ],
+          "deliveryTime": "4 - 5 أيام",
+          "revisions": "تعديلان",
+          "bestFor": "إعلانات المنتجات والعروض السريعة.",
+          "included": [
+            "تحريك نصوص وعناصر 2D جذابة",
+            "موسيقى مرخصة ومؤثرات صوتية",
+            "مقاس واحد (16:9 أو 9:16)"
+          ],
+          "notIncluded": [
+            "مشاهد 3D مخصصة"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تعليق صوتي احترافي",
+              "priceDH": 600
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-motion-starter",
+          "slug": "motion-starter",
+          "url": "https://staky-store.vercel.app/packages/motion-starter",
+          "name": "Motion Starter",
+          "group": "باقات الموشن جرافيك والفيديو",
+          "tierOrder": 3,
+          "priceDH": 3500,
+          "priceFormatted": "3,500 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "فيديو Explainer موشن 2D (حتى 45 ثانية) يشرح خدمتك بوضوح.",
+          "descriptionAr": "فيديو Explainer موشن 2D (حتى 45 ثانية) يشرح خدمتك بوضوح. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة motion graphics video.",
+          "features": [
+            "كتابة سيناريو + لوحة مشاهد (Storyboard)",
+            "تحريك 2D احترافي متناسق مع هويتك",
+            "موسيقى ومؤثرات صوتية دقيقة",
+            "تصدير Full HD جاهز للنشر"
+          ],
+          "scopeLimits": [
+            "حتى 45 ثانية"
+          ],
+          "deliveryTime": "6 - 8 أيام",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "الصفحات الرئيسية، التطبيقات الجديدة، والحملات.",
+          "included": [
+            "كتابة سيناريو + لوحة مشاهد (Storyboard)",
+            "تحريك 2D احترافي متناسق مع هويتك",
+            "موسيقى ومؤثرات صوتية دقيقة",
+            "تصدير Full HD جاهز للنشر"
+          ],
+          "notIncluded": [
+            "رسوم شخصيات معقدة أو 3D"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إضافة 2 مقاسات إضافية",
+              "priceDH": 500
+            }
+          ],
+          "externalFeesOrHosting": "رسوم شخصيات معقدة أو 3D",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-motion-business",
+          "slug": "motion-business",
+          "url": "https://staky-store.vercel.app/packages/motion-business",
+          "name": "Motion Business",
+          "group": "باقات الموشن جرافيك والفيديو",
+          "tierOrder": 4,
+          "priceDH": 6000,
+          "priceFormatted": "6,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": true,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "فيديو تعريفي أو إعلاني متكامل (حتى 60-75 ثانية) مع تعليق صوتي.",
+          "descriptionAr": "فيديو تعريفي أو إعلاني متكامل (حتى 60-75 ثانية) مع تعليق صوتي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة motion graphics video.",
+          "features": [
+            "سيناريو إبداعي + Styleframes مخصصة",
+            "تحريك 2D متقدم + لمسات 3D خفيفة",
+            "تصميم صوتي كامل + تعليق صوتي",
+            "مقاسان (أفقي للموقع + عمودي للسوشيال)"
+          ],
+          "scopeLimits": [
+            "حتى 75 ثانية"
+          ],
+          "deliveryTime": "10 - 12 يوماً",
+          "revisions": "3 جولات تعديل",
+          "bestFor": "الشركات النامية، المنصات التقنية، والمنتجات الرائدة.",
+          "included": [
+            "سيناريو إبداعي + Styleframes مخصصة",
+            "تحريك 2D متقدم + لمسات 3D خفيفة",
+            "تصميم صوتي كامل + تعليق صوتي",
+            "مقاسان (أفقي للموقع + عمودي للسوشيال)"
+          ],
+          "notIncluded": [
+            "تصوير ميداني حقيقي"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "نسخة بلغة ثانية (ترجمة/تعليق)",
+              "priceDH": 1500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | موسومة كباقة «الأكثر طلباً» (isPopular: true). | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-motion-pro",
+          "slug": "motion-pro",
+          "url": "https://staky-store.vercel.app/packages/motion-pro",
+          "name": "Motion Pro",
+          "group": "باقات الموشن جرافيك والفيديو",
+          "tierOrder": 5,
+          "priceDH": 12000,
+          "priceFormatted": "12,000 DH",
+          "isStartingFrom": false,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "إنتاج 3D Motion Graphics وإعلانات منتجات سينمائية.",
+          "descriptionAr": "إنتاج 3D Motion Graphics وإعلانات منتجات سينمائية. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة motion graphics video.",
+          "features": [
+            "تصميم وموديلينغ مشاهد 3D مخصصة",
+            "إضاءة وتصيير (Rendering) سينمائي",
+            "مؤثرات صوتية مخصصة وموسيقى",
+            "تصدير حتى 4K وبمقاسات متعددة"
+          ],
+          "scopeLimits": [
+            "حتى 60 ثانية 3D عالية الدقة"
+          ],
+          "deliveryTime": "2 - 3 أسابيع",
+          "revisions": "4 جولات تعديل",
+          "bestFor": "العلامات التجارية الفاخرة وإطلاقات المنتجات الكبرى.",
+          "included": [
+            "تصميم وموديلينغ مشاهد 3D مخصصة",
+            "إضاءة وتصيير (Rendering) سينمائي",
+            "مؤثرات صوتية مخصصة وموسيقى",
+            "تصدير حتى 4K وبمقاسات متعددة"
+          ],
+          "notIncluded": [
+            "حجز استوديوهات خارجية"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "حزمة صور 3D ثابتة للمتجر",
+              "priceDH": 2500
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        },
+        {
+          "id": "pkg-motion-signature",
+          "slug": "motion-signature",
+          "url": "https://staky-store.vercel.app/packages/motion-signature",
+          "name": "Motion Signature",
+          "group": "باقات الموشن جرافيك والفيديو",
+          "tierOrder": 6,
+          "priceDH": 20000,
+          "priceFormatted": "ابتداءً من 20,000 DH+",
+          "isStartingFrom": true,
+          "isMonthly": false,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب (Coming Soon)",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "حملة فيديو كاملة تجمع 2D/3D وإخراجاً فنياً بمستوى عالمي.",
+          "descriptionAr": "حملة فيديو كاملة تجمع 2D/3D وإخراجاً فنياً بمستوى عالمي. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة motion graphics video.",
+          "features": [
+            "فيلم رئيسي + مقاطع قصيرة للحملات (Cutdowns)",
+            "إخراج فني متكامل ومشاهد 3D حصرية",
+            "تصميم صوتي احترافي وتعليق متعدد اللغات",
+            "ملفات بث وإعلانات بأعلى دقة 4K"
+          ],
+          "scopeLimits": [
+            "ابتداءً من — يعتمد على مدة وتفاصيل المشاهد"
+          ],
+          "deliveryTime": "3 - 5 أسابيع",
+          "revisions": "مراجعات مرنة",
+          "bestFor": "الإطلاقات الكبرى والعلامات الرائدة في السوق.",
+          "included": [
+            "فيلم رئيسي + مقاطع قصيرة للحملات (Cutdowns)",
+            "إخراج فني متكامل ومشاهد 3D حصرية",
+            "تصميم صوتي احترافي وتعليق متعدد اللغات",
+            "ملفات بث وإعلانات بأعلى دقة 4K"
+          ],
+          "notIncluded": [
+            "ميزانية بث الإعلانات"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "توفير الملفات المصدرية للمشروع",
+              "priceDH": 5000
+            }
+          ],
+          "externalFeesOrHosting": "ميزانية بث الإعلانات",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | تابعة لخدمة مؤجلة (Coming Soon) ومخفية عن واجهة العملاء مع الاحتفاظ ببياناتها في قاعدة البيانات ولوحة الإدارة."
+        }
+      ]
+    },
+    {
+      "id": "srv-marketing",
+      "number": "08",
+      "slug": "digital-marketing",
+      "url": "https://staky-store.vercel.app/services/digital-marketing",
+      "nameAr": "التسويق الرقمي",
+      "nameEn": "Digital Marketing",
+      "shortTitleAr": "التسويق الرقمي",
+      "descriptionAr": "أفضل موقع أو منتج يحتاج إلى وصول ذكي للعملاء المناسبين. نخطط وندير حملاتك الإعلانية، محتواك الرقمي، وظهورك في محركات البحث ضمن باقات شهرية شفافة ومبنية على الأرقام.",
+      "taglineAr": "باقات شهرية متكاملة لإدارة الإعلانات، المحتوى، و SEO لتحويل الظهور إلى مبيعات حقيقية.",
+      "status": "متاحة",
+      "isComingSoon": false,
+      "isMonthly": true,
+      "totalPackages": 6,
+      "visiblePackages": 1,
+      "hiddenPackages": 5,
+      "groups": [
+        {
+          "id": "grp-marketing",
+          "labelAr": "باقات التسويق الرقمي (شهرياً)",
+          "labelEn": "Digital Marketing (Monthly)"
+        }
+      ],
+      "toolsAndTech": [
+        "Meta Ads Manager",
+        "TikTok Ads",
+        "Google Ads",
+        "Google Analytics 4",
+        "Search Console",
+        "Meta Pixel / CAPI",
+        "Content Calendars"
+      ],
+      "processSteps": [
+        {
+          "step": 1,
+          "titleAr": "التشخيص والاستراتيجية الشهرية",
+          "durationAr": "الأسبوع 1",
+          "descriptionAr": "نراجع حساباتك الحالية، المنافسين، الجمهور المستهدف، ونضع خطة أهداف ومحتوى واضحة."
+        },
+        {
+          "step": 2,
+          "titleAr": "إنتاج المحتوى وتجهيز الإعلانات",
+          "durationAr": "الأسبوع 1 - 2",
+          "descriptionAr": "نجهز النصوص والتصاميم والـ Pixels ونربط أدوات التتبع قبل إطلاق أي درهم إعلاني."
+        },
+        {
+          "step": 3,
+          "titleAr": "إطلاق الحملات والنشر المستمر",
+          "durationAr": "مستمر",
+          "descriptionAr": "نطلق الحملات الإعلانية وننفذ جدول النشر مع مراقبة الأداء والرد على المؤشرات المبكرة."
+        },
+        {
+          "step": 4,
+          "titleAr": "التحسين واختبار الأداء (A/B Testing)",
+          "durationAr": "أسبوعياً",
+          "descriptionAr": "نختبر عدة زوايا إعلانية وجماهير لخفض تكلفة النتيجة وتعظيم العائد على الإنفاق."
+        },
+        {
+          "step": 5,
+          "titleAr": "التقرير الشهري وخطة الشهر القادم",
+          "durationAr": "نهاية كل شهر",
+          "descriptionAr": "نعرض لك تقريراً شفافاً بالنتائج والدروس المستفادة وما سنضاعفه في الشهر التالي."
+        }
+      ],
+      "faqs": [
+        {
+          "questionAr": "هل سعر الباقة الشهرية يشمل ميزانية الإعلانات؟",
+          "answerAr": "لا، السعر يغطي الإدارة والاستراتيجية وصناعة المحتوى وتحسين الحملات. ميزانية الإعلانات تُدفع مباشرة للمنصات (Meta / Google / TikTok)."
+        }
+      ],
+      "packages": [
+        {
+          "id": "pkg-marketing-mini",
+          "slug": "marketing-mini",
+          "url": "https://staky-store.vercel.app/packages/marketing-mini",
+          "name": "Marketing Mini",
+          "group": "باقات التسويق الرقمي (شهرياً)",
+          "tierOrder": 1,
+          "priceDH": 1500,
+          "priceFormatted": "1,500 DH / شهر",
+          "isStartingFrom": false,
+          "isMonthly": true,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "متاحة للطلب",
+          "isVisible": true,
+          "dbIsVisible": true,
+          "taglineAr": "حضور رقمي منتظم وإدارة أساسية لقناة واحدة لبدء بناء الجمهور.",
+          "descriptionAr": "حضور رقمي منتظم وإدارة أساسية لقناة واحدة لبدء بناء الجمهور. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة digital marketing.",
+          "features": [
+            "إدارة حساب واحد (Instagram أو TikTok)",
+            "8 منشورات/تصاميم شهرية متناسقة مع الهوية",
+            "تقرير أداء شهري مختصر"
+          ],
+          "scopeLimits": [
+            "قناة واحدة فقط",
+            "لا يشمل ميزانية الإعلانات"
+          ],
+          "deliveryTime": "باقة شهرية متجددة",
+          "revisions": "مراجعة خطة شهرية",
+          "bestFor": "المشاريع المحلية الصغيرة في بداية التسويق.",
+          "included": [
+            "إدارة حساب واحد (Instagram أو TikTok)",
+            "8 منشورات/تصاميم شهرية متناسقة مع الهوية",
+            "تقرير أداء شهري مختصر"
+          ],
+          "notIncluded": [
+            "ميزانية الإعلانات المدفوعة للمنصات",
+            "تصوير ميداني"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إدارة حملة إعلانية واحدة",
+              "priceDH": 700
+            }
+          ],
+          "externalFeesOrHosting": "ميزانية الإعلانات المدفوعة للمنصات",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "باقة شهرية متكررة (لا تشمل ميزانية الإعلانات المدفوعة للمنصات). | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي."
+        },
+        {
+          "id": "pkg-marketing-basic",
+          "slug": "marketing-basic",
+          "url": "https://staky-store.vercel.app/packages/marketing-basic",
+          "name": "Marketing Basic",
+          "group": "باقات التسويق الرقمي (شهرياً)",
+          "tierOrder": 2,
+          "priceDH": 2500,
+          "priceFormatted": "2,500 DH / شهر",
+          "isStartingFrom": false,
+          "isMonthly": true,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "محتوى منتظم مع إدارة حملات إعلانية أساسية لرفع الوصول والرسائل.",
+          "descriptionAr": "محتوى منتظم مع إدارة حملات إعلانية أساسية لرفع الوصول والرسائل. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة digital marketing.",
+          "features": [
+            "إدارة حسابين (Meta / TikTok)",
+            "12 منشوراً/تصميماً + 2 Reels بسيطة شهرياً",
+            "إدارة حملة إعلانية على منصة واحدة",
+            "تقرير أداء شهري بالأرقام"
+          ],
+          "scopeLimits": [
+            "لا يشمل ميزانية الإعلانات"
+          ],
+          "deliveryTime": "باقة شهرية متجددة",
+          "revisions": "اجتماع شهري",
+          "bestFor": "الخدمات المحلية والمتاجر الصغيرة.",
+          "included": [
+            "إدارة حسابين (Meta / TikTok)",
+            "12 منشوراً/تصميماً + 2 Reels بسيطة شهرياً",
+            "إدارة حملة إعلانية على منصة واحدة",
+            "تقرير أداء شهري بالأرقام"
+          ],
+          "notIncluded": [
+            "ميزانية الإعلانات المدفوعة",
+            "إنتاج فيديو 3D"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "تهيئة SEO أساسية للموقع",
+              "priceDH": 900
+            }
+          ],
+          "externalFeesOrHosting": "ميزانية الإعلانات المدفوعة",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "باقة شهرية متكررة (لا تشمل ميزانية الإعلانات المدفوعة للمنصات). | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-marketing-starter",
+          "slug": "marketing-starter",
+          "url": "https://staky-store.vercel.app/packages/marketing-starter",
+          "name": "Marketing Starter",
+          "group": "باقات التسويق الرقمي (شهرياً)",
+          "tierOrder": 3,
+          "priceDH": 4000,
+          "priceFormatted": "4,000 DH / شهر",
+          "isStartingFrom": false,
+          "isMonthly": true,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "باقة نمو متوازنة تجمع صناعة المحتوى وإدارة الإعلانات واختبارها.",
+          "descriptionAr": "باقة نمو متوازنة تجمع صناعة المحتوى وإدارة الإعلانات واختبارها. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة digital marketing.",
+          "features": [
+            "إدارة 3 قنوات تواصل اجتماعي",
+            "16 منشوراً/تصميماً + 4 Reels شهرياً",
+            "إدارة حملات Meta و TikTok مع اختبار A/B",
+            "مراجعة شهرية للاستراتيجية والنتائج"
+          ],
+          "scopeLimits": [
+            "لا يشمل ميزانية الإعلانات"
+          ],
+          "deliveryTime": "باقة شهرية متجددة",
+          "revisions": "متابعة أسبوعية",
+          "bestFor": "المتاجر الإلكترونية والعيادات والشركات النامية.",
+          "included": [
+            "إدارة 3 قنوات تواصل اجتماعي",
+            "16 منشوراً/تصميماً + 4 Reels شهرياً",
+            "إدارة حملات Meta و TikTok مع اختبار A/B",
+            "مراجعة شهرية للاستراتيجية والنتائج"
+          ],
+          "notIncluded": [
+            "ميزانية الإعلانات المدفوعة"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "كتابة مقالات SEO شهرية (2 مقالات)",
+              "priceDH": 800
+            }
+          ],
+          "externalFeesOrHosting": "ميزانية الإعلانات المدفوعة",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "باقة شهرية متكررة (لا تشمل ميزانية الإعلانات المدفوعة للمنصات). | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-marketing-business",
+          "slug": "marketing-business",
+          "url": "https://staky-store.vercel.app/packages/marketing-business",
+          "name": "Marketing Business",
+          "group": "باقات التسويق الرقمي (شهرياً)",
+          "tierOrder": 4,
+          "priceDH": 6500,
+          "priceFormatted": "6,500 DH / شهر",
+          "isStartingFrom": false,
+          "isMonthly": true,
+          "isProposedPrice": true,
+          "isPopular": true,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "خدمة تسويق رقمي متكاملة لرفع المبيعات وبناء علامة قوية شهرياً.",
+          "descriptionAr": "خدمة تسويق رقمي متكاملة لرفع المبيعات وبناء علامة قوية شهرياً. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة digital marketing.",
+          "features": [
+            "إدارة حملات Meta + TikTok + Google Ads",
+            "20 تصميماً/منشوراً + 6 Reels شهرياً",
+            "تحسين محركات البحث (SEO) الأساسي والمحتوى",
+            "تحسين مسار التحويل وصفحات الهبوط",
+            "تقارير نصف شهرية واستراتيجية نمو"
+          ],
+          "scopeLimits": [
+            "لا يشمل ميزانية الإعلانات"
+          ],
+          "deliveryTime": "باقة شهرية متجددة",
+          "revisions": "تقارير نصف شهرية",
+          "bestFor": "العلامات النشطة ذات الميزانية الإعلانية المتوسطة.",
+          "included": [
+            "إدارة حملات Meta + TikTok + Google Ads",
+            "20 تصميماً/منشوراً + 6 Reels شهرياً",
+            "تحسين محركات البحث (SEO) الأساسي والمحتوى",
+            "تحسين مسار التحويل وصفحات الهبوط",
+            "تقارير نصف شهرية واستراتيجية نمو"
+          ],
+          "notIncluded": [
+            "ميزانية الإعلانات المدفوعة للمنصات"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إنتاج فيديو إعلاني موشن شهري",
+              "priceDH": 1800
+            }
+          ],
+          "externalFeesOrHosting": "ميزانية الإعلانات المدفوعة للمنصات",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "باقة شهرية متكررة (لا تشمل ميزانية الإعلانات المدفوعة للمنصات). | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | موسومة كباقة «الأكثر طلباً» (isPopular: true). | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-marketing-pro",
+          "slug": "marketing-pro",
+          "url": "https://staky-store.vercel.app/packages/marketing-pro",
+          "name": "Marketing Pro",
+          "group": "باقات التسويق الرقمي (شهرياً)",
+          "tierOrder": 5,
+          "priceDH": 9500,
+          "priceFormatted": "9,500 DH / شهر",
+          "isStartingFrom": false,
+          "isMonthly": true,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "محرك نمو شامل متعدد القنوات مع SEO متقدم وتحسين مستمر للعائد.",
+          "descriptionAr": "محرك نمو شامل متعدد القنوات مع SEO متقدم وتحسين مستمر للعائد. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة digital marketing.",
+          "features": [
+            "استراتيجية Funnel كاملة (وعي، تفاعل، بيع، إعادة استهداف)",
+            "إدارة جميع القنوات الإعلانية الرئيسية",
+            "حزمة محتوى متكاملة + SEO متقدم",
+            "متابعة أسبوعية ولوحة تقارير حية"
+          ],
+          "scopeLimits": [
+            "لا يشمل ميزانية الإعلانات"
+          ],
+          "deliveryTime": "باقة شهرية متجددة",
+          "revisions": "اجتماعات أسبوعية",
+          "bestFor": "المتاجر الكبيرة والشركات الطموحة.",
+          "included": [
+            "استراتيجية Funnel كاملة (وعي، تفاعل، بيع، إعادة استهداف)",
+            "إدارة جميع القنوات الإعلانية الرئيسية",
+            "حزمة محتوى متكاملة + SEO متقدم",
+            "متابعة أسبوعية ولوحة تقارير حية"
+          ],
+          "notIncluded": [
+            "ميزانية الإعلانات ومصاريف المؤثرين"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إدارة حملات Email / WhatsApp التسويقية",
+              "priceDH": 2000
+            }
+          ],
+          "externalFeesOrHosting": "ميزانية الإعلانات ومصاريف المؤثرين",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "باقة شهرية متكررة (لا تشمل ميزانية الإعلانات المدفوعة للمنصات). | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        },
+        {
+          "id": "pkg-marketing-enterprise",
+          "slug": "marketing-enterprise",
+          "url": "https://staky-store.vercel.app/packages/marketing-enterprise",
+          "name": "Marketing Enterprise",
+          "group": "باقات التسويق الرقمي (شهرياً)",
+          "tierOrder": 6,
+          "priceDH": 15000,
+          "priceFormatted": "ابتداءً من 15,000 DH+ / شهر",
+          "isStartingFrom": true,
+          "isMonthly": true,
+          "isProposedPrice": true,
+          "isPopular": false,
+          "status": "مخفية / غير متاحة للطلب حالياً",
+          "isVisible": false,
+          "dbIsVisible": false,
+          "taglineAr": "شريك نمو استراتيجي متكامل لإدارة ميزانيات كبيرة وأسواق متعددة.",
+          "descriptionAr": "شريك نمو استراتيجي متكامل لإدارة ميزانيات كبيرة وأسواق متعددة. صُممت هذه الباقة بعناية لتحقيق أفضل توازن بين الجودة، السرعة، وتكلفة الاستثمار ضمن خدمة digital marketing.",
+          "features": [
+            "إدارة متكاملة تشمل الاستراتيجية والإعلانات والتصميم والمحتوى",
+            "إدارة متعددة الأسواق واللغات",
+            "SEO تقني متكامل + أتمتة CRM وتتبع متقدم",
+            "تقارير تنفيذية واجتماعات قيادة دورية"
+          ],
+          "scopeLimits": [
+            "ابتداءً من — لا يشمل ميزانية الإعلانات"
+          ],
+          "deliveryTime": "باقة شهرية مخصصة",
+          "revisions": "مرافقة مباشرة ومستمرة",
+          "bestFor": "المؤسسات الكبرى والعلامات متعددة الدول.",
+          "included": [
+            "إدارة متكاملة تشمل الاستراتيجية والإعلانات والتصميم والمحتوى",
+            "إدارة متعددة الأسواق واللغات",
+            "SEO تقني متكامل + أتمتة CRM وتتبع متقدم",
+            "تقارير تنفيذية واجتماعات قيادة دورية"
+          ],
+          "notIncluded": [
+            "الميزانيات الإعلانية المدفوعة"
+          ],
+          "clientRequirements": "غير محدد",
+          "addons": [
+            {
+              "name": "إنتاج حملة 3D/فيديو ربع سنوية",
+              "priceDH": 12000
+            }
+          ],
+          "externalFeesOrHosting": "غير محدد",
+          "deliveryMethod": "غير محدد",
+          "specialNotes": "السعر يحمل علامة (+) «ابتداءً من» — السعر النهائي يعتمد على نطاق المشروع وعدد الوحدات/الشاشات والتكاملات. | باقة شهرية متكررة (لا تشمل ميزانية الإعلانات المدفوعة للمنصات). | سعر أولي مقترح قابل للتعديل من لوحة الإدارة قبل الاعتماد النهائي. | مخفية حالياً عن واجهة العملاء مع الاحتفاظ ببياناتها وإمكانية إعادة تفعيلها من لوحة الإدارة (isVisible: false)."
+        }
+      ]
+    }
+  ],
+  "generalFaqs": [
+    {
+      "id": "faq-1",
+      "questionAr": "كيف أختار الباقة المناسبة لمشروعي؟",
+      "answerAr": "يمكنك تصفح صفحة كل خدمة لقراءة الفرق بين المستويات، أو استخدام جدول المقارنة داخل كل خدمة. وإذا كنت غير متأكد، اضغط على زر WhatsApp وسنرشدك للباقة الأنسب لميزانيتك وأهدافك مجاناً."
+    },
+    {
+      "id": "faq-2",
+      "questionAr": "ماذا تعني عبارة «ابتداءً من» بجانب بعض الأسعار؟",
+      "answerAr": "تشير عبارة «ابتداءً من» (وعلامة +) إلى أن السعر الموضح هو الحد الأدنى للانطلاق، بينما يعتمد السعر النهائي الدقيق على نطاق المشروع، عدد الشاشات أو الوحدات، والتكاملات المطلوبة."
+    },
+    {
+      "id": "faq-3",
+      "questionAr": "هل يوجد دفع إلكتروني مباشر عند إرسال الطلب؟",
+      "answerAr": "لا، في المرحلة الحالية نستقبل طلبك أولاً عبر المنصة أو WhatsApp، نراجع جميع التفاصيل ونؤكد النطاق والمدة الزمنية معك، ثم نبدأ الاتفاق والدفع بطريقة واضحة وآمنة."
+    },
+    {
+      "id": "faq-4",
+      "questionAr": "هل أسعار الخدمات الست الأخيرة ثابتة أم قابلة للتحديث؟",
+      "answerAr": "الأسعار المعروضة للخدمات الست الأخيرة (التطبيقات، البرمجيات، الذكاء الاصطناعي، الهوية البصرية، UI/UX، الموشن جرافيك، والتسويق الرقمي) هي أسعار أولية مقترحة ومخزّنة بشكل ديناميكي قابل للتعديل المباشر من لوحة الإدارة قبل الاعتماد النهائي."
+    },
+    {
+      "id": "faq-5",
+      "questionAr": "هل تدعم مشاريعكم اللغة العربية RTL واللغات الأخرى؟",
+      "answerAr": "نعم بالتأكيد. جميع مواقعنا وتطبيقاتنا ولوحات التحكم تُبنى بدعم احترافي كامل للغة العربية من اليمين إلى اليسار (RTL)، مع إمكانية إضافة الفرنسية أو الإنجليزية بسهولة."
+    },
+    {
+      "id": "faq-6",
+      "questionAr": "كيف أتواصل مباشرة مع STAKY STORE؟",
+      "answerAr": "يمكنك إرسال طلب مشروع من داخل أي صفحة باقة، أو التواصل معنا فوراً عبر WhatsApp على الرقم الرسمي +212 658-230-526 مع تضمين اسم الخدمة والباقة تلقائياً."
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "port-01",
+      "titleAr": "نموذج Store Mini — متجر إلكتروني (1,200 DH)",
+      "serviceSlug": "web-design-development",
+      "serviceLabelAr": "المتاجر الإلكترونية • Store Mini",
+      "category": "ecommerce",
+      "badge": "Demo",
+      "descriptionAr": "نموذج حي رسمي من أعمال STAKY STORE لباقة Store Mini بسعر 1,200 DH — يوضح مستوى التصميم، سرعة التصفح، وسلة الشراء على الهاتف والحاسوب.",
+      "tags": [
+        "Store Mini",
+        "1,200 DH",
+        "Live Demo"
+      ],
+      "previewUrl": "https://staky-store-mini.vercel.app/",
+      "isVisible": true
+    },
+    {
+      "id": "port-02",
+      "titleAr": "نموذج Landing Mini — صفحة هبوط (350 DH)",
+      "serviceSlug": "web-design-development",
+      "serviceLabelAr": "صفحات الهبوط • Landing Mini",
+      "category": "landing",
+      "badge": "Demo",
+      "descriptionAr": "نموذج حي رسمي من أعمال STAKY STORE لباقة Landing Mini بسعر 350 DH — يوضح جودة التصميم وسرعة الإطلاق وتوجيه الزائر مباشرة نحو الطلب.",
+      "tags": [
+        "Landing Mini",
+        "350 DH",
+        "Live Demo"
+      ],
+      "previewUrl": "https://staky-landing-mini.vercel.app/",
+      "isVisible": true
+    },
+    {
+      "id": "port-03",
+      "titleAr": "تطبيق QuickBook لحجز المواعيد",
+      "serviceSlug": "mobile-app-development",
+      "serviceLabelAr": "تطبيقات الهاتف",
+      "category": "mobile",
+      "badge": "Concept",
+      "descriptionAr": "مفهوم تصميمي لتطبيق Android و iOS لحجز المواعيد الفوري مع إشعارات وتتبع الحالة.",
+      "tags": [
+        "Flutter",
+        "iOS & Android",
+        "UI/UX"
+      ],
+      "isVisible": true
+    },
+    {
+      "id": "port-04",
+      "titleAr": "لوحة تحكم Flux لإدارة المخزون والطلبات",
+      "serviceSlug": "software-systems",
+      "serviceLabelAr": "البرمجيات والأنظمة",
+      "category": "system",
+      "badge": "Demo",
+      "descriptionAr": "نموذج استعراضي لنظام ERP/CRM خفيف يتابع المبيعات، المخزون، وصلاحيات الفريق في شاشة واحدة.",
+      "tags": [
+        "Dashboard",
+        "ERP/CRM",
+        "Analytics"
+      ],
+      "isVisible": true
+    },
+    {
+      "id": "port-05",
+      "titleAr": "مساعد STAKY STORE AI لخدمة العملاء",
+      "serviceSlug": "ai-automation",
+      "serviceLabelAr": "الذكاء الاصطناعي",
+      "category": "ai",
+      "badge": "Concept",
+      "descriptionAr": "نموذج لمساعد ذكي متعدد اللغات يجيب على استفسارات WhatsApp ويسجل الطلبات تلقائياً.",
+      "tags": [
+        "AI Agent",
+        "n8n",
+        "WhatsApp API"
+      ],
+      "isVisible": true
+    },
+    {
+      "id": "port-06",
+      "titleAr": "مفهوم هوية بصرية — Nova Studio",
+      "serviceSlug": "branding-visual-identity",
+      "serviceLabelAr": "الهوية البصرية",
+      "category": "branding",
+      "badge": "Concept",
+      "descriptionAr": "استعراض أسلوب بناء دليل العلامة التجارية، لوحة الألوان المتدرجة، والتطبيقات البصرية العصرية.",
+      "tags": [
+        "Brand Book",
+        "Visual System",
+        "Identity"
+      ],
+      "isVisible": true
+    }
+  ],
+  "packageDetailPageElements": [
+    "قسم البطل (Hero) بالهوية اللونية الخاصة بمستوى الباقة + مسار التنقل (Breadcrumb)",
+    "بطاقة التسعير والطلب مع اختيار لغة/لهجة المشروع وحساب السعر النهائي تلقائياً",
+    "شريط المواصفات (4 بطاقات): مدة التنفيذ، جولات التعديل، الفئة المستهدفة، مستوى الباقة والهوية اللونية",
+    "شبكة المميزات وما تتضمنه الباقة (جميع البنود مرقّمة)",
+    "توضيح النطاق: بطاقة «حدود العمل» وبطاقة «ما الذي لا تتضمنه؟»",
+    "شريط مراحل تنفيذ الباقة (مراحل الخدمة الأم processSteps)",
+    "جدول مقارنة مع باقي الباقات المتاحة من نفس الفئة (يظهر عند توفر أكثر من باقة مرئية)",
+    "بانر ختامي للتحويل (اطلب هذه الباقة / استفسر عبر WhatsApp)"
+  ],
+  "orderFormFields": [
+    {
+      "order": 1,
+      "name": "الاسم الكامل",
+      "fieldKey": "fullName",
+      "required": true,
+      "type": "text",
+      "notes": "حد أدنى حرفان"
+    },
+    {
+      "order": 2,
+      "name": "رقم الهاتف و WhatsApp",
+      "fieldKey": "phone",
+      "required": true,
+      "type": "tel",
+      "notes": "حد أدنى 7 أرقام/أحرف"
+    },
+    {
+      "order": 3,
+      "name": "اسم الشركة أو النشاط التجاري",
+      "fieldKey": "companyName",
+      "required": false,
+      "type": "text",
+      "notes": "اختياري"
+    },
+    {
+      "order": 4,
+      "name": "البريد الإلكتروني",
+      "fieldKey": "email",
+      "required": false,
+      "type": "email",
+      "notes": "اختياري (يُتحقق من الصيغة إذا أُدخل)"
+    },
+    {
+      "order": 5,
+      "name": "الخدمة المطلوبة",
+      "fieldKey": "serviceSlug",
+      "required": true,
+      "type": "select",
+      "notes": "يعرض الخدمات المتاحة فقط (يستبعد الخدمات الأربع المؤجلة Coming Soon: Software & Systems، AI & Automation، UI/UX Design، Motion Graphics & Video Production)"
+    },
+    {
+      "order": 6,
+      "name": "الباقة المختارة",
+      "fieldKey": "packageId",
+      "required": true,
+      "type": "select",
+      "notes": "يعرض الباقات المعتمدة الظاهرة فقط (22 باقة إجمالاً) ويمنع اختيار أو طلب أي باقة مخفية حتى عبر الروابط المباشرة"
+    },
+    {
+      "order": 7,
+      "name": "وصف المشروع والأهداف",
+      "fieldKey": "projectDescription",
+      "required": true,
+      "type": "textarea",
+      "notes": "حد أدنى 10 أحرف"
+    },
+    {
+      "order": 8,
+      "name": "الميزانية المتوقعة",
+      "fieldKey": "budget",
+      "required": false,
+      "type": "text",
+      "notes": "اختياري — عند الحاجة"
+    },
+    {
+      "order": 9,
+      "name": "روابط ومراجع",
+      "fieldKey": "referenceLinks",
+      "required": false,
+      "type": "text",
+      "notes": "اختياري — حقل منفصل بجانب الميزانية"
+    },
+    {
+      "order": 10,
+      "name": "الملفات والمراجع المرفقة",
+      "fieldKey": "uploadedFiles",
+      "required": false,
+      "type": "file[]",
+      "notes": "حتى 8 ملفات — يُحفظ metadata الملف (name, size, type) فقط ولا تُرفع محتويات الملفات لسيرفر خارجي حالياً"
+    }
+  ],
+  "auditDiscrepancies": [
+    {
+      "category": "التحقق من باقة App Ultimate والعدد الفعلي للباقات",
+      "detail": "تم التحقق من وجود باقة App Ultimate (المعرّف: pkg-app-ultimate، السعر: ابتداءً من 95,000 DH+) فعلياً داخل src/data/seed-packages.ts وقاعدة البيانات. العدد الفعلي الإجمالي للباقات في المشروع هو 69 باقة (22 باقة ظاهرة للعملاء + 47 باقة مخفية محفوظة بالكامل في قاعدة البيانات ولوحة الإدارة)."
+    },
+    {
+      "category": "توزيع الباقات الـ 22 الظاهرة المعتمدة",
+      "detail": "Landing Pages (6 باقات: Mini..Signature) | E-commerce (6 باقات: Mini..Signature) | Mobile App Development (6 باقات: Nano..Pro) | Branding & Visual Identity (3 باقات: Mini, Basic, Starter) | Digital Marketing (باقة واحدة: Marketing Mini)."
+    },
+    {
+      "category": "الخدمات الأربع المؤجلة (Coming Soon)",
+      "detail": "الخدمات الأربع (Software & Systems، AI & Automation، UI/UX Design، Motion Graphics & Video Production) مضبوطة على isComingSoon: true مع بقاء صفحاتها ظاهرة برسالة Coming Soon الخاصة بكل خدمة، وإخفاء جميع باقاتها الـ 24 (isVisible: false) وتعطيل طلبها تماماً."
+    },
+    {
+      "category": "حظر الروابط المباشرة والطلبات للباقات المخفية",
+      "detail": "جميع الباقات المخفية الـ 47 محجوبة عن صفحات الخدمات ودليل الباقات والبحث والفلاتر والتوصيات، وتُرجع صفحات تفاصيلها (/packages/[slug]) حالة 404 بدون كشف بياناتها الوصفية، كما يُرفض طلبها عبر الروابط المباشرة (/order?package=...) وعبر واجهة POST /api/orders (HTTP 403)."
+    },
+    {
+      "category": "التحكم الديناميكي من لوحة الإدارة (/admin)",
+      "detail": "يمكن من لوحة الإدارة تغيير حالة أي باقة بين متاحة ومخفية بضغطة واحدة دون تعديل الكود، وكذلك تحويل أي خدمة بين Available و Coming Soon."
+    },
+    {
+      "category": "توحيد عدادات الباقات في الواجهة والبيانات الوصفية",
+      "detail": "تم استبدال جميع الأرقام الثابتة القديمة (69 / 63 / 37 / 22 للويب) بعدادات ديناميكية تعكس عدد الباقات الظاهرة الفعلي (22 إجمالاً، ومنها 12 لخدمة المواقع والمتاجر)."
+    }
+  ]
+}

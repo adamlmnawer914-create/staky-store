@@ -43,7 +43,10 @@ import type { PricingTierId } from "@/types/store";
 
 export function PackageDetailClient({ slug }: { slug: string }) {
   const { lang, store } = useApp();
-  const pkg = store.packages.find((p) => p.slug === slug);
+  const comingSoonIds = new Set(store.services.filter((s) => s.isComingSoon).map((s) => s.id));
+  const pkg = store.packages.find(
+    (p) => p.slug === slug && p.isVisible && !comingSoonIds.has(p.serviceId)
+  );
   const [selectedLangs, setSelectedLangs] = useState<SelectedProjectLanguage[]>([
     { mode: "none" },
   ]);
@@ -52,13 +55,18 @@ export function PackageDetailClient({ slug }: { slug: string }) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-24 text-center">
         <h1 className="text-3xl font-extrabold text-staky-ink">
-          {lang === "ar" ? "الباقة غير موجودة" : "Package not found"}
+          {lang === "ar" ? "هذه الباقة غير متاحة حالياً" : "This Package Is Currently Unavailable"}
         </h1>
+        <p className="mt-3 text-sm text-staky-slate">
+          {lang === "ar"
+            ? "الباقة المطلوبة غير متوفرة للعرض أو الطلب حالياً. يمكنك تصفح الباقات المتاحة."
+            : "The requested package is not currently available for viewing or ordering."}
+        </p>
         <Link
           href="/packages"
           className="mt-6 inline-flex items-center gap-2 rounded-full staky-gradient-btn px-6 py-3 text-sm font-bold text-white"
         >
-          {lang === "ar" ? "تصفح جميع الباقات" : "Browse All Packages"}
+          {lang === "ar" ? "تصفح الباقات المتاحة" : "Browse Available Packages"}
         </Link>
       </div>
     );
@@ -101,7 +109,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
 
   const group = service?.groups.find((g) => g.id === pkg.groupId);
   const siblings = store.packages
-    .filter((p) => p.groupId === pkg.groupId)
+    .filter((p) => p.groupId === pkg.groupId && p.isVisible && !comingSoonIds.has(p.serviceId))
     .sort((a, b) => a.tierOrder - b.tierOrder);
 
   const requiredCount = pkg.includedLanguages && pkg.includedLanguages > 1 ? pkg.includedLanguages : 1;
@@ -880,6 +888,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
         )}
 
         {/* 5. Luxury Sibling Comparison Table */}
+        {siblings.length > 1 && (
         <Reveal>
           <section>
             <div className="mb-6">
@@ -965,6 +974,7 @@ export function PackageDetailClient({ slug }: { slug: string }) {
             </div>
           </section>
         </Reveal>
+        )}
 
         {/* 6. Bottom Ready-to-Start Banner */}
         <Reveal>

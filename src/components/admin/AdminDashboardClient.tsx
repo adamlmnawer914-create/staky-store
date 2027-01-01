@@ -61,6 +61,7 @@ export function AdminDashboardClient() {
   // Feedback toast
   const [toast, setToast] = useState<string | null>(null);
   const [pkgFilter, setPkgFilter] = useState<string>("all");
+  const [pkgVisibilityFilter, setPkgVisibilityFilter] = useState<"all" | "visible" | "hidden">("all");
 
   // New FAQ state
   const [faqQAr, setFaqQAr] = useState("");
@@ -456,10 +457,21 @@ export function AdminDashboardClient() {
     );
   }
 
-  const filteredPackages =
-    pkgFilter === "all"
-      ? storeData.packages
-      : storeData.packages.filter((p) => p.serviceSlug === pkgFilter);
+  const comingSoonServiceIds = new Set(
+    storeData.services.filter((s) => s.isComingSoon).map((s) => s.id)
+  );
+  const publiclyVisiblePackagesCount = storeData.packages.filter(
+    (p) => p.isVisible && !comingSoonServiceIds.has(p.serviceId)
+  ).length;
+  const hiddenPackagesCount = storeData.packages.length - publiclyVisiblePackagesCount;
+
+  const filteredPackages = storeData.packages.filter((p) => {
+    if (pkgFilter !== "all" && p.serviceSlug !== pkgFilter) return false;
+    const isPubliclyVisible = p.isVisible && !comingSoonServiceIds.has(p.serviceId);
+    if (pkgVisibilityFilter === "visible" && !isPubliclyVisible) return false;
+    if (pkgVisibilityFilter === "hidden" && isPubliclyVisible) return false;
+    return true;
+  });
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
@@ -829,27 +841,44 @@ export function AdminDashboardClient() {
       {/* ==================== TAB: PACKAGES & PRICING ==================== */}
       {tab === "packages" && (
         <div className="glass-card-strong rounded-3xl p-5 sm:p-6 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-extrabold text-staky-ink">
-                إدارة الباقات والأسعار (ديناميكية وقابلة للتعديل)
+                إدارة الباقات والأسعار والإتاحة (ديناميكية وقابلة للتعديل)
               </h2>
               <p className="text-xs text-staky-muted">
-                أي تعديل على السعر أو الإظهار أو شارة «ابتداءً من» يُحدّث الموقع العام فوراً.
+                يمكنك إظهار أو إخفاء أي باقة بضغطة واحدة دون تعديل الكود، مع حفظ كامل بياناتها في قاعدة البيانات.
               </p>
             </div>
-            <select
-              value={pkgFilter}
-              onChange={(e) => setPkgFilter(e.target.value)}
-              className="rounded-2xl bg-slate-50 px-4 py-2.5 text-xs font-bold ring-1 ring-slate-200"
-            >
-              <option value="all">جميع الخدمات ({storeData.packages.length})</option>
-              {storeData.services.map((s) => (
-                <option key={s.id} value={s.slug}>
-                  {s.number} — {s.shortTitle.ar}
-                </option>
-              ))}
-            </select>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-emerald-50 text-emerald-700 px-3 py-1.5 text-xs font-extrabold ring-1 ring-emerald-200">
+                الظاهرة للعملاء: {publiclyVisiblePackagesCount}
+              </span>
+              <span className="rounded-full bg-slate-100 text-slate-700 px-3 py-1.5 text-xs font-extrabold ring-1 ring-slate-200">
+                المخفية: {hiddenPackagesCount}
+              </span>
+              <select
+                value={pkgVisibilityFilter}
+                onChange={(e) => setPkgVisibilityFilter(e.target.value as "all" | "visible" | "hidden")}
+                className="rounded-2xl bg-slate-50 px-3.5 py-2 text-xs font-bold ring-1 ring-slate-200"
+              >
+                <option value="all">كل الحالات ({storeData.packages.length})</option>
+                <option value="visible">الظاهرة للعملاء ({publiclyVisiblePackagesCount})</option>
+                <option value="hidden">المخفية ({hiddenPackagesCount})</option>
+              </select>
+              <select
+                value={pkgFilter}
+                onChange={(e) => setPkgFilter(e.target.value)}
+                className="rounded-2xl bg-slate-50 px-4 py-2 text-xs font-bold ring-1 ring-slate-200"
+              >
+                <option value="all">جميع الخدمات ({storeData.packages.length})</option>
+                {storeData.services.map((s) => (
+                  <option key={s.id} value={s.slug}>
+                    {s.number} — {s.shortTitle.ar}{s.isComingSoon ? " (Coming Soon)" : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <div className="overflow-x-auto">
@@ -869,6 +898,7 @@ export function AdminDashboardClient() {
                   <AdminPackageRow
                     key={pkg.id}
                     pkg={pkg}
+                    serviceIsComingSoon={comingSoonServiceIds.has(pkg.serviceId)}
                     onSave={(patch) => savePackagePatch(pkg.id, patch)}
                   />
                 ))}
@@ -1330,9 +1360,11 @@ function AdminLanguageRow({
 
 function AdminPackageRow({
   pkg,
+  serviceIsComingSoon,
   onSave,
 }: {
   pkg: PackageItem;
+  serviceIsComingSoon: boolean;
   onSave: (patch: Partial<PackageItem>) => Promise<void>;
 }) {
   const [price, setPrice] = useState(pkg.price);
@@ -1340,6 +1372,21 @@ function AdminPackageRow({
   const [isPopular, setIsPopular] = useState(Boolean(pkg.isPopular));
   const [isVisible, setIsVisible] = useState(pkg.isVisible);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setPrice(pkg.price);
+    setIsStartingFrom(pkg.isStartingFrom);
+    setIsPopular(Boolean(pkg.isPopular));
+    setIsVisible(pkg.isVisible);
+  }, [pkg.price, pkg.isStartingFrom, pkg.isPopular, pkg.isVisible]);
+
+  const handleToggleVisibility = async () => {
+    const next = !isVisible;
+    setIsVisible(next);
+    setSaving(true);
+    await onSave({ isVisible: next });
+    setSaving(false);
+  };
 
   const handleSave = async () => {
     setSaving(true);
@@ -1351,9 +1398,17 @@ function AdminPackageRow({
     <tr className="hover:bg-slate-50/70">
       <td className="py-3 px-3">
         <p className="font-extrabold text-staky-ink">{pkg.name}</p>
-        {pkg.isProposedPrice && (
-          <span className="text-[10px] font-bold text-amber-600">سعر أولي مقترح</span>
-        )}
+        <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+          <span className="text-[10px] font-mono text-slate-400" dir="ltr">{pkg.id}</span>
+          {pkg.isProposedPrice && (
+            <span className="text-[10px] font-bold text-amber-600">• سعر أولي مقترح</span>
+          )}
+          {serviceIsComingSoon && (
+            <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800 ring-1 ring-amber-200">
+              خدمة Coming Soon
+            </span>
+          )}
+        </div>
       </td>
       <td className="py-3 px-3">
         <input
@@ -1383,14 +1438,19 @@ function AdminPackageRow({
       <td className="py-3 px-3 text-center">
         <button
           type="button"
-          onClick={() => setIsVisible((v) => !v)}
+          disabled={saving}
+          onClick={handleToggleVisibility}
           className={cn(
-            "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold",
-            isVisible ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
+            "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition disabled:opacity-50",
+            isVisible && !serviceIsComingSoon
+              ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+              : isVisible && serviceIsComingSoon
+                ? "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
+                : "bg-slate-100 text-slate-500 ring-1 ring-slate-200"
           )}
         >
           {isVisible ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-          <span>{isVisible ? "ظاهرة" : "مخفية"}</span>
+          <span>{isVisible ? "متاحة" : "مخفية"}</span>
         </button>
       </td>
       <td className="py-3 px-3 text-end">

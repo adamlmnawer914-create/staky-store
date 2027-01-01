@@ -834,7 +834,7 @@ const softwarePackages = buildPackages("srv-software", "software-systems", "grp-
     notIncluded: [["تكاليف السيرفرات الخارجية", "Third-party cloud costs"]],
     addons: [{ ar: "تحليلات تنبؤية بالذكاء الاصطناعي", en: "Predictive AI analytics layer", price: 15000 }],
   },
-]);
+], false);
 
 // 04. AI & Automation — 6 Packages (Proposed & editable)
 const aiPackages = buildPackages("srv-ai", "ai-automation", "grp-ai", true, [
@@ -941,7 +941,7 @@ const aiPackages = buildPackages("srv-ai", "ai-automation", "grp-ai", true, [
     notIncluded: [["مصاريف السيرفرات السحابية", "Cloud compute bills"]],
     addons: [{ ar: "صيانة وتطوير AI شهري", en: "Monthly AI ops retainer", price: 12000 }],
   },
-]);
+], false);
 
 // 05. Branding & Visual Identity — 6 Packages (Proposed & editable)
 const brandingPackages = buildPackages("srv-branding", "branding-visual-identity", "grp-branding", true, [
@@ -1263,7 +1263,7 @@ const motionPackages = buildPackages("srv-motion", "motion-graphics-video", "grp
     notIncluded: [["ميزانية بث الإعلانات", "Paid media spend"]],
     addons: [{ ar: "توفير الملفات المصدرية للمشروع", en: "Project source files buyout", price: 5000 }],
   },
-]);
+], false);
 
 // 08. Digital Marketing — 6 Monthly Packages (Proposed & editable)
 const marketingPackages = buildPackages("srv-marketing", "digital-marketing", "grp-marketing", true, [

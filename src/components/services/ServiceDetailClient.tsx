@@ -37,7 +37,9 @@ export function ServiceDetailClient({ slug }: { slug: string }) {
     );
   }
 
-  const servicePackages = store.packages.filter((p) => p.serviceId === service.id);
+  const servicePackages = service.isComingSoon
+    ? []
+    : store.packages.filter((p) => p.serviceId === service.id && p.isVisible);
 
   const renderShowcase = () => {
     switch (service.slug) {

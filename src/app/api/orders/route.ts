@@ -53,18 +53,35 @@ export async function POST(request: Request) {
     }
 
     const store = readStore();
-    const pkg = store.packages.find((p) => p.id === parsed.data.packageId && p.isVisible);
-    const service = store.services.find((s) => s.slug === parsed.data.serviceSlug) || store.services.find((s) => s.id === pkg?.serviceId);
+    const rawPkg = store.packages.find(
+      (p) => p.id === parsed.data.packageId || p.slug === parsed.data.packageId
+    );
+    const service = rawPkg
+      ? store.services.find((s) => s.id === rawPkg.serviceId)
+      : undefined;
 
-    if (!pkg || !service) {
+    if (!rawPkg || !service) {
       return NextResponse.json({ error: "الخدمة أو الباقة المختارة غير موجودة." }, { status: 404 });
+    }
+    if (parsed.data.serviceSlug && service.slug !== parsed.data.serviceSlug) {
+      return NextResponse.json(
+        { error: "الباقة المختارة لا تتبع للخدمة المحددة." },
+        { status: 400 }
+      );
     }
     if (service.isComingSoon) {
       return NextResponse.json(
         { error: "هذه الخدمة غير متاحة للطلب حالياً (Coming Soon)." },
-        { status: 400 }
+        { status: 403 }
       );
     }
+    if (!rawPkg.isVisible) {
+      return NextResponse.json(
+        { error: "هذه الباقة غير متاحة للطلب حالياً." },
+        { status: 403 }
+      );
+    }
+    const pkg = rawPkg;
 
     const requiredCount = pkg.includedLanguages && pkg.includedLanguages > 1 ? pkg.includedLanguages : 1;
 

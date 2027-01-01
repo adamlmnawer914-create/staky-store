@@ -28,6 +28,24 @@ export function BrandingShowcase({ service, packages }: { service: Service; pack
   const { lang, store } = useApp();
   const waUrl = buildWhatsAppUrl(getServiceWhatsAppMessage(service.name[lang], lang), store.settings.whatsappNumber);
 
+  const hasFlagshipBranding = packages.some((p) =>
+    ["brand-signature", "brand-enterprise"].includes(p.slug)
+  );
+  const hasBrandBusiness = packages.some((p) => p.slug === "brand-business");
+  const visibleComparisonColumns = (
+    hasFlagshipBranding ? service.comparison.columns : service.comparison.columns.slice(0, 2)
+  ).map((col, idx) =>
+    idx === 1 && !hasBrandBusiness
+      ? {
+          ...col,
+          label: {
+            ar: "Brand Starter (هوية متكاملة)",
+            en: "Brand Starter (Full Identity)",
+          },
+        }
+      : col
+  );
+
   const pillars = [
     { icon: PenTool, label: lang === "ar" ? "تصميم الشعار" : "Logo Mark", color: "from-pink-600 to-rose-500" },
     { icon: Palette, label: lang === "ar" ? "الألوان" : "Color System", color: "from-orange-500 to-amber-500" },
@@ -206,8 +224,13 @@ export function BrandingShowcase({ service, packages }: { service: Service; pack
       {/* ==================== COMPARISON ==================== */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <SectionHeader badge={lang === "ar" ? "مقارنة المستويات" : "Tier Guide"} title={service.comparison.title[lang]} subtitle={service.comparison.subtitle[lang]} />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {service.comparison.columns.map((col, i) => (
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-6",
+            visibleComparisonColumns.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+          )}
+        >
+          {visibleComparisonColumns.map((col, i) => (
             <Reveal key={i} delay={i * 0.06}>
               <div className="rounded-3xl bg-white border border-slate-200/80 overflow-hidden h-full shadow-md">
                 <div className={cn("p-6 bg-gradient-to-br text-white", col.color)}>
